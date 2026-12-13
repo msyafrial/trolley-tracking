@@ -27,6 +27,7 @@ export interface SceneItem {
   durationFrames: number;
   sequenceDurationFrames: number;
   transitionAfterFrames: number;
+  hookEndLocalFrame?: number;
   endFrame: number;
   segments: VoiceSegment[];
 }

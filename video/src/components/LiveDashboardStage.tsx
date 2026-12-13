@@ -39,15 +39,22 @@ interface TrolleyDashboardAPI {
   resolveMissingTrolley(trolleyId: string): void;
   showSensorTooltip(el: Element): void;
   showTrolleyTooltip(el: Element): void;
-  hideTrolleyTooltip(): void;
+  hideTrolleyTooltip(force?: boolean): void;
   closeDetailModal(immediate?: boolean): void;
   closeSecondaryModal(immediate?: boolean): void;
+  startClockTick?(): void;
+  stopClockTick?(): void;
+  showToast?(message: string): void;
   _openSearchSuggestions?(rawQuery: string): void;
+  _scrollAndPulse?(selector: string, instant?: boolean): void;
+  _positionTooltip?(anchorEl: Element, kind: string): void;
   _renderAlertBanner?(force?: boolean): void;
 }
 
 interface DashboardWindow extends Window {
   TrolleyDashboard?: TrolleyDashboardAPI;
+  __remotionKeepTooltip?: boolean;
+  __remotionPatched?: boolean;
 }
 
 interface MeasuredBeatLayout {
@@ -92,37 +99,131 @@ function injectCaptureOverrides(doc: Document): void {
   style.id = '__remotion_stage_css';
   style.textContent = `
     *, *::before, *::after {
+      animation: none !important;
       transition: none !important;
       scroll-behavior: auto !important;
     }
     html, body {
       overflow: hidden !important;
     }
-    .alert-ticker-track--running {
-      animation: none !important;
+    /* Block accidental :hover / :focus-within popover openings; only .is-open controls it */
+    .toolbar-alert-wrap:hover .alert-popover,
+    .toolbar-alert-wrap:focus-within .alert-popover {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .toolbar-alert-wrap.is-open .alert-popover {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translate(-50%, 0) !important;
+    }
+    .trolley-tooltip.is-visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
     }
   `;
   doc.head.appendChild(style);
 }
 
-function cleanDashboardState(doc: Document, dash: TrolleyDashboardAPI): void {
-  dash.hideTrolleyTooltip();
+function patchDashboardDeterministic(win: DashboardWindow, doc: Document, dash: TrolleyDashboardAPI): void {
+  if (win.__remotionPatched) return;
+  win.__remotionPatched = true;
+
+  dash.stopClockTick?.();
+  dash.startClockTick = () => dash;
+
+  const origHide = dash.hideTrolleyTooltip.bind(dash);
+  dash.hideTrolleyTooltip = (force?: boolean) => {
+    if (!force && win.__remotionKeepTooltip) {
+      return;
+    }
+    origHide();
+  };
+
+  // Replace async RAF+setTimeout _scrollAndPulse with 100% synchronous deterministic positioning
+  dash._scrollAndPulse = (selector: string) => {
+    const prevEls = doc.querySelectorAll('.is-highlighted');
+    prevEls.forEach((node) => node.classList.remove('is-highlighted'));
+    if (!selector) return;
+    const target = doc.querySelector(selector);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'center', inline: 'center' });
+    void doc.body.offsetHeight;
+    target.classList.add('is-highlighted');
+  };
+
+  // Replace smooth scrollBy with deterministic absolute scrollLeft
+  dash.scrollStorageArea = (areaId: string, deltaPx: number) => {
+    const track = doc.querySelector(`[data-track-area="${CSS.escape(areaId)}"]`) as HTMLElement | null;
+    if (track) {
+      track.scrollLeft = Math.max(0, deltaPx);
+    }
+    return dash;
+  };
+
+  // Replace wall-clock auto-removing toast with persistent deterministic toast
+  dash.showToast = (message: string) => {
+    const region = doc.getElementById('toast-region');
+    if (!region) return dash;
+    region.innerHTML = '';
+    const el = doc.createElement('div');
+    el.className = 'toast-item';
+    el.textContent = message;
+    region.appendChild(el);
+    return dash;
+  };
+}
+
+function cleanDashboardState(
+  win: DashboardWindow,
+  doc: Document,
+  dash: TrolleyDashboardAPI,
+  resetMutated: boolean
+): void {
+  win.__remotionKeepTooltip = false;
+  dash.hideTrolleyTooltip(true);
   dash.closeSecondaryModal(true);
   dash.closeDetailModal(true);
+
+  if (resetMutated) {
+    dash.reset();
+    injectCaptureOverrides(doc);
+    win.__remotionPatched = false;
+    patchDashboardDeterministic(win, doc, dash);
+  }
+
   dash.setAlertBannerOverride(null);
   const alertWrap = doc.getElementById('toolbar-alert-wrap');
   if (alertWrap) alertWrap.classList.remove('is-open');
   const suggestDrop = doc.getElementById('search-suggest-dropdown');
   if (suggestDrop) suggestDrop.hidden = true;
+  const toastRegion = doc.getElementById('toast-region');
+  if (toastRegion) toastRegion.innerHTML = '';
+  const vp = doc.getElementById('floor-scroll-viewport');
+  if (vp) vp.scrollTop = 0;
+  const dBody = doc.getElementById('detail-modal-body');
+  if (dBody) dBody.scrollTop = 0;
+  const sBody = doc.getElementById('secondary-modal-body');
+  if (sBody) sBody.scrollTop = 0;
+  doc.querySelectorAll('[data-track-area]').forEach((el) => {
+    (el as HTMLElement).scrollLeft = 0;
+  });
+  doc.querySelectorAll('.is-highlighted').forEach((el) => {
+    el.classList.remove('is-highlighted');
+  });
 }
 
 function applyAction(
+  win: DashboardWindow,
   doc: Document,
   dash: TrolleyDashboardAPI,
   action: DashboardAction,
-  typedChars: number
+  typedChars: number,
+  resetMutated: boolean
 ): void {
-  cleanDashboardState(doc, dash);
+  cleanDashboardState(win, doc, dash, resetMutated);
 
   switch (action.type) {
     case 'resetFloor': {
@@ -134,6 +235,8 @@ function applyAction(
     }
     case 'setTab': {
       dash.setSearch('');
+      dash.setStorageFilter('all');
+      dash.setMissingFilter('all');
       dash.setTab(action.tab);
       if (action.tab === 'storage' && action.filter) {
         dash.setStorageFilter(action.filter);
@@ -178,8 +281,12 @@ function applyAction(
         `[data-tooltip-sensor-machine="${action.machineId}"][data-tooltip-sensor-slot="${action.slot}"]`
       );
       if (el) {
-        el.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' });
+        el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'center', inline: 'center' });
+        void doc.body.offsetHeight;
+        win.__remotionKeepTooltip = true;
         dash.showSensorTooltip(el);
+        void doc.body.offsetHeight;
+        dash._positionTooltip?.(el, 'sensor');
       }
       break;
     }
@@ -188,8 +295,12 @@ function applyAction(
       dash.setTab('produksi');
       const el = doc.querySelector(action.selector);
       if (el) {
-        el.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' });
+        el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'center', inline: 'center' });
+        void doc.body.offsetHeight;
+        win.__remotionKeepTooltip = true;
         dash.showTrolleyTooltip(el);
+        void doc.body.offsetHeight;
+        dash._positionTooltip?.(el, 'trolley');
       }
       break;
     }
@@ -200,9 +311,15 @@ function applyAction(
         action.machineId,
         action.highlightTrolleyId ? { highlightTrolleyId: action.highlightTrolleyId } : undefined
       );
+      void doc.body.offsetHeight;
       if (action.hoverRowSelector) {
         const row = doc.querySelector(action.hoverRowSelector);
-        if (row) dash.showTrolleyTooltip(row);
+        if (row) {
+          win.__remotionKeepTooltip = true;
+          dash.showTrolleyTooltip(row);
+          void doc.body.offsetHeight;
+          dash._positionTooltip?.(row, 'trolley');
+        }
       }
       break;
     }
@@ -261,6 +378,7 @@ function applyAction(
       dash.setTab('produksi');
       dash.openOrderListModal();
       dash.openOrderJourneyModal(action.orderId);
+      void doc.body.offsetHeight;
       const secBody = doc.getElementById('secondary-modal-body');
       if (secBody && typeof action.scrollBodyTop === 'number') {
         secBody.scrollTop = action.scrollBodyTop;
@@ -269,36 +387,101 @@ function applyAction(
     }
     case 'scrollStorageCarousel': {
       dash.setSearch('');
+      dash.setStorageFilter('all');
       dash.setTab('storage');
+      const vp = doc.getElementById('floor-scroll-viewport');
+      if (vp && typeof action.scrollTop === 'number') {
+        vp.scrollTop = action.scrollTop;
+      }
       dash.scrollStorageArea(action.areaId, action.deltaPx);
       if (action.bayTooltipCode) {
         const bayEl = doc.querySelector(`[data-bay-code="${action.bayTooltipCode}"]`);
         if (bayEl) {
-          bayEl.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' });
+          bayEl.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'center', inline: 'center' });
+          void doc.body.offsetHeight;
+          win.__remotionKeepTooltip = true;
           dash.showTrolleyTooltip(bayEl);
+          void doc.body.offsetHeight;
+          dash._positionTooltip?.(bayEl, 'trolley');
         }
       }
       break;
     }
     case 'openMissingAudit': {
       dash.setSearch('');
+      dash.setMissingFilter('all');
       dash.setTab('missing');
       dash.openMissingAuditModal(action.trolleyId);
       break;
     }
     case 'locateMissingBay': {
       dash.setSearch('');
+      dash.setStorageFilter('all');
       dash.setTab('storage');
       dash.focusStorageBay(action.bayCode);
       break;
     }
     case 'resolveMissing': {
       dash.setSearch('');
+      dash.setMissingFilter('all');
       dash.setTab('missing');
       dash.resolveMissingTrolley(action.trolleyId);
       break;
     }
   }
+  void doc.body.offsetHeight;
+}
+
+function measureBeatTargets(
+  doc: Document,
+  beat: DirectorBeat,
+  inPreClick: boolean
+): {
+  cameraCenter: { x: number; y: number };
+  spotlightRect: RectBox | null;
+  cursorPos: { x: number; y: number } | null;
+} {
+  if (inPreClick && beat.preClick) {
+    const clickRect = measureSelectorRect(doc, beat.preClick.selector);
+    const ox = beat.preClick.offsetX ?? 0.5;
+    const oy = beat.preClick.offsetY ?? 0.52;
+    return {
+      cameraCenter: clickRect
+        ? { x: clickRect.x + clickRect.width / 2, y: clickRect.y + clickRect.height / 2 }
+        : { x: STAGE_W / 2, y: STAGE_H / 2 },
+      spotlightRect: clickRect,
+      cursorPos: clickRect
+        ? { x: clickRect.x + clickRect.width * ox, y: clickRect.y + clickRect.height * oy }
+        : null,
+    };
+  }
+
+  const camRect = beat.camera.unionSelectors
+    ? measureUnionRect(doc, beat.camera.unionSelectors)
+    : measureSelectorRect(doc, beat.camera.targetSelector);
+
+  const spotRect = beat.spotlight
+    ? beat.spotlight.unionSelectors
+      ? measureUnionRect(doc, beat.spotlight.unionSelectors)
+      : measureSelectorRect(doc, beat.spotlight.selector)
+    : null;
+
+  const cursorRect = beat.cursor?.selector ? measureSelectorRect(doc, beat.cursor.selector) : null;
+  const cursorOffsetX = beat.cursor?.offsetX ?? 0.52;
+  const cursorOffsetY = beat.cursor?.offsetY ?? 0.55;
+
+  return {
+    cameraCenter: camRect
+      ? { x: camRect.x + camRect.width / 2, y: camRect.y + camRect.height / 2 }
+      : { x: STAGE_W / 2, y: STAGE_H / 2 },
+    spotlightRect: spotRect,
+    cursorPos: cursorRect
+      ? {
+          x: cursorRect.x + cursorRect.width * cursorOffsetX,
+          y: cursorRect.y + cursorRect.height * cursorOffsetY,
+        }
+      : null,
+  };
 }
 
 interface LiveDashboardStageProps {
@@ -321,9 +504,13 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
   const bootHandleRef = useRef<number | null>(null);
   const layoutCacheRef = useRef<Record<string, MeasuredBeatLayout>>({});
   const appliedKeyRef = useRef<string>('');
+  const mutatedStateRef = useRef<boolean>(false);
 
   const [iframeReady, setIframeReady] = useState(false);
   const [measuredLayout, setMeasuredLayout] = useState<MeasuredBeatLayout | null>(null);
+
+  const preDelay = activeBeat.preClick ? activeBeat.preClick.delayFrames ?? 14 : 0;
+  const inPreClick = Boolean(activeBeat.preClick && frame < activeBeat.atFrame + preDelay);
 
   // Compute partial character count during typing beats
   const typedChars = useMemo(() => {
@@ -334,8 +521,9 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
     return Math.min(total, Math.max(1, Math.floor(((elapsed + 1) / span) * total)));
   }, [activeBeat, frame]);
 
-  const beatKey =
-    activeBeat.action.type === 'typeSuggest'
+  const beatKey = inPreClick
+    ? `${activeBeat.id}:preclick`
+    : activeBeat.action.type === 'typeSuggest'
       ? `${activeBeat.id}:${typedChars}`
       : activeBeat.id;
 
@@ -378,6 +566,10 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
         return origScroll.call(this, { behavior: 'instant' as ScrollBehavior, block: 'center' });
       };
 
+      if (win.TrolleyDashboard) {
+        patchDashboardDeterministic(win, doc, win.TrolleyDashboard);
+      }
+
       setIframeReady(true);
       if (bootHandleRef.current !== null) {
         continueRender(bootHandleRef.current);
@@ -399,7 +591,7 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
     waitReady();
   };
 
-  // Drive deterministic alert ticker scrolling per frame without relying on wall-clock CSS animation
+  // Drive deterministic alert ticker scrolling + overtime/standby machine outline glow per frame
   useEffect(() => {
     if (!iframeReady) return;
     const doc = iframeRef.current?.contentDocument;
@@ -410,7 +602,21 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
     } else if (track) {
       track.style.transform = 'none';
     }
-  }, [iframeReady, frame]);
+
+    const pulseWave = 0.5 + 0.5 * Math.sin((frame / 30) * Math.PI * 1.4);
+    const overGlow = 0.14 + 0.28 * pulseWave;
+    const standbyGlow = 0.12 + 0.26 * pulseWave;
+    doc.querySelectorAll('.machine-card--overtarget, .machine-card--error').forEach((el) => {
+      const hEl = el as HTMLElement;
+      hEl.style.borderColor = `rgba(239, 68, 68, ${(0.45 + 0.52 * pulseWave).toFixed(2)})`;
+      hEl.style.boxShadow = `0 0 0 1px rgba(239, 68, 68, ${overGlow.toFixed(2)}), 0 0 14px rgba(239, 68, 68, ${(overGlow * 0.7).toFixed(2)})`;
+    });
+    doc.querySelectorAll('.machine-card--standby').forEach((el) => {
+      const hEl = el as HTMLElement;
+      hEl.style.borderColor = `rgba(250, 204, 21, ${(0.42 + 0.54 * pulseWave).toFixed(2)})`;
+      hEl.style.boxShadow = `0 0 0 1px rgba(250, 204, 21, ${standbyGlow.toFixed(2)}), 0 0 12px rgba(250, 204, 21, ${(standbyGlow * 0.65).toFixed(2)})`;
+    });
+  }, [iframeReady, frame, beatKey]);
 
   // Idempotently apply active beat state and measure real element coordinates inside iframe
   useEffect(() => {
@@ -430,83 +636,129 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
     const h = delayRender(`Applying beat ${beatKey}`);
 
     try {
-      applyAction(doc, dash, activeBeat.action, typedChars);
+      // If prevBeat exists and hasn't been measured in this Chrome worker yet, measure it synchronously
+      // so fromCenter and prevCursorPos are 100% deterministic across all concurrent Chrome tabs.
+      if (prevBeat && !layoutCacheRef.current[prevBeat.id]) {
+        const prevChars =
+          prevBeat.action.type === 'typeSuggest' ? prevBeat.action.text.length : 0;
+        const needResetPrev =
+          mutatedStateRef.current && prevBeat.action.type !== 'resolveMissing';
+        if (needResetPrev) mutatedStateRef.current = false;
+        applyAction(win, doc, dash, prevBeat.action, prevChars, needResetPrev);
+        if (prevBeat.action.type === 'resolveMissing') mutatedStateRef.current = true;
+        const prevMeasured = measureBeatTargets(doc, prevBeat, false);
+        layoutCacheRef.current[prevBeat.id] = {
+          key: prevBeat.id,
+          ...prevMeasured,
+        };
+      }
+
+      const targetAction =
+        inPreClick && activeBeat.preClick
+          ? activeBeat.preClick.setupAction ?? prevBeat?.action ?? { type: 'resetFloor', scrollTop: 0 }
+          : activeBeat.action;
+
+      const needResetNow =
+        mutatedStateRef.current && targetAction.type !== 'resolveMissing';
+      if (needResetNow) mutatedStateRef.current = false;
+      applyAction(win, doc, dash, targetAction, typedChars, needResetNow);
+      if (targetAction.type === 'resolveMissing') mutatedStateRef.current = true;
     } catch {
       // Fall through cleanly to measure fallback
     }
 
     win.requestAnimationFrame(() => {
-      win.requestAnimationFrame(() => {
-        if (cancelled) {
-          continueRender(h);
-          return;
-        }
-        const camRect = activeBeat.camera.unionSelectors
-          ? measureUnionRect(doc, activeBeat.camera.unionSelectors)
-          : measureSelectorRect(doc, activeBeat.camera.targetSelector);
-
-        const spotRect = activeBeat.spotlight
-          ? activeBeat.spotlight.unionSelectors
-            ? measureUnionRect(doc, activeBeat.spotlight.unionSelectors)
-            : measureSelectorRect(doc, activeBeat.spotlight.selector)
-          : null;
-
-        const cursorRect = activeBeat.cursor?.selector
-          ? measureSelectorRect(doc, activeBeat.cursor.selector)
-          : null;
-
-        const cursorOffsetX = activeBeat.cursor?.offsetX ?? 0.52;
-        const cursorOffsetY = activeBeat.cursor?.offsetY ?? 0.55;
-        const layout: MeasuredBeatLayout = {
-          key: beatKey,
-          cameraCenter: camRect
-            ? { x: camRect.x + camRect.width / 2, y: camRect.y + camRect.height / 2 }
-            : { x: STAGE_W / 2, y: STAGE_H / 2 },
-          spotlightRect: spotRect,
-          cursorPos: cursorRect
-            ? {
-                x: cursorRect.x + cursorRect.width * cursorOffsetX,
-                y: cursorRect.y + cursorRect.height * cursorOffsetY,
-              }
-            : null,
-        };
-
-        appliedKeyRef.current = beatKey;
-        layoutCacheRef.current[beatKey] = layout;
-        // Also store base beat id fallback so previous camera interpolation has immediate coordinates
-        layoutCacheRef.current[activeBeat.id] = layout;
-        setMeasuredLayout(layout);
+      if (cancelled) {
         continueRender(h);
-      });
+        return;
+      }
+      const measured = measureBeatTargets(doc, activeBeat, inPreClick);
+      const layout: MeasuredBeatLayout = {
+        key: beatKey,
+        cameraCenter: measured.cameraCenter,
+        spotlightRect: measured.spotlightRect,
+        cursorPos: measured.cursorPos,
+      };
+
+      appliedKeyRef.current = beatKey;
+      layoutCacheRef.current[beatKey] = layout;
+      if (!inPreClick) {
+        layoutCacheRef.current[activeBeat.id] = layout;
+      }
+      setMeasuredLayout(layout);
+      continueRender(h);
     });
 
     return () => {
       cancelled = true;
       continueRender(h);
     };
-  }, [iframeReady, beatKey, activeBeat, typedChars]);
+  }, [iframeReady, beatKey, activeBeat, prevBeat, typedChars, inPreClick]);
 
   // Smoothly interpolate camera zoom + clamped pan between prevBeat and activeBeat
   const prevLayout = prevBeat ? layoutCacheRef.current[prevBeat.id] : null;
-  const targetScale = activeBeat.camera.scale;
-  const fromScale = prevBeat ? prevBeat.camera.scale : 1.0;
+  const activeEaseStart = activeBeat.atFrame + preDelay;
 
-  const targetCenter =
+  let targetScale = activeBeat.camera.scale;
+  let fromScale = prevBeat ? prevBeat.camera.scale : 1.0;
+
+  // Deterministic subtle Ken Burns drift on hook / overview shots when camera scale stays steady
+  const driftAmt = activeBeat.camera.driftScale ?? 0;
+  if (driftAmt > 0 && !inPreClick) {
+    const nextBeat = activeBeatIdx + 1 < beats.length ? beats[activeBeatIdx + 1] : null;
+    const span = nextBeat ? Math.max(30, nextBeat.atFrame - activeEaseStart) : 160;
+    targetScale += interpolate(
+      frame - activeEaseStart,
+      [0, span],
+      [0, driftAmt],
+      { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+    );
+  }
+
+  let targetCenter =
     measuredLayout?.key === beatKey
       ? measuredLayout.cameraCenter
       : layoutCacheRef.current[activeBeat.id]?.cameraCenter || { x: STAGE_W / 2, y: STAGE_H / 2 };
 
-  const fromCenter = prevLayout?.cameraCenter || { x: STAGE_W / 2, y: STAGE_H / 2 };
+  let fromCenter = prevLayout?.cameraCenter || { x: STAGE_W / 2, y: STAGE_H / 2 };
+  let tCam = 1;
 
-  const easeFrames = activeBeat.camera.easeFrames ?? 14;
-  const tCam =
-    activeBeatIdx === 0 || easeFrames <= 0
-      ? 1
-      : interpolate(frame - activeBeat.atFrame, [0, easeFrames], [0, 1], {
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-          easing: Easing.bezier(0.22, 1, 0.36, 1),
-        });
+  if (inPreClick) {
+    // Hold steady framing during preClick so user clearly sees cursor glide & click the element
+    if (prevBeat && !activeBeat.preClick?.setupAction) {
+      targetScale = prevBeat.camera.scale;
+      fromScale = prevBeat.camera.scale;
+      targetCenter = prevLayout?.cameraCenter || { x: STAGE_W / 2, y: STAGE_H / 2 };
+      fromCenter = targetCenter;
+    } else {
+      targetScale = Math.min(1.38, activeBeat.camera.scale > 1.38 ? 1.28 : 1.16);
+      fromScale = prevBeat ? prevBeat.camera.scale : 1.0;
+      const preLayout = layoutCacheRef.current[beatKey];
+      targetCenter = preLayout?.cameraCenter || measuredLayout?.cameraCenter || { x: STAGE_W / 2, y: STAGE_H / 2 };
+      tCam = interpolate(frame - activeBeat.atFrame, [0, 8], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.bezier(0.22, 1, 0.36, 1),
+      });
+    }
+  } else {
+    if (activeBeat.preClick) {
+      fromScale = prevBeat && !activeBeat.preClick.setupAction ? prevBeat.camera.scale : 1.16;
+      const preCached = layoutCacheRef.current[`${activeBeat.id}:preclick`];
+      if (preCached) {
+        fromCenter = preCached.cameraCenter;
+      }
+    }
+    const easeFrames = activeBeat.camera.easeFrames ?? 14;
+    tCam =
+      (activeBeatIdx === 0 && !activeBeat.preClick) || easeFrames <= 0
+        ? 1
+        : interpolate(frame - activeEaseStart, [0, easeFrames], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+            easing: Easing.bezier(0.22, 1, 0.36, 1),
+          });
+  }
 
   const curScale = fromScale + (targetScale - fromScale) * tCam;
   const curCx = fromCenter.x + (targetCenter.x - fromCenter.x) * tCam;
@@ -527,15 +779,17 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
   const tx = STAGE_W / 2 - clampedCx * curScale;
   const ty = STAGE_H / 2 - clampedCy * curScale;
 
-  // Stage container height fits cleanly inside 1848x900 viewport -> scale factor ~1.046
   const activeSpotRect =
     measuredLayout?.key === beatKey ? measuredLayout.spotlightRect : null;
   const activeCursorPos =
     measuredLayout?.key === beatKey ? measuredLayout.cursorPos : null;
   const prevCursorPos = prevLayout?.cursorPos || { x: STAGE_W * 0.5, y: STAGE_H * 0.5 };
 
-  // Keep beat lookup stable across renders (unused param avoids lint issues cleanly)
-  void beats;
+  const showSpotlight = Boolean(activeBeat.spotlight && !inPreClick && activeSpotRect);
+  const showCursor = Boolean(
+    activeCursorPos && (inPreClick || activeBeat.cursor)
+  );
+  const clickOffset = inPreClick ? Math.max(4, preDelay - 4) : 10;
 
   return (
     <div
@@ -547,7 +801,7 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
         backgroundColor: '#070d19',
       }}
     >
-      {/* Camera Zoom + Pan Group (No will-change: transform so Chromium keeps vector crisp at 2.15x) */}
+      {/* Camera Zoom + Pan Group */}
       <div
         style={{
           position: 'absolute',
@@ -574,13 +828,13 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
         />
 
         {/* Vector SVG Spotlight Overlay inside camera space so highlight locks 1:1 with UI */}
-        {activeBeat.spotlight ? (
+        {showSpotlight && activeBeat.spotlight ? (
           <CameraSpotlightVFX
             rect={activeSpotRect}
             tone={activeBeat.spotlight.tone}
             label={activeBeat.spotlight.label}
             dimOpacity={activeBeat.spotlight.dimOpacity}
-            beatStartFrame={activeBeat.atFrame}
+            beatStartFrame={activeEaseStart}
             cameraScale={curScale}
             visibleBounds={{
               minX: clampedCx - halfVisibleW,
@@ -591,15 +845,17 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
           />
         ) : null}
 
-        {/* Animated Virtual Pointer Cursor + Click Ripple */}
+        {/* Animated Virtual Pointer Cursor + Double-Ring Click Ripple */}
         <VirtualCursorVFX
-          visible={Boolean(activeBeat.cursor && activeCursorPos)}
+          visible={showCursor}
           fromX={prevCursorPos.x}
           fromY={prevCursorPos.y}
           toX={activeCursorPos?.x ?? STAGE_W / 2}
           toY={activeCursorPos?.y ?? STAGE_H / 2}
-          beatStartFrame={activeBeat.atFrame}
-          clickRipple={activeBeat.cursor?.clickRipple}
+          beatStartFrame={inPreClick ? activeBeat.atFrame : activeEaseStart}
+          clickRipple={inPreClick ? true : activeBeat.cursor?.clickRipple}
+          glideFrames={inPreClick ? Math.max(5, preDelay - 4) : 10}
+          clickAtOffset={clickOffset}
         />
       </div>
 
@@ -615,4 +871,3 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
     </div>
   );
 };
-

@@ -11,7 +11,7 @@ const SFX_DURATION_FRAMES: Record<string, number> = {
   'curious-riser': 32,
   'zoom-in': 14,
   'whoosh-soft': 18,
-  'click-ui': 6,
+  'click-ui': 8,
   'hover-tick': 6,
   'alert-ping': 26,
   'modal-open': 16,
@@ -96,7 +96,7 @@ export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({ timeline }) =>
         ))
       )}
 
-      {/* 5. Beat-Exact Cinema SFX Cues & Transition Whooshes */}
+      {/* 5. Beat-Exact Cinema SFX Cues, Pre-Click Tactile SFX & Transition Whooshes */}
       {timeline.scenes.map((scene) => {
         const plan = SCENE_DIRECTOR_PLANS[scene.sceneNumber];
         const beats = plan?.beats ?? [];
@@ -104,10 +104,34 @@ export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({ timeline }) =>
 
         return (
           <React.Fragment key={`sfx-${scene.id}`}>
-            {/* Beat-synchronized SFX cues (zoom-in, keycap-tap, curious-riser, alert-ping, etc.) */}
+            {/* Pre-click UI SFX right at exact pointer impact frame before action fires */}
+            {beats.map((beat) => {
+              if (!beat.preClick || !hasSfx('click-ui')) return null;
+              const preDelay = beat.preClick.delayFrames ?? 14;
+              const impactLocal = beat.atFrame + Math.max(4, preDelay - 4);
+              const startAt = Math.max(0, scene.startFrame + impactLocal);
+              return (
+                <Sequence
+                  key={`preclick-sfx-${beat.id}`}
+                  from={startAt}
+                  durationInFrames={SFX_DURATION_FRAMES['click-ui']}
+                  name={`SFX Click: ${beat.id}`}
+                >
+                  <Audio
+                    src={staticFile('sfx/click-ui.mp3')}
+                    volume={beat.preClick.sfxVolume ?? 0.34}
+                  />
+                </Sequence>
+              );
+            })}
+
+            {/* Beat-synchronized SFX cues (shifted after preClick delay when preClick exists) */}
             {beats.map((beat) => {
               if (!beat.sfx || !hasSfx(beat.sfx)) return null;
-              const startAt = Math.max(0, scene.startFrame + beat.atFrame);
+              const preDelay = beat.preClick ? beat.preClick.delayFrames ?? 14 : 0;
+              // Avoid double-triggering click-ui at the exact same beat if preClick already played click-ui
+              if (beat.preClick && beat.sfx === 'click-ui') return null;
+              const startAt = Math.max(0, scene.startFrame + beat.atFrame + preDelay);
               const dur = SFX_DURATION_FRAMES[beat.sfx] || 20;
               return (
                 <Sequence
@@ -126,7 +150,7 @@ export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({ timeline }) =>
 
             {/* Scene Transition Whoosh cleanly bridging between scenes */}
             {scene.transitionAfterFrames > 0 && hasSfx('whoosh-soft') ? (
-              <Sequence from={Math.max(0, scene.endFrame - 4)} durationInFrames={18}>
+              <Sequence from={Math.max(0, scene.endFrame - 6)} durationInFrames={18}>
                 <Audio src={staticFile('sfx/whoosh-soft.mp3')} volume={0.28} />
               </Sequence>
             ) : null}

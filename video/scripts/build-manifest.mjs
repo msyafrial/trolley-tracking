@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 const FPS = 30;
 const INTRO_DURATION_FRAMES = 78; // 2.6s animated Cold Open before Scene 1 begins
-const TRANSITION_FRAMES = 15;     // 0.5s @remotion/transitions cross-overlap between scenes
+const TRANSITION_FRAMES = 20;     // 0.67s smooth @remotion/transitions cross-overlap between scenes
 const SCENE_LEAD_FRAMES = 8;      // 0.27s visual settle before each scene VO starts
 const HOOK_TO_MAIN_GAP_FRAMES = 12;
 const SCENE_GAP_FRAMES = 18;
@@ -294,6 +294,11 @@ function main() {
 
   const parsedScenes = parseScriptMarkdown(mdText);
 
+  const alignmentPath = path.join(ROOT, 'src', 'data', 'vo-alignment.json');
+  const voAlignment = fs.existsSync(alignmentPath)
+    ? JSON.parse(fs.readFileSync(alignmentPath, 'utf-8'))
+    : {};
+
   let cursorFrame = INTRO_DURATION_FRAMES;
   const timelineScenes = [];
   const allVoIntervals = [];
@@ -304,6 +309,7 @@ function main() {
     const sceneStartFrame = cursorFrame;
     cursorFrame += sIdx === 0 ? 10 : SCENE_LEAD_FRAMES;
     const segmentItems = [];
+    let hookEndLocalFrame = 0;
 
     for (let vIdx = 0; vIdx < scene.segments.length; vIdx++) {
       const seg = scene.segments[vIdx];
@@ -317,7 +323,32 @@ function main() {
       const startFrame = cursorFrame;
       const endFrame = startFrame + durationFrames;
 
-      const cues = buildTimedCues(seg.subtitleText, startFrame, durationFrames);
+      if (seg.kind === 'hook') {
+        hookEndLocalFrame = endFrame - sceneStartFrame;
+      }
+
+      const aligned = voAlignment[seg.file];
+      let cues;
+      if (aligned && Array.isArray(aligned.cues) && aligned.cues.length > 0) {
+        let prevEnd = startFrame;
+        cues = aligned.cues.map((c, idx) => {
+          const isLast = idx === aligned.cues.length - 1;
+          let sF = Math.max(prevEnd, startFrame + Math.round(c.startSec * FPS));
+          sF = Math.min(sF, endFrame - 2);
+          let eF = isLast
+            ? Math.min(endFrame, Math.max(sF + 4, startFrame + Math.round(c.endSec * FPS)))
+            : Math.min(endFrame - 1, Math.max(sF + 4, startFrame + Math.round(c.endSec * FPS)));
+          prevEnd = eF;
+          return {
+            startFrame: sF,
+            endFrame: eF,
+            text: c.text,
+          };
+        });
+      } else {
+        cues = buildTimedCues(seg.subtitleText, startFrame, durationFrames);
+      }
+
       allCues.push(...cues);
       allVoIntervals.push({ startFrame, endFrame, file: seg.file });
 
@@ -359,6 +390,7 @@ function main() {
       // Add overlap frames so TransitionSeries places scene i+1 at exact cursorFrame
       sequenceDurationFrames: visualDurationFrames + transitionAfterFrames,
       transitionAfterFrames,
+      hookEndLocalFrame,
       endFrame: cursorFrame,
       segments: segmentItems,
     });

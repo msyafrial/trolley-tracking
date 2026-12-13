@@ -86,9 +86,9 @@ export const TrolleyProductDemo: React.FC = () => {
                     transKind === 'fade'
                       ? linearTiming({ durationInFrames: scene.transitionAfterFrames })
                       : springTiming({
-                          config: { damping: 200 },
-                          durationInFrames: scene.transitionAfterFrames,
-                        })
+                        config: { damping: 24, stiffness: 120 },
+                        durationInFrames: scene.transitionAfterFrames,
+                      })
                   }
                 />
               ) : null}
@@ -97,11 +97,11 @@ export const TrolleyProductDemo: React.FC = () => {
         })}
       </TransitionSeries>
 
-      {/* Branded 4-Pillar Closing End Screen layered cleanly at frame 476 inside Scene 12 */}
+      {/* Branded 4-Pillar Closing End Screen layered cleanly at frame 492 inside Scene 12 */}
       {closingScene ? (
         <Sequence
-          from={closingScene.startFrame + 476}
-          durationInFrames={closingScene.durationFrames - 476}
+          from={closingScene.startFrame + 492}
+          durationInFrames={closingScene.durationFrames - 492}
           name="Closing End Card"
         >
           <ClosingEndCard bgmSrc={timeline.bgmSrc} />
