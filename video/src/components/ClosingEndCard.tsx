@@ -48,8 +48,8 @@ export const ClosingEndCard: React.FC<{ bgmSrc?: string | null }> = ({ bgmSrc })
       style={{
         opacity: bgOpacity,
         backgroundColor: '#070d19',
-        background:
-          'radial-gradient(circle at 50% 38%, rgba(14, 165, 233, 0.17) 0%, #070d19 70%)',
+        backgroundImage:
+          'radial-gradient(circle at 50% 38%, rgba(14, 165, 233, 0.18) 0%, rgba(7, 13, 25, 0.96) 70%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',

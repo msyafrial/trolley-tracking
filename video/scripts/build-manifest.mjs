@@ -163,6 +163,32 @@ function buildTimedCues(text, startFrame, durationFrames) {
   });
 }
 
+function mirrorDashboardApp(appRoot, publicDashboardDir) {
+  const filesToMirror = [
+    'index.html',
+    path.join('css', 'styles.css'),
+    path.join('js', 'data.js'),
+    path.join('js', 'dashboard.js'),
+  ];
+  for (const rel of filesToMirror) {
+    const src = path.join(appRoot, rel);
+    const dst = path.join(publicDashboardDir, rel);
+    if (!fs.existsSync(src)) {
+      throw new Error(`Missing dashboard source file: ${src}`);
+    }
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    const srcStat = fs.statSync(src);
+    const needsCopy =
+      !fs.existsSync(dst) ||
+      fs.statSync(dst).size !== srcStat.size ||
+      Math.abs(fs.statSync(dst).mtimeMs - srcStat.mtimeMs) > 10;
+    if (needsCopy) {
+      fs.copyFileSync(src, dst);
+    }
+  }
+  return filesToMirror.length;
+}
+
 function mirrorDir(srcDir, destDir, extensions) {
   if (!fs.existsSync(srcDir)) return [];
   fs.mkdirSync(destDir, { recursive: true });
@@ -243,6 +269,7 @@ function parseScriptMarkdown(mdText) {
 
 function main() {
   const ffprobeBin = findFfprobe();
+  const appRoot = path.resolve(ROOT, '..');
   const mdPath = path.join(ROOT, 'video-product.md');
   const mdText = fs.readFileSync(mdPath, 'utf-8');
 
@@ -257,11 +284,9 @@ function main() {
         return [];
       })()
     : mirrorDir(path.join(ROOT, 'bgm'), path.join(publicDir, 'bgm'), ['.mp3', '.wav', '.m4a']);
-  const recordingFiles = mirrorDir(
-    path.join(ROOT, 'recordings'),
-    path.join(publicDir, 'recordings'),
-    ['.mp4', '.webm']
-  );
+  // Option 1 renders live HTML/CSS/SVG DOM directly; clean any legacy recordings from public/
+  fs.rmSync(path.join(publicDir, 'recordings'), { recursive: true, force: true });
+  const dashboardCount = mirrorDashboardApp(appRoot, path.join(publicDir, 'dashboard'));
 
   const preferredBgm = noBgm
     ? null
@@ -322,17 +347,13 @@ function main() {
     const transitionAfterFrames = isLastScene ? 0 : TRANSITION_FRAMES;
     const visualDurationFrames = cursorFrame - sceneStartFrame;
 
-    const recordingName = `${scene.id}.mp4`;
-    const hasRecording = recordingFiles.includes(recordingName);
-
     timelineScenes.push({
       sceneNumber: scene.sceneNumber,
       id: scene.id,
       title: scene.title,
       visualHook: scene.visualHook,
       highlights: scene.highlights,
-      recordingSrc: `recordings/${recordingName}`,
-      hasRecording,
+      dashboardSrc: 'dashboard/index.html',
       startFrame: sceneStartFrame,
       durationFrames: visualDurationFrames,
       // Add overlap frames so TransitionSeries places scene i+1 at exact cursorFrame
@@ -347,6 +368,7 @@ function main() {
     fps: FPS,
     width: 1920,
     height: 1080,
+    renderMode: 'live-dom',
     introDurationFrames: INTRO_DURATION_FRAMES,
     introTransitionFrames: TRANSITION_FRAMES,
     introSequenceDurationFrames: INTRO_DURATION_FRAMES + TRANSITION_FRAMES,
@@ -355,7 +377,7 @@ function main() {
     bgmSrc: preferredBgm ? `bgm/${preferredBgm}` : null,
     sfxAvailable: sfxFiles.map((f) => `sfx/${f}`),
     voCount: voFiles.length,
-    recordingsReadyCount: timelineScenes.filter((s) => s.hasRecording).length,
+    dashboardAssetsCount: dashboardCount,
     scenes: timelineScenes,
     voIntervals: allVoIntervals,
     subtitles: allCues,
@@ -368,10 +390,10 @@ function main() {
 
   console.log(`Built ${outPath}`);
   console.log(
-    `Scenes: ${timeline.scenes.length} | VO files: ${timeline.voCount} | Subtitles: ${timeline.subtitles.length} cues | Total: ${timeline.totalDurationSec}s (${timeline.totalDurationFrames} frames @ ${FPS}fps)`
+    `Mode: live-dom | Scenes: ${timeline.scenes.length} | VO files: ${timeline.voCount} | Subtitles: ${timeline.subtitles.length} cues | Total: ${timeline.totalDurationSec}s (${timeline.totalDurationFrames} frames @ ${FPS}fps)`
   );
   console.log(
-    `BGM: ${timeline.bgmSrc || 'NONE'} | SFX: ${sfxFiles.length} | Recordings present: ${timeline.recordingsReadyCount}/${timeline.scenes.length}`
+    `BGM: ${timeline.bgmSrc || 'NONE'} | SFX: ${sfxFiles.length} | Dashboard files mirrored: ${dashboardCount}`
   );
 }
 

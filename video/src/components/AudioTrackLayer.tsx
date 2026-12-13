@@ -1,21 +1,30 @@
 import React from 'react';
 import { Audio, Sequence, interpolate, staticFile, useVideoConfig } from 'remotion';
+import { SCENE_DIRECTOR_PLANS } from '../data/directorScript';
 import type { TimelineManifest } from '../types/timeline';
 
 interface AudioTrackLayerProps {
   timeline: TimelineManifest;
 }
 
-const ALERT_SCENES = new Set([4, 7, 11]);
-const MODAL_SCENES = new Set([6, 8, 9]);
-const SEARCH_TAP_SCENES = new Set([2, 3, 10]);
+const SFX_DURATION_FRAMES: Record<string, number> = {
+  'curious-riser': 32,
+  'zoom-in': 14,
+  'whoosh-soft': 18,
+  'click-ui': 6,
+  'hover-tick': 6,
+  'alert-ping': 26,
+  'modal-open': 16,
+  'keycap-tap': 10,
+  'success-chime': 48,
+};
 
 export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({ timeline }) => {
   const { durationInFrames } = useVideoConfig();
 
-  const hasSfx = (name: string) => timeline.sfxAvailable.includes(`sfx/${name}`);
+  const hasSfx = (name: string) => timeline.sfxAvailable.includes(`sfx/${name}.mp3`);
 
-  // Dynamic studio auto-ducking: lowers ambient music smoothly whenever VO speaks
+  // Dynamic studio auto-ducking whenever BGM is enabled (timeline.bgmSrc !== null)
   const getBgmVolume = (frame: number): number => {
     const baseDuck = 0.085;
     const idleBed = 0.23;
@@ -50,30 +59,30 @@ export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({ timeline }) =>
 
   return (
     <>
-      {/* 1. Warm Ambient Dark-Tech BGM Loop with Automatic VO Ducking */}
+      {/* 1. Optional Ambient BGM Loop with Automatic VO Ducking */}
       {timeline.bgmSrc ? (
         <Audio src={staticFile(timeline.bgmSrc)} loop volume={getBgmVolume} />
       ) : null}
 
       {/* 2. Cold Open Signature Stinger */}
-      {hasSfx('intro-stinger.mp3') ? (
+      {hasSfx('intro-stinger') ? (
         <Sequence from={0} durationInFrames={68} name="SFX: Cold Open Stinger">
           <Audio src={staticFile('sfx/intro-stinger.mp3')} volume={0.44} />
         </Sequence>
       ) : null}
 
-      {/* 3. First Transition Whoosh from Opening Intro into Scene 1 */}
-      {hasSfx('whoosh-soft.mp3') && timeline.introTransitionFrames > 0 ? (
+      {/* 3. Transition Whoosh from Opening Intro into Scene 1 */}
+      {hasSfx('whoosh-soft') && timeline.introTransitionFrames > 0 ? (
         <Sequence
           from={Math.max(0, timeline.introDurationFrames - 3)}
           durationInFrames={18}
           name="SFX: Intro -> Scene 1 Whoosh"
         >
-          <Audio src={staticFile('sfx/whoosh-soft.mp3')} volume={0.34} />
+          <Audio src={staticFile('sfx/whoosh-soft.mp3')} volume={0.32} />
         </Sequence>
       ) : null}
 
-      {/* 4. Exact 23 ElevenLabs Voiceover Clips */}
+      {/* 4. All 23 ElevenLabs Voiceover Clips */}
       {timeline.scenes.flatMap((scene) =>
         scene.segments.map((seg) => (
           <Sequence
@@ -87,58 +96,43 @@ export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({ timeline }) =>
         ))
       )}
 
-      {/* 5. Synchronized Intriguing Hook Risers, Scene Transition Whooshes & UI Accents */}
+      {/* 5. Beat-Exact Cinema SFX Cues & Transition Whooshes */}
       {timeline.scenes.map((scene) => {
-        const hookSeg = scene.segments.find((s) => s.kind === 'hook');
-        const mainSeg = scene.segments.find((s) => s.kind === 'main');
+        const plan = SCENE_DIRECTOR_PLANS[scene.sceneNumber];
+        const beats = plan?.beats ?? [];
         const closingSeg = scene.segments.find((s) => s.kind === 'closing');
 
         return (
           <React.Fragment key={`sfx-${scene.id}`}>
-            {/* Soft intriguing riser right as each Hook poses its question */}
-            {hookSeg && hasSfx('curious-riser.mp3') ? (
-              <Sequence from={Math.max(0, hookSeg.startFrame - 4)} durationInFrames={30}>
-                <Audio src={staticFile('sfx/curious-riser.mp3')} volume={0.28} />
-              </Sequence>
-            ) : null}
+            {/* Beat-synchronized SFX cues (zoom-in, keycap-tap, curious-riser, alert-ping, etc.) */}
+            {beats.map((beat) => {
+              if (!beat.sfx || !hasSfx(beat.sfx)) return null;
+              const startAt = Math.max(0, scene.startFrame + beat.atFrame);
+              const dur = SFX_DURATION_FRAMES[beat.sfx] || 20;
+              return (
+                <Sequence
+                  key={`sfx-${beat.id}`}
+                  from={startAt}
+                  durationInFrames={dur}
+                  name={`SFX: ${beat.id} (${beat.sfx})`}
+                >
+                  <Audio
+                    src={staticFile(`sfx/${beat.sfx}.mp3`)}
+                    volume={beat.sfxVolume ?? 0.28}
+                  />
+                </Sequence>
+              );
+            })}
 
-            {/* Transition whoosh cleanly bridging to the next scene */}
-            {scene.transitionAfterFrames > 0 && hasSfx('whoosh-soft.mp3') ? (
+            {/* Scene Transition Whoosh cleanly bridging between scenes */}
+            {scene.transitionAfterFrames > 0 && hasSfx('whoosh-soft') ? (
               <Sequence from={Math.max(0, scene.endFrame - 4)} durationInFrames={18}>
                 <Audio src={staticFile('sfx/whoosh-soft.mp3')} volume={0.28} />
               </Sequence>
             ) : null}
 
-            {/* Subtle hover crystal tick when main walkthrough begins */}
-            {mainSeg && hasSfx('hover-tick.mp3') ? (
-              <Sequence from={mainSeg.startFrame + 6} durationInFrames={8}>
-                <Audio src={staticFile('sfx/hover-tick.mp3')} volume={0.24} />
-              </Sequence>
-            ) : null}
-
-            {/* Crisp UI tap accent during interactive search/tab/filter scenes */}
-            {SEARCH_TAP_SCENES.has(scene.sceneNumber) && mainSeg && hasSfx('click-ui.mp3') ? (
-              <Sequence from={mainSeg.startFrame + 45} durationInFrames={8}>
-                <Audio src={staticFile('sfx/click-ui.mp3')} volume={0.30} />
-              </Sequence>
-            ) : null}
-
-            {/* Warm radar ping on alert/overtime/missing signal scenes */}
-            {ALERT_SCENES.has(scene.sceneNumber) && mainSeg && hasSfx('alert-ping.mp3') ? (
-              <Sequence from={mainSeg.startFrame + 38} durationInFrames={24}>
-                <Audio src={staticFile('sfx/alert-ping.mp3')} volume={0.25} />
-              </Sequence>
-            ) : null}
-
-            {/* Layered harmonic reveal on multi-modal & hover inspection scenes */}
-            {MODAL_SCENES.has(scene.sceneNumber) && mainSeg && hasSfx('modal-open.mp3') ? (
-              <Sequence from={mainSeg.startFrame + 48} durationInFrames={16}>
-                <Audio src={staticFile('sfx/modal-open.mp3')} volume={0.24} />
-              </Sequence>
-            ) : null}
-
-            {/* Lush resolution chord landing softly as the final CTA settles */}
-            {closingSeg && hasSfx('success-chime.mp3') ? (
+            {/* Final warm resolution chord on Closing CTA */}
+            {closingSeg && hasSfx('success-chime') ? (
               <Sequence from={Math.max(0, closingSeg.endFrame - 12)} durationInFrames={48}>
                 <Audio src={staticFile('sfx/success-chime.mp3')} volume={0.38} />
               </Sequence>

@@ -412,6 +412,63 @@ def generate_ambient_bgm(ffmpeg_bin: str, out_path: pathlib.Path) -> None:
     write_wav_and_convert(ffmpeg_bin, l_buf, r_buf, out_path, bitrate="192k", headroom=0.72)
 
 
+def generate_zoom_in(ffmpeg_bin: str) -> None:
+    """
+    Smooth subtle optical lens focus whoosh for camera zoom-ins.
+    """
+    dur = 0.36
+    n = int(SAMPLE_RATE * dur)
+    l_buf, r_buf = [], []
+    rng = random.Random(303)
+    lp1 = 0.0
+    lp2 = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        u = t / dur
+        bell = math.sin(math.pi * u) ** 1.6
+        noise = rng.uniform(-1.0, 1.0)
+        cutoff = 0.04 + 0.14 * (u ** 1.2)
+        lp1 = lp1 * (1 - cutoff) + noise * cutoff
+        lp2 = lp2 * 0.85 + lp1 * 0.15
+        band = (lp1 - lp2) * 1.9 * bell * 0.34
+        sub = math.sin(2 * math.pi * (62.0 + 34.0 * u) * t) * bell * 0.16
+        tone = math.sin(2 * math.pi * (440.0 + 220.0 * u) * t) * bell * 0.06
+        l_buf.append(sub + band * (1.15 - 0.3 * u) + tone)
+        r_buf.append(sub + band * (0.85 + 0.3 * u) + tone)
+    write_wav_and_convert(ffmpeg_bin, l_buf, r_buf, SFX_DIR / "zoom-in.mp3")
+
+
+def generate_keycap_tap(ffmpeg_bin: str) -> None:
+    """
+    Crisp double damped mechanical keycap press for keyboard shortcut VFX.
+    """
+    dur = 0.16
+    n = int(SAMPLE_RATE * dur)
+    l_buf, r_buf = [], []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p1 = (
+            math.sin(2 * math.pi * (580.0 * math.exp(-t * 95.0) + 185.0) * t)
+            * env_ad(t, 0.001, 0.011)
+            * 0.38
+            + math.sin(2 * math.pi * 2100.0 * t) * env_ad(t, 0.0007, 0.004) * 0.14
+        )
+        t2 = t - 0.065
+        p2 = (
+            (
+                math.sin(2 * math.pi * (620.0 * math.exp(-t2 * 95.0) + 210.0) * t2)
+                * env_ad(t2, 0.001, 0.012)
+                * 0.36
+                + math.sin(2 * math.pi * 2300.0 * t2) * env_ad(t2, 0.0007, 0.004) * 0.14
+            )
+            if t2 >= 0
+            else 0.0
+        )
+        l_buf.append(p1 + p2 * 0.92)
+        r_buf.append(p1 * 0.92 + p2)
+    write_wav_and_convert(ffmpeg_bin, l_buf, r_buf, SFX_DIR / "keycap-tap.mp3")
+
+
 def main() -> None:
     ffmpeg_bin = find_ffmpeg()
     print(f"Using ffmpeg: {ffmpeg_bin}")
@@ -424,7 +481,9 @@ def main() -> None:
     generate_alert_ping(ffmpeg_bin)
     generate_modal_open(ffmpeg_bin)
     generate_success_chime(ffmpeg_bin)
-    print(f"Generated 8 cinematic SFX clips in {SFX_DIR}")
+    generate_zoom_in(ffmpeg_bin)
+    generate_keycap_tap(ffmpeg_bin)
+    print(f"Generated 10 cinematic SFX clips in {SFX_DIR}")
 
     BGM_DIR.mkdir(parents=True, exist_ok=True)
     default_bgm = BGM_DIR / "industrial-tech-bed.mp3"
@@ -434,9 +493,12 @@ def main() -> None:
     ]
     if existing_custom:
         print(f"Custom BGM detected ({existing_custom[0].name}); keeping existing custom BGM untouched.")
-    print("Synthesizing warm seamless ambient industrial-tech BGM loop (32s)...")
-    generate_ambient_bgm(ffmpeg_bin, default_bgm)
-    print(f"Generated {default_bgm}")
+    if not default_bgm.exists():
+        print("Synthesizing warm seamless ambient industrial-tech BGM loop (32s)...")
+        generate_ambient_bgm(ffmpeg_bin, default_bgm)
+        print(f"Generated {default_bgm}")
+    else:
+        print(f"Default BGM already exists ({default_bgm.name}); keeping existing BGM untouched.")
 
 
 if __name__ == "__main__":

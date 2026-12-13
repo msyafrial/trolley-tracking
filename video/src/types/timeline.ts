@@ -22,8 +22,7 @@ export interface SceneItem {
   title: string;
   visualHook: string;
   highlights: string[];
-  recordingSrc: string;
-  hasRecording: boolean;
+  dashboardSrc: string;
   startFrame: number;
   durationFrames: number;
   sequenceDurationFrames: number;
@@ -42,6 +41,7 @@ export interface TimelineManifest {
   fps: number;
   width: number;
   height: number;
+  renderMode: 'live-dom';
   introDurationFrames: number;
   introTransitionFrames: number;
   introSequenceDurationFrames: number;
@@ -50,7 +50,7 @@ export interface TimelineManifest {
   bgmSrc: string | null;
   sfxAvailable: string[];
   voCount: number;
-  recordingsReadyCount: number;
+  dashboardAssetsCount: number;
   scenes: SceneItem[];
   voIntervals: VoInterval[];
   subtitles: SubtitleCue[];

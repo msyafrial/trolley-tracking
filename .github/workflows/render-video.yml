@@ -33,8 +33,9 @@ on:
 
 jobs:
   prepare:
-    name: Prepare Bundle & Master Audio
+    name: Prepare Live Dashboard Bundle & Master Audio
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -124,6 +125,7 @@ jobs:
     name: Render Chunk ${{ matrix.padded }} (${{ matrix.range }})
     needs: prepare
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     strategy:
       fail-fast: true
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}

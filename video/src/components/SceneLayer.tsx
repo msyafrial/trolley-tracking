@@ -1,43 +1,43 @@
 import React from 'react';
-import {
-  AbsoluteFill,
-  OffthreadVideo,
-  Sequence,
-  staticFile,
-  useCurrentFrame,
-} from 'remotion';
-import { SCENE_STORY } from '../data/sceneNarrative';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { SCENE_DIRECTOR_PLANS } from '../data/directorScript';
 import type { SceneItem } from '../types/timeline';
-import { HookTitleCard } from './HookTitleCard';
-import { LaymanCalloutOverlay } from './LaymanCalloutOverlay';
+import { DynamicHeaderBar } from './DynamicHeaderBar';
+import { LiveDashboardStage } from './LiveDashboardStage';
 
 interface SceneLayerProps {
   scene: SceneItem;
 }
 
+const VIEWPORT_H = 900; // 1080 - 96 (top bar) - 84 (subtitle zone)
+const STAGE_SCALE = VIEWPORT_H / 860;
+
 export const SceneLayer: React.FC<SceneLayerProps> = ({ scene }) => {
   const frame = useCurrentFrame();
-  const story = SCENE_STORY[scene.sceneNumber] || {
-    plainTitle: scene.title,
-    plainTagline: '',
-    transitionAfter: 'fade' as const,
-  };
+  const plan = SCENE_DIRECTOR_PLANS[scene.sceneNumber];
+  const beats = plan?.beats ?? [
+    {
+      id: `${scene.id}-default`,
+      atFrame: 0,
+      headerTitle: scene.title,
+      headerSubtitle: '',
+      camera: { scale: 1.0 },
+      action: { type: 'resetFloor' as const, scrollTop: 0 },
+    },
+  ];
 
-  const mainSeg = scene.segments.find((s) => s.kind === 'main');
-  const legendStart = mainSeg
-    ? Math.max(20, mainSeg.startFrame - scene.startFrame + 12)
-    : Math.round(scene.durationFrames * 0.25);
-  const legendDuration = Math.max(90, scene.durationFrames - legendStart - 16);
+  // Resolve the active beat at the current scene-local frame
+  let activeBeatIdx = 0;
+  for (let i = 0; i < beats.length; i++) {
+    if (beats[i].atFrame <= frame) {
+      activeBeatIdx = i;
+    }
+  }
+  const activeBeat = beats[activeBeatIdx];
+  const prevBeat = activeBeatIdx > 0 ? beats[activeBeatIdx - 1] : null;
 
-  const closingCutoff =
-    scene.sceneNumber === 12
-      ? Math.round(scene.durationFrames * 0.44) + 30
-      : scene.sequenceDurationFrames;
-  const showVideo = scene.hasRecording && frame < closingCutoff;
-  const hookDuration =
-    scene.sceneNumber === 12
-      ? Math.max(40, Math.round(scene.durationFrames * 0.44) - 4)
-      : Math.max(40, scene.durationFrames - 8);
+  // On Scene 12, hide header bar as soon as opaque ClosingEndCard enters at local frame 476
+  const hideHeaderForClosing = scene.sceneNumber === 12 && frame >= 472;
 
   return (
     <AbsoluteFill
@@ -48,7 +48,7 @@ export const SceneLayer: React.FC<SceneLayerProps> = ({ scene }) => {
         backgroundSize: '48px 48px',
       }}
     >
-      {/* Top Keynote Header Bar backdrop (keeps overlays 100% outside dashboard area) */}
+      {/* Top 88px Keynote Header Ribbon Backdrop */}
       <div
         style={{
           position: 'absolute',
@@ -56,13 +56,13 @@ export const SceneLayer: React.FC<SceneLayerProps> = ({ scene }) => {
           left: 0,
           right: 0,
           height: 88,
-          backgroundColor: 'rgba(7, 13, 25, 0.94)',
+          backgroundColor: 'rgba(7, 13, 25, 0.96)',
           borderBottom: '1px solid rgba(56, 189, 248, 0.22)',
           zIndex: 30,
         }}
       />
 
-      {/* Dedicated Framed Dashboard Viewport (zero overlap with top bar or bottom subtitles) */}
+      {/* Framed Live HTML/CSS/SVG Dashboard Stage (1400x860 scaled sharply to fit 1848x900) */}
       <div
         style={{
           position: 'absolute',
@@ -72,62 +72,44 @@ export const SceneLayer: React.FC<SceneLayerProps> = ({ scene }) => {
           bottom: 84,
           borderRadius: 14,
           overflow: 'hidden',
-          border: '1px solid rgba(56, 189, 248, 0.24)',
-          boxShadow: '0 20px 52px rgba(0, 0, 0, 0.65)',
+          border: '1px solid rgba(56, 189, 248, 0.26)',
+          boxShadow: '0 20px 56px rgba(0, 0, 0, 0.68)',
           backgroundColor: '#070d19',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
         }}
       >
-        {showVideo ? (
-          <OffthreadVideo
-            src={staticFile(scene.recordingSrc)}
-            muted
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-            }}
+        <div
+          style={{
+            width: 1400,
+            height: 860,
+            transform: `scale(${STAGE_SCALE})`,
+            transformOrigin: 'center center',
+            flexShrink: 0,
+          }}
+        >
+          <LiveDashboardStage
+            dashboardSrc={scene.dashboardSrc || 'dashboard/index.html'}
+            beats={beats}
+            activeBeatIdx={activeBeatIdx}
+            activeBeat={activeBeat}
+            prevBeat={prevBeat}
           />
-        ) : !scene.hasRecording ? (
-          <div
-            style={{
-              width: 1120,
-              borderRadius: 16,
-              border: '1px solid rgba(56, 189, 248, 0.35)',
-              backgroundColor: 'rgba(15, 23, 42, 0.85)',
-              padding: '38px 44px',
-              fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif",
-            }}
-          >
-            <h2 style={{ margin: '0 0 10px 0', color: '#f8fafc', fontSize: 34, fontWeight: 800 }}>
-              {story.plainTitle}
-            </h2>
-            <p style={{ margin: 0, color: '#38bdf8', fontSize: 20, fontWeight: 500 }}>
-              {story.plainTagline}
-            </p>
-          </div>
-        ) : null}
+        </div>
       </div>
 
-      {/* Persistent Scene Title Pill (cleanly left-aligned in top 88px header bar) */}
-      <Sequence from={4} durationInFrames={hookDuration}>
-        <HookTitleCard
+      {/* VO-Synced Dynamic Header Title & Legend Chips */}
+      {!hideHeaderForClosing ? (
+        <DynamicHeaderBar
           sceneNumber={scene.sceneNumber}
-          plainTitle={story.plainTitle}
-          plainTagline={story.plainTagline}
-          badgeText={story.badgeText}
-        />
-      </Sequence>
-
-      {/* Plain-Language Legend Badges (cleanly right-aligned in top 88px header bar) */}
-      {story.legendItems && legendDuration > 45 ? (
-        <LaymanCalloutOverlay
-          story={story}
-          sceneNumber={scene.sceneNumber}
-          appearAtFrame={legendStart}
-          durationInFrames={legendDuration}
+          badgeText={activeBeat.headerBadge}
+          headerTitle={activeBeat.headerTitle}
+          headerSubtitle={activeBeat.headerSubtitle}
+          beatStartFrame={activeBeat.atFrame}
+          legendTitle={activeBeat.legendTitle}
+          legendItems={activeBeat.legendItems}
+          isSpotlightScene={Boolean(plan?.isSpotlightScene)}
         />
       ) : null}
     </AbsoluteFill>

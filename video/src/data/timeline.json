@@ -2,6 +2,7 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
+  "renderMode": "live-dom",
   "introDurationFrames": 78,
   "introTransitionFrames": 15,
   "introSequenceDurationFrames": 93,
@@ -14,12 +15,14 @@
     "sfx/curious-riser.mp3",
     "sfx/hover-tick.mp3",
     "sfx/intro-stinger.mp3",
+    "sfx/keycap-tap.mp3",
     "sfx/modal-open.mp3",
     "sfx/success-chime.mp3",
-    "sfx/whoosh-soft.mp3"
+    "sfx/whoosh-soft.mp3",
+    "sfx/zoom-in.mp3"
   ],
   "voCount": 23,
-  "recordingsReadyCount": 12,
+  "dashboardAssetsCount": 4,
   "scenes": [
     {
       "sceneNumber": 1,
@@ -31,8 +34,7 @@
         "Tiga pill kolom stage: `STAGE 1 : KNITTING MACHINES` (biru), `STAGE 2 : DYEING MACHINES` (ungu), `STAGE 3 : FINISHING MACHINES` (amber).",
         "Garis pemisah horizontal putus-putus pada `.stage-column--multi` yang menumpuk banyak mesin paralel dalam satu stage secara otomatis sesuai kebutuhan tiap lini pabrik."
       ],
-      "recordingSrc": "recordings/scene-01.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 78,
       "durationFrames": 1277,
       "sequenceDurationFrames": 1292,
@@ -156,8 +158,7 @@
         "`MACHINE`: perbandingan `Active` vs `Inactive` di seluruh lini.",
         "`SENSOR`: total reader IN/OUT seluruh mesin (`Online` vs `Offline`)."
       ],
-      "recordingSrc": "recordings/scene-02.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 1355,
       "durationFrames": 750,
       "sequenceDurationFrames": 765,
@@ -251,8 +252,7 @@
         "Eksekusi Terkendali: layar tidak bergeser acak setiap ketikan — pencarian baru mengunci saat klik rekomendasi, tombol `Search`, atau tombol `Enter`.",
         "Isolasi Visual & Cross-Tab: `.is-search-dimmed` meredupkan noise sekitar, auto-switch tab (`Production` ↔ `Trolley Storage` ↔ `Missing Trolley`), auto-scroll ke target, dan auto-buka Queue Modal saat mencari troli antrian (`TR-113`)."
       ],
-      "recordingSrc": "recordings/scene-03.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 2105,
       "durationFrames": 2281,
       "sequenceDurationFrames": 2296,
@@ -431,8 +431,7 @@
         "`Inactive`: Seluruh kartu berwarna abu-abu nonaktif (`Off / Idle`, `ORDER ID: -`, LED abu-abu).",
         "`Overtime / Error`: Outline berkedip merah, timer melewati target, progress bar merah penuh (`100%`), dan troli `TROLLEY OUT` otomatis berwarna kuning."
       ],
-      "recordingSrc": "recordings/scene-04.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 4386,
       "durationFrames": 1026,
       "sequenceDurationFrames": 1041,
@@ -541,8 +540,7 @@
         "Troli Kosong vs Bermuatan: troli tanpa muatan (`TR-105`) tetap memakai outline slot online hijau, namun simbolnya berganti ke ikon arsiran bertanda `EMPTY`.",
         "Aturan Warna: Hijau = normal, Kuning = hanya saat transit menuju mesin (`En route`) atau `TROLLEY OUT` mesin overtime, Merah = salah slot/antrian atau kondisi kritis."
       ],
-      "recordingSrc": "recordings/scene-05.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 5412,
       "durationFrames": 1231,
       "sequenceDurationFrames": 1246,
@@ -655,8 +653,7 @@
         "Trolley Telemetry Tooltip: `Major / Minor`, `Remaining Battery`, `Status` error utuh tanpa terpotong, `Order ID`, `Load`, dan `Last Detect`.",
         "Queue Modal (`openQueueModal`): ringkasan `TOTAL QUEUED`, `SENSOR IN`, `OPERATOR`, daftar troli berurutan lengkap `Order ID` + waktu tunggu, hover tooltip per item, serta pengecualian otomatis troli yang sudah berada di dalam slot."
       ],
-      "recordingSrc": "recordings/scene-06.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 6643,
       "durationFrames": 1226,
       "sequenceDurationFrames": 1241,
@@ -770,8 +767,7 @@
         "Modal `Active System Alerts`: 6 filter (`All`, `Over Target`, `Wrong Slot`, `Sensor Offline`, `Missing`, `Low Batt`), search internal, dan paginasi `10 / 20 / 50`.",
         "State normal hijau `All systems normal`."
       ],
-      "recordingSrc": "recordings/scene-07.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 7869,
       "durationFrames": 1158,
       "sequenceDurationFrames": 1173,
@@ -890,8 +886,7 @@
         "Paginasi DOM ketat (`10 / 20 / 50 / page`) menjaga performa tetap ringan meskipun riwayat aset sangat panjang, plus tombol `Locate on Floor`.",
         "Perilaku khusus popup `LOW BATT`: klik baris langsung mengarahkan teknisi ke lokasi fisik troli untuk penggantian baterai cepat."
       ],
-      "recordingSrc": "recordings/scene-08.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 9027,
       "durationFrames": 1590,
       "sequenceDurationFrames": 1605,
@@ -1029,8 +1024,7 @@
         "Grid timing presisi (`IN`, `OUT`, `DURATION` hijau/merah), progress bar tersinkron langsung dengan mesin, chip troli 2 baris rapi (`SLOT IN` di baris atas, `SLOT OUT` di baris bawah), dan node `STORAGE TRANSIT` saat order sedang antri di buffer gudang.",
         "Panel `PROCESS HISTORY` dengan event terbaru di paling atas yang disorot warna sesuai tingkat keparahan, tombol `Locate on Floor`, dan `Close`."
       ],
-      "recordingSrc": "recordings/scene-09.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 10617,
       "durationFrames": 1333,
       "sequenceDurationFrames": 1348,
@@ -1153,8 +1147,7 @@
         "Sidebar kapasitas zona: status `NORMAL`, `HIGH LOAD`, hingga peringatan `LOW BATT` per area.",
         "Empat status bay card: hijau kosong `EMPTY` (`Ready`), kuning transit bermuatan, bay kosong (`AVAILABLE`), dan merah baterai kritis (`Replace Battery`)."
       ],
-      "recordingSrc": "recordings/scene-10.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 11950,
       "durationFrames": 938,
       "sequenceDurationFrames": 953,
@@ -1252,8 +1245,7 @@
         "Kartu 4-panel forensik (`LAST POSITION` + RSSI, `LAST DETECTED`, `LAST BATTERY / BEACON BATTERY`, dan `LOAD & ACTIONS`).",
         "Popup `AUDIT LOG & INSPECTION` + Toast Notification saat pemulihan ke active pool."
       ],
-      "recordingSrc": "recordings/scene-11.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 12888,
       "durationFrames": 1143,
       "sequenceDurationFrames": 1158,
@@ -1362,8 +1354,7 @@
         "Alert Ticker & `ORDER PROCESS FLOW` (`ORDER IN → OUTPUT` + `PROCESS HISTORY`)",
         "`Trolley Storage` & `Missing Trolley` (kapasitas bay & audit forensik)"
       ],
-      "recordingSrc": "recordings/scene-12.mp4",
-      "hasRecording": true,
+      "dashboardSrc": "dashboard/index.html",
       "startFrame": 14031,
       "durationFrames": 1018,
       "sequenceDurationFrames": 1018,

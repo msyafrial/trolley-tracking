@@ -11,7 +11,8 @@ import { iris } from '@remotion/transitions/iris';
 import { slide } from '@remotion/transitions/slide';
 import { wipe } from '@remotion/transitions/wipe';
 import rawTimeline from '../data/timeline.json';
-import { SCENE_STORY, type SceneTransitionKind } from '../data/sceneNarrative';
+import { SCENE_DIRECTOR_PLANS } from '../data/directorScript';
+import type { SceneTransitionKind } from '../data/sceneNarrative';
 import type { TimelineManifest } from '../types/timeline';
 import { AudioTrackLayer } from '../components/AudioTrackLayer';
 import { ClosingEndCard } from '../components/ClosingEndCard';
@@ -49,9 +50,8 @@ export const TrolleyProductDemo: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#070d19' }}>
-      {/* Choreographed Cold Open + 12 Scenes connected by @remotion/transitions */}
+      {/* Choreographed Cold Open + 12 Live Vector Scenes connected by @remotion/transitions */}
       <TransitionSeries>
-        {/* Cold Opening Bumper */}
         <TransitionSeries.Sequence
           durationInFrames={timeline.introSequenceDurationFrames}
           name="00: Cold Open Title"
@@ -67,14 +67,14 @@ export const TrolleyProductDemo: React.FC = () => {
         ) : null}
 
         {timeline.scenes.map((scene) => {
-          const story = SCENE_STORY[scene.sceneNumber];
-          const transKind = story?.transitionAfter || 'fade';
+          const plan = SCENE_DIRECTOR_PLANS[scene.sceneNumber];
+          const transKind = plan?.transitionAfter || 'fade';
 
           return (
             <React.Fragment key={scene.id}>
               <TransitionSeries.Sequence
                 durationInFrames={scene.sequenceDurationFrames}
-                name={`${scene.id}: ${story?.plainTitle || scene.title}`}
+                name={`${scene.id}: ${scene.title}`}
               >
                 <SceneLayer scene={scene} />
               </TransitionSeries.Sequence>
@@ -97,20 +97,18 @@ export const TrolleyProductDemo: React.FC = () => {
         })}
       </TransitionSeries>
 
-      {/* Branded 4-Pillar Closing End Screen layered smoothly over final Scene 12 section */}
+      {/* Branded 4-Pillar Closing End Screen layered cleanly at frame 476 inside Scene 12 */}
       {closingScene ? (
         <Sequence
-          from={closingScene.startFrame + Math.round(closingScene.durationFrames * 0.44)}
-          durationInFrames={
-            closingScene.durationFrames - Math.round(closingScene.durationFrames * 0.44)
-          }
+          from={closingScene.startFrame + 476}
+          durationInFrames={closingScene.durationFrames - 476}
           name="Closing End Card"
         >
           <ClosingEndCard bgmSrc={timeline.bgmSrc} />
         </Sequence>
       ) : null}
 
-      {/* Master Audio (Cold Open Stinger + 23 VO + Intrigue/UI SFX + Auto-Ducked BGM Loop) */}
+      {/* Master Audio (Cold Open Stinger + 23 VO + Beat-Synced SFX + Optional Auto-Ducked BGM) */}
       <AudioTrackLayer timeline={timeline} />
 
       {/* Synchronized Broadcast Subtitle Bar */}

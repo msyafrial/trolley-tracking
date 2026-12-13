@@ -6,6 +6,9 @@ video/build/
 video/.tmp-webm/
 video/.cache/
 
+# Obsolete Playwright recordings (Option 1 renders live dashboard DOM directly in Remotion)
+video/recordings/
+
 # Generated runtime public mirror & final output videos (rebuilt cleanly in CI)
 video/public/
 video/out/
