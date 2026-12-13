@@ -192,19 +192,19 @@ export const ClosingEndCard: React.FC<{ bgmSrc?: string | null }> = ({ bgmSrc })
         </div>
       </div>
 
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 18,
-          right: 28,
-          fontSize: 13,
-          color: '#64748b',
-        }}
-      >
-        {bgmSrc && bgmSrc.toLowerCase().includes('kevin macleod')
-          ? 'Music: "Half Mystery" Kevin MacLeod (incompetech.com) CC BY 4.0 • Voice: elevenlabs.io'
-          : 'Voice narration powered by elevenlabs.io'}
-      </div>
+      {bgmSrc && bgmSrc.toLowerCase().includes('kevin macleod') ? (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 18,
+            right: 28,
+            fontSize: 13,
+            color: '#64748b',
+          }}
+        >
+          Music: &quot;Half Mystery&quot; Kevin MacLeod (incompetech.com) CC BY 4.0
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

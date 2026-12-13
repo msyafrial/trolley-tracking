@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SCENE_DIRECTOR_PLANS } from '../data/directorScript';
 import { SCENE_STORY } from '../data/sceneNarrative';
 import type { SceneItem } from '../types/timeline';
@@ -49,6 +49,21 @@ export const SceneLayer: React.FC<SceneLayerProps> = ({ scene }) => {
   const stageOpacity = interpolate(frame, [0, 10], [0.85, 1], { extrapolateRight: 'clamp' });
   const stageScale = interpolate(sceneEnter, [0, 1], [0.985, 1]);
 
+  // Blur live dashboard backdrop smoothly while HookMotionOverlay introduces the scene (Scenes 1..11)
+  const hookEnd = scene.hookEndLocalFrame ?? 0;
+  const hasHookPhase = scene.sceneNumber <= 11 && hookEnd > 40;
+  const unblurT = hasHookPhase
+    ? interpolate(frame, [Math.max(12, hookEnd - 12), hookEnd + 4], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.out(Easing.cubic),
+      })
+    : 1;
+  const backdropBlurPx = hasHookPhase ? 12 * (1 - unblurT) : 0;
+  const backdropBrightness = hasHookPhase ? 0.42 + 0.58 * unblurT : 1;
+  const backdropZoom = hasHookPhase ? 1.03 - 0.03 * unblurT : 1;
+  const suppressHookOverlays = Boolean(hasHookPhase && frame < hookEnd - 4);
+
   // On Scene 12, hide header bar as soon as opaque ClosingEndCard enters at local frame 492
   const hideHeaderForClosing = scene.sceneNumber === 12 && frame >= 488;
 
@@ -84,7 +99,7 @@ export const SceneLayer: React.FC<SceneLayerProps> = ({ scene }) => {
           right: 36,
           bottom: 84,
           borderRadius: 14,
-          overflow: 'hidden',
+          overflow: 'clip',
           border: '1px solid rgba(56, 189, 248, 0.26)',
           boxShadow: '0 20px 56px rgba(0, 0, 0, 0.68)',
           backgroundColor: '#070d19',
@@ -99,9 +114,13 @@ export const SceneLayer: React.FC<SceneLayerProps> = ({ scene }) => {
           style={{
             width: 1400,
             height: 860,
-            transform: `scale(${STAGE_SCALE})`,
+            transform: `scale(${STAGE_SCALE * backdropZoom})`,
             transformOrigin: 'center center',
             flexShrink: 0,
+            filter:
+              backdropBlurPx > 0.05
+                ? `blur(${backdropBlurPx.toFixed(2)}px) brightness(${backdropBrightness.toFixed(2)})`
+                : 'none',
           }}
         >
           <LiveDashboardStage
@@ -110,11 +129,12 @@ export const SceneLayer: React.FC<SceneLayerProps> = ({ scene }) => {
             activeBeatIdx={activeBeatIdx}
             activeBeat={activeBeat}
             prevBeat={prevBeat}
+            suppressOverlays={suppressHookOverlays}
           />
         </div>
       </div>
 
-      {/* Expressive Kinetic Chapter Hook Card (frames 0..74 on Scenes 1..11) */}
+      {/* Centered Hook Motion Illustration over the blurred live dashboard (Scenes 1..11) */}
       <HookMotionOverlay
         sceneNumber={scene.sceneNumber}
         hookTitle={story?.plainTitle || beats[0]?.headerTitle || scene.title}

@@ -93,6 +93,35 @@ function measureUnionRect(doc: Document, selectors?: string[]): RectBox | null {
   return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
 }
 
+/**
+ * Pure container-only math scroller inside iframe layout coordinates.
+ * Never calls native Element.scrollIntoView() so Chromium NEVER scrolls
+ * overflow-clipped ancestors or parent transformed wrappers across frames.
+ */
+function scrollElementWithinDashboard(doc: Document, el: Element): void {
+  const track = el.closest('[data-track-area]') as HTMLElement | null;
+  if (track) {
+    const tRect = track.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    const deltaX = eRect.left - tRect.left - (tRect.width - eRect.width) / 2;
+    track.scrollLeft = Math.max(0, Math.round(track.scrollLeft + deltaX));
+  }
+
+  const vp = (
+    el.closest('#floor-scroll-viewport') ||
+    el.closest('#detail-modal-body') ||
+    el.closest('#secondary-modal-body')
+  ) as HTMLElement | null;
+
+  if (vp) {
+    const vRect = vp.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    const deltaY = eRect.top - vRect.top - (vRect.height - eRect.height) / 2;
+    vp.scrollTop = Math.max(0, Math.round(vp.scrollTop + deltaY));
+  }
+  void doc.body.offsetHeight;
+}
+
 function injectCaptureOverrides(doc: Document): void {
   if (doc.getElementById('__remotion_stage_css')) return;
   const style = doc.createElement('style');
@@ -104,7 +133,7 @@ function injectCaptureOverrides(doc: Document): void {
       scroll-behavior: auto !important;
     }
     html, body {
-      overflow: hidden !important;
+      overflow: clip !important;
     }
     /* Block accidental :hover / :focus-within popover openings; only .is-open controls it */
     .toolbar-alert-wrap:hover .alert-popover,
@@ -127,12 +156,22 @@ function injectCaptureOverrides(doc: Document): void {
   doc.head.appendChild(style);
 }
 
-function patchDashboardDeterministic(win: DashboardWindow, doc: Document, dash: TrolleyDashboardAPI): void {
+function patchDashboardDeterministic(
+  win: DashboardWindow,
+  doc: Document,
+  dash: TrolleyDashboardAPI
+): void {
   if (win.__remotionPatched) return;
   win.__remotionPatched = true;
 
   dash.stopClockTick?.();
   dash.startClockTick = () => dash;
+
+  // Override Element.scrollIntoView globally inside dashboard iframe with pure container scroller
+  const proto = (win as unknown as { Element: typeof Element }).Element.prototype;
+  proto.scrollIntoView = function () {
+    scrollElementWithinDashboard(doc, this);
+  };
 
   const origHide = dash.hideTrolleyTooltip.bind(dash);
   dash.hideTrolleyTooltip = (force?: boolean) => {
@@ -149,8 +188,7 @@ function patchDashboardDeterministic(win: DashboardWindow, doc: Document, dash: 
     if (!selector) return;
     const target = doc.querySelector(selector);
     if (!target) return;
-    target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'center', inline: 'center' });
-    void doc.body.offsetHeight;
+    scrollElementWithinDashboard(doc, target);
     target.classList.add('is-highlighted');
   };
 
@@ -213,6 +251,13 @@ function cleanDashboardState(
   doc.querySelectorAll('.is-highlighted').forEach((el) => {
     el.classList.remove('is-highlighted');
   });
+
+  // Always anchor iframe root scroll cleanly at (0,0)
+  doc.documentElement.scrollTop = 0;
+  doc.documentElement.scrollLeft = 0;
+  doc.body.scrollTop = 0;
+  doc.body.scrollLeft = 0;
+  win.scrollTo(0, 0);
 }
 
 function applyAction(
@@ -268,6 +313,12 @@ function applyAction(
       dash.setSearch(action.query);
       break;
     }
+    case 'execSearchNoModal': {
+      dash.setTab('produksi');
+      dash.setSearch(action.query);
+      dash.closeDetailModal(true);
+      break;
+    }
     case 'closeModals': {
       if (action.clearSearch) {
         dash.setSearch('');
@@ -281,8 +332,7 @@ function applyAction(
         `[data-tooltip-sensor-machine="${action.machineId}"][data-tooltip-sensor-slot="${action.slot}"]`
       );
       if (el) {
-        el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'center', inline: 'center' });
-        void doc.body.offsetHeight;
+        scrollElementWithinDashboard(doc, el);
         win.__remotionKeepTooltip = true;
         dash.showSensorTooltip(el);
         void doc.body.offsetHeight;
@@ -295,8 +345,7 @@ function applyAction(
       dash.setTab('produksi');
       const el = doc.querySelector(action.selector);
       if (el) {
-        el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'center', inline: 'center' });
-        void doc.body.offsetHeight;
+        scrollElementWithinDashboard(doc, el);
         win.__remotionKeepTooltip = true;
         dash.showTrolleyTooltip(el);
         void doc.body.offsetHeight;
@@ -397,8 +446,7 @@ function applyAction(
       if (action.bayTooltipCode) {
         const bayEl = doc.querySelector(`[data-bay-code="${action.bayTooltipCode}"]`);
         if (bayEl) {
-          bayEl.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'center', inline: 'center' });
-          void doc.body.offsetHeight;
+          scrollElementWithinDashboard(doc, bayEl);
           win.__remotionKeepTooltip = true;
           dash.showTrolleyTooltip(bayEl);
           void doc.body.offsetHeight;
@@ -490,6 +538,7 @@ interface LiveDashboardStageProps {
   activeBeatIdx: number;
   activeBeat: DirectorBeat;
   prevBeat: DirectorBeat | null;
+  suppressOverlays?: boolean;
 }
 
 export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
@@ -498,10 +547,13 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
   activeBeatIdx,
   activeBeat,
   prevBeat,
+  suppressOverlays = false,
 }) => {
   const frame = useCurrentFrame();
+  const stageRootRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const bootHandleRef = useRef<number | null>(null);
+  const pendingRenderRef = useRef<{ handle: number; key: string } | null>(null);
   const layoutCacheRef = useRef<Record<string, MeasuredBeatLayout>>({});
   const appliedKeyRef = useRef<string>('');
   const mutatedStateRef = useRef<boolean>(false);
@@ -527,7 +579,7 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
       ? `${activeBeat.id}:${typedChars}`
       : activeBeat.id;
 
-  // Delay initial frame render until same-origin iframe dashboard + Google/system fonts are painted
+  // Delay initial frame render until same-origin iframe dashboard + fonts are ready
   useEffect(() => {
     const handle = delayRender('Loading live Trolley Tracking Dashboard DOM');
     bootHandleRef.current = handle;
@@ -556,16 +608,6 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
 
     const finalizeBoot = () => {
       injectCaptureOverrides(doc);
-      // Force Element.scrollIntoView instant for deterministic capture
-      const proto = (win as unknown as { Element: typeof Element }).Element.prototype;
-      const origScroll = proto.scrollIntoView;
-      proto.scrollIntoView = function (arg?: boolean | ScrollIntoViewOptions) {
-        if (typeof arg === 'object' && arg !== null) {
-          return origScroll.call(this, { ...arg, behavior: 'instant' as ScrollBehavior });
-        }
-        return origScroll.call(this, { behavior: 'instant' as ScrollBehavior, block: 'center' });
-      };
-
       if (win.TrolleyDashboard) {
         patchDashboardDeterministic(win, doc, win.TrolleyDashboard);
       }
@@ -616,9 +658,15 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
       hEl.style.borderColor = `rgba(250, 204, 21, ${(0.42 + 0.54 * pulseWave).toFixed(2)})`;
       hEl.style.boxShadow = `0 0 0 1px rgba(250, 204, 21, ${standbyGlow.toFixed(2)}), 0 0 12px rgba(250, 204, 21, ${(standbyGlow * 0.65).toFixed(2)})`;
     });
+
+    // Guard parent wrappers against any stray browser scroll offsets
+    if (stageRootRef.current) {
+      stageRootRef.current.scrollTop = 0;
+      stageRootRef.current.scrollLeft = 0;
+    }
   }, [iframeReady, frame, beatKey]);
 
-  // Idempotently apply active beat state and measure real element coordinates inside iframe
+  // Synchronously apply active beat state and measure coordinates; commit handle finishes in effect below
   useEffect(() => {
     if (!iframeReady) return;
     const iframe = iframeRef.current;
@@ -632,12 +680,23 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
       return;
     }
 
-    let cancelled = false;
+    if (pendingRenderRef.current) {
+      continueRender(pendingRenderRef.current.handle);
+      pendingRenderRef.current = null;
+    }
+
     const h = delayRender(`Applying beat ${beatKey}`);
+    pendingRenderRef.current = { handle: h, key: beatKey };
+
+    let layout: MeasuredBeatLayout = {
+      key: beatKey,
+      cameraCenter: { x: STAGE_W / 2, y: STAGE_H / 2 },
+      spotlightRect: null,
+      cursorPos: null,
+    };
 
     try {
-      // If prevBeat exists and hasn't been measured in this Chrome worker yet, measure it synchronously
-      // so fromCenter and prevCursorPos are 100% deterministic across all concurrent Chrome tabs.
+      // Pre-measure prevBeat if missing in this concurrent worker
       if (prevBeat && !layoutCacheRef.current[prevBeat.id]) {
         const prevChars =
           prevBeat.action.type === 'typeSuggest' ? prevBeat.action.text.length : 0;
@@ -653,6 +712,22 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
         };
       }
 
+      // Pre-measure :preclick layout if this worker skipped directly into post-click phase
+      if (!inPreClick && activeBeat.preClick && !layoutCacheRef.current[`${activeBeat.id}:preclick`]) {
+        const setupAct =
+          activeBeat.preClick.setupAction ?? prevBeat?.action ?? { type: 'resetFloor', scrollTop: 0 };
+        const needResetSetup =
+          mutatedStateRef.current && setupAct.type !== 'resolveMissing';
+        if (needResetSetup) mutatedStateRef.current = false;
+        applyAction(win, doc, dash, setupAct, 0, needResetSetup);
+        if (setupAct.type === 'resolveMissing') mutatedStateRef.current = true;
+        const preMeasured = measureBeatTargets(doc, activeBeat, true);
+        layoutCacheRef.current[`${activeBeat.id}:preclick`] = {
+          key: `${activeBeat.id}:preclick`,
+          ...preMeasured,
+        };
+      }
+
       const targetAction =
         inPreClick && activeBeat.preClick
           ? activeBeat.preClick.setupAction ?? prevBeat?.action ?? { type: 'resetFloor', scrollTop: 0 }
@@ -663,37 +738,53 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
       if (needResetNow) mutatedStateRef.current = false;
       applyAction(win, doc, dash, targetAction, typedChars, needResetNow);
       if (targetAction.type === 'resolveMissing') mutatedStateRef.current = true;
-    } catch {
-      // Fall through cleanly to measure fallback
-    }
 
-    win.requestAnimationFrame(() => {
-      if (cancelled) {
-        continueRender(h);
-        return;
-      }
       const measured = measureBeatTargets(doc, activeBeat, inPreClick);
-      const layout: MeasuredBeatLayout = {
+      layout = {
         key: beatKey,
         cameraCenter: measured.cameraCenter,
         spotlightRect: measured.spotlightRect,
         cursorPos: measured.cursorPos,
       };
+    } catch {
+      // Fall through cleanly with default layout
+    }
 
-      appliedKeyRef.current = beatKey;
-      layoutCacheRef.current[beatKey] = layout;
-      if (!inPreClick) {
-        layoutCacheRef.current[activeBeat.id] = layout;
+    appliedKeyRef.current = beatKey;
+    layoutCacheRef.current[beatKey] = layout;
+    if (!inPreClick) {
+      layoutCacheRef.current[activeBeat.id] = layout;
+    }
+    setMeasuredLayout(layout);
+
+    return () => {
+      if (pendingRenderRef.current && pendingRenderRef.current.handle === h) {
+        continueRender(h);
+        pendingRenderRef.current = null;
       }
-      setMeasuredLayout(layout);
-      continueRender(h);
+    };
+  }, [iframeReady, beatKey, activeBeat, prevBeat, typedChars, inPreClick]);
+
+  // Release delayRender ONLY after React has committed measuredLayout for beatKey & painted 1 RAF
+  useEffect(() => {
+    const pending = pendingRenderRef.current;
+    if (!pending || pending.key !== beatKey) return;
+    if (measuredLayout?.key !== beatKey) return;
+
+    let cancelled = false;
+    const rafId = window.requestAnimationFrame(() => {
+      if (cancelled) return;
+      if (pendingRenderRef.current && pendingRenderRef.current.handle === pending.handle) {
+        continueRender(pending.handle);
+        pendingRenderRef.current = null;
+      }
     });
 
     return () => {
       cancelled = true;
-      continueRender(h);
+      window.cancelAnimationFrame(rafId);
     };
-  }, [iframeReady, beatKey, activeBeat, prevBeat, typedChars, inPreClick]);
+  }, [measuredLayout, beatKey]);
 
   // Smoothly interpolate camera zoom + clamped pan between prevBeat and activeBeat
   const prevLayout = prevBeat ? layoutCacheRef.current[prevBeat.id] : null;
@@ -702,7 +793,6 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
   let targetScale = activeBeat.camera.scale;
   let fromScale = prevBeat ? prevBeat.camera.scale : 1.0;
 
-  // Deterministic subtle Ken Burns drift on hook / overview shots when camera scale stays steady
   const driftAmt = activeBeat.camera.driftScale ?? 0;
   if (driftAmt > 0 && !inPreClick) {
     const nextBeat = activeBeatIdx + 1 < beats.length ? beats[activeBeatIdx + 1] : null;
@@ -724,7 +814,6 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
   let tCam = 1;
 
   if (inPreClick) {
-    // Hold steady framing during preClick so user clearly sees cursor glide & click the element
     if (prevBeat && !activeBeat.preClick?.setupAction) {
       targetScale = prevBeat.camera.scale;
       fromScale = prevBeat.camera.scale;
@@ -764,7 +853,6 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
   const curCx = fromCenter.x + (targetCenter.x - fromCenter.x) * tCam;
   const curCy = fromCenter.y + (targetCenter.y - fromCenter.y) * tCam;
 
-  // Clamp viewport pan so scaled 1400x860 dashboard never pulls blank edges into frame
   const halfVisibleW = STAGE_W / (2 * Math.max(1, curScale));
   const halfVisibleH = STAGE_H / (2 * Math.max(1, curScale));
   const clampedCx =
@@ -785,19 +873,20 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
     measuredLayout?.key === beatKey ? measuredLayout.cursorPos : null;
   const prevCursorPos = prevLayout?.cursorPos || { x: STAGE_W * 0.5, y: STAGE_H * 0.5 };
 
-  const showSpotlight = Boolean(activeBeat.spotlight && !inPreClick && activeSpotRect);
+  const showSpotlight = Boolean(!suppressOverlays && activeBeat.spotlight && !inPreClick && activeSpotRect);
   const showCursor = Boolean(
-    activeCursorPos && (inPreClick || activeBeat.cursor)
+    !suppressOverlays && activeCursorPos && (inPreClick || activeBeat.cursor)
   );
   const clickOffset = inPreClick ? Math.max(4, preDelay - 4) : 10;
 
   return (
     <div
+      ref={stageRootRef}
       style={{
         position: 'relative',
         width: STAGE_W,
         height: STAGE_H,
-        overflow: 'hidden',
+        overflow: 'clip',
         backgroundColor: '#070d19',
       }}
     >
@@ -860,7 +949,7 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
       </div>
 
       {/* Shortcut Keycap Toast fixed in lower-right corner of the 1400x860 frame */}
-      {activeBeat.keycap ? (
+      {!suppressOverlays && activeBeat.keycap ? (
         <KeycapToastVFX
           keys={activeBeat.keycap.keys}
           caption={activeBeat.keycap.caption}
