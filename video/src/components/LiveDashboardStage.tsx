@@ -131,9 +131,23 @@ function injectCaptureOverrides(doc: Document): void {
       animation: none !important;
       transition: none !important;
       scroll-behavior: auto !important;
+      will-change: auto !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
     html, body {
       overflow: clip !important;
+    }
+    /* Solid scrim & un-transformed modal card prevent GPU layer subpixel caching drift across Chrome workers */
+    .modal-backdrop {
+      background-color: rgba(2, 6, 23, 0.80) !important;
+    }
+    .modal-backdrop--nested {
+      background-color: rgba(2, 6, 23, 0.64) !important;
+    }
+    .modal-backdrop.is-open .modal-card {
+      opacity: 1 !important;
+      transform: none !important;
     }
     /* Block accidental :hover / :focus-within popover openings; only .is-open controls it */
     .toolbar-alert-wrap:hover .alert-popover,
@@ -171,6 +185,13 @@ function patchDashboardDeterministic(
   const proto = (win as unknown as { Element: typeof Element }).Element.prototype;
   proto.scrollIntoView = function () {
     scrollElementWithinDashboard(doc, this);
+  };
+
+  // Prevent modalCloseBtn.focus() / secondaryModalCloseBtn.focus() from ever scrolling an ancestor
+  const htmlProto = (win as unknown as { HTMLElement: typeof HTMLElement }).HTMLElement.prototype;
+  const origFocus = htmlProto.focus;
+  htmlProto.focus = function (options?: FocusOptions) {
+    return origFocus.call(this, { ...(options || {}), preventScroll: true });
   };
 
   const origHide = dash.hideTrolleyTooltip.bind(dash);
@@ -864,8 +885,11 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
       ? STAGE_H / 2
       : Math.max(halfVisibleH, Math.min(STAGE_H - halfVisibleH, curCy));
 
-  const tx = STAGE_W / 2 - clampedCx * curScale;
-  const ty = STAGE_H / 2 - clampedCy * curScale;
+  const rawTx = STAGE_W / 2 - clampedCx * curScale;
+  const rawTy = STAGE_H / 2 - clampedCy * curScale;
+  const isSettled = tCam >= 0.9999 && driftAmt === 0;
+  const tx = isSettled ? Math.round(rawTx) : rawTx;
+  const ty = isSettled ? Math.round(rawTy) : rawTy;
 
   const activeSpotRect =
     measuredLayout?.key === beatKey ? measuredLayout.spotlightRect : null;

@@ -137,7 +137,7 @@ export const SCENE_DIRECTOR_PLANS: Record<number, SceneDirectorPlan> = {
           { label: '2. Dyeing (Celup)', tone: 'purple' },
           { label: '3. Finishing', tone: 'amber' },
         ],
-        camera: { scale: 1.0, driftScale: 0.03, easeFrames: 16 },
+        camera: { scale: 1.0, easeFrames: 16 },
         sfx: 'whoosh-soft',
         sfxVolume: 0.28,
         action: { type: 'resetFloor', scrollTop: 0 },
@@ -1711,7 +1711,7 @@ export const SCENE_DIRECTOR_PLANS: Record<number, SceneDirectorPlan> = {
         atFrame: 0,
         headerTitle: 'Visibilitas Produksi Secara Real-Time',
         headerSubtitle: 'Pantau seluruh lini, mesin paralel & status troli dalam satu layar',
-        camera: { scale: 1.0, driftScale: 0.04 },
+        camera: { scale: 1.0 },
         action: { type: 'resetFloor', scrollTop: 0 },
       },
       {
