@@ -206,8 +206,9 @@ jobs:
           if ! command -v ffmpeg >/dev/null 2>&1; then
             sudo apt-get update && sudo apt-get install -y ffmpeg
           fi
-          ls -1 out/chunks/chunk-*.mp4 | sort | sed "s|^|file '|;s|$|'|" > out/chunks/concat.txt
+          ls -1 out/chunks/chunk-*.mp4 | xargs -n 1 basename | sort | sed "s|^|file '|;s|$|'|" > out/chunks/concat.txt
           cat out/chunks/concat.txt
+          ls -lh out/master-audio.m4a out/chunks/chunk-*.mp4
           OUT_NAME="trolley-tracking-demo-${{ inputs.audio_mode }}.mp4"
           ffmpeg -y -f concat -safe 0 -i out/chunks/concat.txt -i out/master-audio.m4a \
             -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart "out/${OUT_NAME}"
