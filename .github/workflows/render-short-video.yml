@@ -1,0 +1,91 @@
+name: Render Trolley Short Video (30s)
+
+on:
+  workflow_dispatch:
+    inputs:
+      audio_mode:
+        description: 'Audio Mode'
+        required: true
+        default: 'sfx-only'
+        type: choice
+        options:
+          - sfx-only
+          - with-bgm
+      crf:
+        description: 'H.264 CRF Quality (18 = crisp broadcast, 20 = smaller file)'
+        required: true
+        default: '18'
+        type: choice
+        options:
+          - '16'
+          - '18'
+          - '20'
+
+jobs:
+  render-short:
+    name: Build & Render 9:16 Short Video (1080x1920)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: video/package-lock.json
+
+      - name: Install dependencies
+        working-directory: video
+        run: npm ci
+
+      - name: Install Linux Chrome dependencies & ensure Remotion browser
+        working-directory: video
+        run: |
+          sudo apt-get update
+          if apt-cache show libasound2t64 >/dev/null 2>&1; then ASOUND=libasound2t64; else ASOUND=libasound2; fi
+          sudo apt-get install -y \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 "$ASOUND"
+          npx remotion browser ensure
+
+      - name: Build manifests & mirror media into public/
+        working-directory: video
+        run: |
+          if [ "${{ inputs.audio_mode }}" = "sfx-only" ]; then
+            npm run prepare:manifest:nobgm
+            npm run prepare:short:nobgm
+          else
+            npm run prepare:manifest
+            npm run prepare:short
+          fi
+
+      - name: Typecheck Remotion project
+        working-directory: video
+        run: npm run typecheck
+
+      - name: Bundle Remotion project
+        working-directory: video
+        run: npx remotion bundle src/index.ts --out-dir build
+
+      - name: Render 9:16 Vertical Short MP4 (1080x1920 @ 30fps)
+        working-directory: video
+        run: |
+          mkdir -p out
+          OUT_NAME="trolley-tracking-short-30s-${{ inputs.audio_mode }}.mp4"
+          npx remotion render build TrolleyShortDemo "out/${OUT_NAME}" \
+            --codec=h264 \
+            --crf="${{ inputs.crf }}" \
+            --concurrency=4
+          ls -lh "out/${OUT_NAME}"
+
+      - name: Upload 9:16 Short MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trolley-tracking-short-30s-${{ inputs.audio_mode }}
+          path: video/out/trolley-tracking-short-30s-${{ inputs.audio_mode }}.mp4
+          retention-days: 14
+

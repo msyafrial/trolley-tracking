@@ -560,6 +560,8 @@ interface LiveDashboardStageProps {
   activeBeat: DirectorBeat;
   prevBeat: DirectorBeat | null;
   suppressOverlays?: boolean;
+  viewportWidth?: number;
+  viewportHeight?: number;
 }
 
 export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
@@ -569,6 +571,8 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
   activeBeat,
   prevBeat,
   suppressOverlays = false,
+  viewportWidth = STAGE_W,
+  viewportHeight = STAGE_H,
 }) => {
   const frame = useCurrentFrame();
   const stageRootRef = useRef<HTMLDivElement | null>(null);
@@ -874,19 +878,22 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
   const curCx = fromCenter.x + (targetCenter.x - fromCenter.x) * tCam;
   const curCy = fromCenter.y + (targetCenter.y - fromCenter.y) * tCam;
 
-  const halfVisibleW = STAGE_W / (2 * Math.max(1, curScale));
-  const halfVisibleH = STAGE_H / (2 * Math.max(1, curScale));
+  const vpW = viewportWidth;
+  const vpH = viewportHeight;
+  const safeScale = Math.max(0.5, curScale);
+  const halfVisibleW = vpW / (2 * safeScale);
+  const halfVisibleH = vpH / (2 * safeScale);
   const clampedCx =
-    curScale <= 1.001
+    halfVisibleW * 2 >= STAGE_W
       ? STAGE_W / 2
       : Math.max(halfVisibleW, Math.min(STAGE_W - halfVisibleW, curCx));
   const clampedCy =
-    curScale <= 1.001
+    halfVisibleH * 2 >= STAGE_H
       ? STAGE_H / 2
       : Math.max(halfVisibleH, Math.min(STAGE_H - halfVisibleH, curCy));
 
-  const rawTx = STAGE_W / 2 - clampedCx * curScale;
-  const rawTy = STAGE_H / 2 - clampedCy * curScale;
+  const rawTx = vpW / 2 - clampedCx * safeScale;
+  const rawTy = vpH / 2 - clampedCy * safeScale;
   const isSettled = tCam >= 0.9999 && driftAmt === 0;
   const tx = isSettled ? Math.round(rawTx) : rawTx;
   const ty = isSettled ? Math.round(rawTy) : rawTy;
@@ -908,8 +915,8 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
       ref={stageRootRef}
       style={{
         position: 'relative',
-        width: STAGE_W,
-        height: STAGE_H,
+        width: vpW,
+        height: vpH,
         overflow: 'clip',
         backgroundColor: '#070d19',
       }}
@@ -923,7 +930,7 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
           width: STAGE_W,
           height: STAGE_H,
           transformOrigin: '0 0',
-          transform: `translate(${tx}px, ${ty}px) scale(${curScale})`,
+          transform: `translate(${tx}px, ${ty}px) scale(${safeScale})`,
         }}
       >
         <iframe
@@ -948,12 +955,12 @@ export const LiveDashboardStage: React.FC<LiveDashboardStageProps> = ({
             label={activeBeat.spotlight.label}
             dimOpacity={activeBeat.spotlight.dimOpacity}
             beatStartFrame={activeEaseStart}
-            cameraScale={curScale}
+            cameraScale={safeScale}
             visibleBounds={{
-              minX: clampedCx - halfVisibleW,
-              maxX: clampedCx + halfVisibleW,
-              minY: clampedCy - halfVisibleH,
-              maxY: clampedCy + halfVisibleH,
+              minX: Math.max(0, clampedCx - halfVisibleW),
+              maxX: Math.min(STAGE_W, clampedCx + halfVisibleW),
+              minY: Math.max(0, clampedCy - halfVisibleH),
+              maxY: Math.min(STAGE_H, clampedCy + halfVisibleH),
             }}
           />
         ) : null}

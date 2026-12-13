@@ -5,6 +5,9 @@ video/.remotion/
 video/build/
 video/.tmp-webm/
 video/.cache/
+short-video/node_modules/
+short-video/.remotion/
+short-video/build/
 
 # Obsolete Playwright recordings (Option 1 renders live dashboard DOM directly in Remotion)
 video/recordings/
@@ -12,6 +15,8 @@ video/recordings/
 # Generated runtime public mirror & final output videos (rebuilt cleanly in CI)
 video/public/
 video/out/
+short-video/public/
+short-video/out/
 
 # OS / Editor noise
 .DS_Store

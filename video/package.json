@@ -7,11 +7,14 @@
     "prepare:audio": "python scripts/generate-audio.py",
     "prepare:manifest": "node scripts/build-manifest.mjs",
     "prepare:manifest:nobgm": "node scripts/build-manifest.mjs --no-bgm",
+    "prepare:short": "node scripts/build-short-manifest.mjs",
+    "prepare:short:nobgm": "node scripts/build-short-manifest.mjs --no-bgm",
     "prepare:all": "npm run prepare:audio && npm run prepare:manifest",
     "capture:check": "node scripts/record-scenes.mjs --check",
     "capture": "node scripts/record-scenes.mjs --all",
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts TrolleyProductDemo out/trolley-tracking-demo.mp4 --codec=h264 --crf=18",
+    "render:short": "remotion render src/index.ts TrolleyShortDemo out/trolley-tracking-short-30s.mp4 --codec=h264 --crf=18",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -1,0 +1,471 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voSrc": "short-vo/short-full-30s.mp3",
+  "voDurationSeconds": 30.433,
+  "voDurationFrames": 913,
+  "totalDurationFrames": 940,
+  "totalDurationSec": 31.33,
+  "bgmSrc": null,
+  "sfxAvailable": [
+    "sfx/alert-ping.mp3",
+    "sfx/click-ui.mp3",
+    "sfx/curious-riser.mp3",
+    "sfx/hover-tick.mp3",
+    "sfx/intro-stinger.mp3",
+    "sfx/keycap-tap.mp3",
+    "sfx/modal-open.mp3",
+    "sfx/success-chime.mp3",
+    "sfx/whoosh-soft.mp3",
+    "sfx/zoom-in.mp3"
+  ],
+  "dashboardSrc": "dashboard/index.html",
+  "dashboardAssetsCount": 4,
+  "subtitles": [
+    {
+      "startFrame": 0,
+      "endFrame": 36,
+      "text": "Pabrik sudah modern,",
+      "words": [
+        {
+          "text": "Pabrik",
+          "startFrame": 0,
+          "endFrame": 11
+        },
+        {
+          "text": "sudah",
+          "startFrame": 11,
+          "endFrame": 19
+        },
+        {
+          "text": "modern,",
+          "startFrame": 19,
+          "endFrame": 33
+        }
+      ]
+    },
+    {
+      "startFrame": 50,
+      "endFrame": 107,
+      "text": "tapi cari posisi troli",
+      "words": [
+        {
+          "text": "tapi",
+          "startFrame": 50,
+          "endFrame": 66
+        },
+        {
+          "text": "cari",
+          "startFrame": 66,
+          "endFrame": 83
+        },
+        {
+          "text": "posisi",
+          "startFrame": 83,
+          "endFrame": 92
+        },
+        {
+          "text": "troli",
+          "startFrame": 92,
+          "endFrame": 107
+        }
+      ]
+    },
+    {
+      "startFrame": 107,
+      "endFrame": 170,
+      "text": "masih jalan kaki keliling lantai produksi?!",
+      "words": [
+        {
+          "text": "masih",
+          "startFrame": 107,
+          "endFrame": 112
+        },
+        {
+          "text": "jalan",
+          "startFrame": 112,
+          "endFrame": 119
+        },
+        {
+          "text": "kaki",
+          "startFrame": 119,
+          "endFrame": 133
+        },
+        {
+          "text": "keliling",
+          "startFrame": 133,
+          "endFrame": 142
+        },
+        {
+          "text": "lantai",
+          "startFrame": 142,
+          "endFrame": 150
+        },
+        {
+          "text": "produksi?!",
+          "startFrame": 150,
+          "endFrame": 168
+        }
+      ]
+    },
+    {
+      "startFrame": 182,
+      "endFrame": 264,
+      "text": "Pakai Trolley Tracking Dashboard berbasis BLE beacon,",
+      "words": [
+        {
+          "text": "Pakai",
+          "startFrame": 182,
+          "endFrame": 193
+        },
+        {
+          "text": "Trolley",
+          "startFrame": 193,
+          "endFrame": 204
+        },
+        {
+          "text": "Tracking",
+          "startFrame": 204,
+          "endFrame": 211
+        },
+        {
+          "text": "Dashboard",
+          "startFrame": 211,
+          "endFrame": 221
+        },
+        {
+          "text": "berbasis",
+          "startFrame": 221,
+          "endFrame": 236
+        },
+        {
+          "text": "BLE",
+          "startFrame": 236,
+          "endFrame": 254
+        },
+        {
+          "text": "beacon,",
+          "startFrame": 254,
+          "endFrame": 262
+        }
+      ]
+    },
+    {
+      "startFrame": 275,
+      "endFrame": 351,
+      "text": "semua lini dan status mesin terpantau real-time!",
+      "words": [
+        {
+          "text": "semua",
+          "startFrame": 275,
+          "endFrame": 286
+        },
+        {
+          "text": "lini",
+          "startFrame": 286,
+          "endFrame": 294
+        },
+        {
+          "text": "dan",
+          "startFrame": 294,
+          "endFrame": 298
+        },
+        {
+          "text": "status",
+          "startFrame": 298,
+          "endFrame": 307
+        },
+        {
+          "text": "mesin",
+          "startFrame": 307,
+          "endFrame": 317
+        },
+        {
+          "text": "terpantau",
+          "startFrame": 317,
+          "endFrame": 333
+        },
+        {
+          "text": "real-time!",
+          "startFrame": 333,
+          "endFrame": 349
+        }
+      ]
+    },
+    {
+      "startFrame": 364,
+      "endFrame": 420,
+      "text": "Cari troli, mesin, atau order?",
+      "words": [
+        {
+          "text": "Cari",
+          "startFrame": 364,
+          "endFrame": 371
+        },
+        {
+          "text": "troli,",
+          "startFrame": 371,
+          "endFrame": 384
+        },
+        {
+          "text": "mesin,",
+          "startFrame": 393,
+          "endFrame": 401
+        },
+        {
+          "text": "atau",
+          "startFrame": 401,
+          "endFrame": 409
+        },
+        {
+          "text": "order?",
+          "startFrame": 409,
+          "endFrame": 418
+        }
+      ]
+    },
+    {
+      "startFrame": 433,
+      "endFrame": 496,
+      "text": "Ketik di Smart Search — lokasi langsung tersorot,",
+      "words": [
+        {
+          "text": "Ketik",
+          "startFrame": 433,
+          "endFrame": 438
+        },
+        {
+          "text": "di",
+          "startFrame": 438,
+          "endFrame": 443
+        },
+        {
+          "text": "Smart",
+          "startFrame": 443,
+          "endFrame": 448
+        },
+        {
+          "text": "Search",
+          "startFrame": 448,
+          "endFrame": 459
+        },
+        {
+          "text": "— lokasi",
+          "startFrame": 467,
+          "endFrame": 476
+        },
+        {
+          "text": "langsung",
+          "startFrame": 476,
+          "endFrame": 483
+        },
+        {
+          "text": "tersorot,",
+          "startFrame": 483,
+          "endFrame": 494
+        }
+      ]
+    },
+    {
+      "startFrame": 506,
+      "endFrame": 571,
+      "text": "antrian terbuka, otomatis lintas tab!",
+      "words": [
+        {
+          "text": "antrian",
+          "startFrame": 506,
+          "endFrame": 514
+        },
+        {
+          "text": "terbuka,",
+          "startFrame": 514,
+          "endFrame": 529
+        },
+        {
+          "text": "otomatis",
+          "startFrame": 538,
+          "endFrame": 552
+        },
+        {
+          "text": "lintas",
+          "startFrame": 552,
+          "endFrame": 561
+        },
+        {
+          "text": "tab!",
+          "startFrame": 561,
+          "endFrame": 569
+        }
+      ]
+    },
+    {
+      "startFrame": 584,
+      "endFrame": 663,
+      "text": "Lengkap dengan radar alarm, deteksi troli hilang,",
+      "words": [
+        {
+          "text": "Lengkap",
+          "startFrame": 584,
+          "endFrame": 592
+        },
+        {
+          "text": "dengan",
+          "startFrame": 592,
+          "endFrame": 599
+        },
+        {
+          "text": "radar",
+          "startFrame": 599,
+          "endFrame": 607
+        },
+        {
+          "text": "alarm,",
+          "startFrame": 607,
+          "endFrame": 619
+        },
+        {
+          "text": "deteksi",
+          "startFrame": 632,
+          "endFrame": 641
+        },
+        {
+          "text": "troli",
+          "startFrame": 641,
+          "endFrame": 650
+        },
+        {
+          "text": "hilang,",
+          "startFrame": 650,
+          "endFrame": 661
+        }
+      ]
+    },
+    {
+      "startFrame": 671,
+      "endFrame": 747,
+      "text": "sampai alur proses order... cukup satu klik.",
+      "words": [
+        {
+          "text": "sampai",
+          "startFrame": 671,
+          "endFrame": 679
+        },
+        {
+          "text": "alur",
+          "startFrame": 679,
+          "endFrame": 689
+        },
+        {
+          "text": "proses",
+          "startFrame": 689,
+          "endFrame": 698
+        },
+        {
+          "text": "order...",
+          "startFrame": 698,
+          "endFrame": 707
+        },
+        {
+          "text": "cukup",
+          "startFrame": 721,
+          "endFrame": 728
+        },
+        {
+          "text": "satu",
+          "startFrame": 728,
+          "endFrame": 734
+        },
+        {
+          "text": "klik.",
+          "startFrame": 734,
+          "endFrame": 745
+        }
+      ]
+    },
+    {
+      "startFrame": 757,
+      "endFrame": 817,
+      "text": "Penasaran lihat seluruh fiturnya secara detail?",
+      "words": [
+        {
+          "text": "Penasaran",
+          "startFrame": 757,
+          "endFrame": 772
+        },
+        {
+          "text": "lihat",
+          "startFrame": 772,
+          "endFrame": 780
+        },
+        {
+          "text": "seluruh",
+          "startFrame": 780,
+          "endFrame": 790
+        },
+        {
+          "text": "fiturnya",
+          "startFrame": 790,
+          "endFrame": 800
+        },
+        {
+          "text": "secara",
+          "startFrame": 800,
+          "endFrame": 808
+        },
+        {
+          "text": "detail?",
+          "startFrame": 808,
+          "endFrame": 817
+        }
+      ]
+    },
+    {
+      "startFrame": 817,
+      "endFrame": 906,
+      "text": "Tonton video lengkapnya sekarang di channel YouTube kami!",
+      "words": [
+        {
+          "text": "Tonton",
+          "startFrame": 817,
+          "endFrame": 836
+        },
+        {
+          "text": "video",
+          "startFrame": 836,
+          "endFrame": 845
+        },
+        {
+          "text": "lengkapnya",
+          "startFrame": 845,
+          "endFrame": 857
+        },
+        {
+          "text": "sekarang",
+          "startFrame": 857,
+          "endFrame": 868
+        },
+        {
+          "text": "di",
+          "startFrame": 868,
+          "endFrame": 875
+        },
+        {
+          "text": "channel",
+          "startFrame": 875,
+          "endFrame": 884
+        },
+        {
+          "text": "YouTube",
+          "startFrame": 884,
+          "endFrame": 892
+        },
+        {
+          "text": "kami!",
+          "startFrame": 892,
+          "endFrame": 902
+        }
+      ]
+    }
+  ]
+}

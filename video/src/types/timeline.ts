@@ -56,3 +56,32 @@ export interface TimelineManifest {
   voIntervals: VoInterval[];
   subtitles: SubtitleCue[];
 }
+
+export interface ShortWordTiming {
+  text: string;
+  startFrame: number;
+  endFrame: number;
+}
+
+export interface ShortSubtitleCue {
+  startFrame: number;
+  endFrame: number;
+  text: string;
+  words: ShortWordTiming[];
+}
+
+export interface ShortTimelineManifest {
+  fps: number;
+  width: number;
+  height: number;
+  voSrc: string;
+  voDurationSeconds: number;
+  voDurationFrames: number;
+  totalDurationFrames: number;
+  totalDurationSec: number;
+  bgmSrc: string | null;
+  sfxAvailable: string[];
+  dashboardSrc: string;
+  dashboardAssetsCount: number;
+  subtitles: ShortSubtitleCue[];
+}
