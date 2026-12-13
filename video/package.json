@@ -1,0 +1,32 @@
+{
+  "name": "trolley-tracking-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated product demo video pipeline (Playwright + Remotion + ElevenLabs VO) for Trolley Tracking Dashboard",
+  "scripts": {
+    "prepare:audio": "python scripts/generate-audio.py",
+    "prepare:manifest": "node scripts/build-manifest.mjs",
+    "prepare:manifest:nobgm": "node scripts/build-manifest.mjs --no-bgm",
+    "prepare:all": "npm run prepare:audio && npm run prepare:manifest",
+    "capture:check": "node scripts/record-scenes.mjs --check",
+    "capture": "node scripts/record-scenes.mjs --all",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts TrolleyProductDemo out/trolley-tracking-demo.mp4 --codec=h264 --crf=18",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/media-utils": "^4.0.0",
+    "@remotion/transitions": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.52.0",
+    "typescript": "^5.7.0"
+  }
+}
+

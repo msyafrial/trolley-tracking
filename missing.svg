@@ -1,0 +1,598 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" height="100%" style="background-color:#0b1120; font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif;">
+  <defs>
+    
+    <pattern id="floor-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1e293b" stroke-width="0.8" />
+    </pattern>
+
+    
+    <pattern id="empty-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.5" stroke-opacity="0.4" />
+    </pattern>
+
+    
+    <clipPath id="floor-viewport-clip">
+      <rect x="24" y="206" width="1334" height="624" rx="10" />
+    </clipPath>
+
+    
+    <filter id="glow-green" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-amber" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-red" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    
+    <g id="trolley-red">
+      <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="0" y="0" width="44" height="48" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2" />
+      <rect x="6" y="7" width="32" height="14" rx="4" fill="#f87171" fill-opacity="0.9" />
+      <rect x="6" y="27" width="32" height="14" rx="4" fill="#ef4444" fill-opacity="0.9" />
+      <line x1="8" y1="3" x2="36" y2="3" stroke="#fecaca" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="trolley-empty-missing">
+      <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="0" y="0" width="44" height="48" rx="6" fill="url(#empty-hatch)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3" />
+      <text x="22" y="28" fill="#fde68a" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="0.4">KOSONG</text>
+    </g>
+
+    
+    <g id="kpi-icon-order">
+      <rect x="2.5" y="2" width="11" height="13" rx="2" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+      <line x1="5.5" y1="6" x2="10.5" y2="6" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="5.5" y1="9" x2="10.5" y2="9" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="5.5" y1="12" x2="8.5" y2="12" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+
+    <g id="kpi-icon-trolley">
+      <rect x="2" y="2" width="13" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.6" />
+      <circle cx="5.5" cy="14.5" r="1.4" fill="#38bdf8" />
+      <circle cx="11.5" cy="14.5" r="1.4" fill="#38bdf8" />
+    </g>
+
+    <g id="kpi-icon-machine">
+      <rect x="2" y="3" width="13" height="10" rx="2" fill="none" stroke="#a855f7" stroke-width="1.6" />
+      <circle cx="8.5" cy="8" r="2.2" fill="#a855f7" />
+    </g>
+
+    <g id="kpi-icon-sensor">
+      <circle cx="8.5" cy="8" r="2.2" fill="#10b981" />
+      <path d="M4.5 4.2 A5.5 5.5 0 0 0 4.5 11.8" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M12.5 4.2 A5.5 5.5 0 0 1 12.5 11.8" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <g id="kpi-icon-battery">
+      <rect x="1.5" y="4" width="13" height="8.5" rx="2" fill="none" stroke="#ef4444" stroke-width="1.6" />
+      <rect x="15" y="6.3" width="2" height="3.8" rx="0.6" fill="#ef4444" />
+      <rect x="3.5" y="5.8" width="4" height="4.8" rx="0.6" fill="#ef4444" />
+    </g>
+
+    <g id="icon-search">
+      <circle cx="7.5" cy="7.5" r="5.2" fill="none" stroke="#38bdf8" stroke-width="1.7" />
+      <line x1="11.4" y1="11.4" x2="15.5" y2="15.5" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="icon-pin">
+      <path d="M8 1.5 A4.8 4.8 0 0 1 12.8 6.3 C12.8 10.2 8 14.5 8 14.5 C8 14.5 3.2 10.2 3.2 6.3 A4.8 4.8 0 0 1 8 1.5 Z" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+      <circle cx="8" cy="6.3" r="1.7" fill="#38bdf8" />
+    </g>
+
+    <g id="icon-clock">
+      <circle cx="8" cy="8" r="6" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+      <polyline points="8,4.5 8,8 10.5,9.5" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <g id="icon-radar">
+      <circle cx="8" cy="8" r="2" fill="#a855f7" />
+      <circle cx="8" cy="8" r="5" fill="none" stroke="#a855f7" stroke-width="1.3" stroke-dasharray="3 2" />
+      <circle cx="8" cy="8" r="7.2" fill="none" stroke="#a855f7" stroke-width="1" stroke-opacity="0.45" />
+    </g>
+  </defs>
+
+  
+  <rect width="1400" height="860" fill="#0b1120" />
+  <rect x="24" y="166" width="1334" height="670" rx="12" fill="url(#floor-grid)" stroke="#1e293b" stroke-width="1.5" />
+
+  
+  <rect x="0" y="0" width="1400" height="106" fill="#0f172a" />
+  <line x1="0" y1="106" x2="1400" y2="106" stroke="#1e293b" stroke-width="1.5" />
+
+  <g transform="translate(24, 22)">
+    <g transform="translate(0, 2)">
+      <circle cx="5" cy="5" r="4.5" fill="#ef4444" filter="url(#glow-red)" />
+      <text x="16" y="9.5" fill="#f87171" font-size="10" font-weight="700" letter-spacing="1.1">LOST SIGNAL</text>
+    </g>
+    <text x="0" y="36" fill="#f8fafc" font-size="20" font-weight="800" letter-spacing="-0.4">Missing Troli</text>
+    <text x="0" y="56" fill="#94a3b8" font-size="12" font-weight="500">3 Unreachable • 1 Overdue</text>
+  </g>
+
+  
+  <g id="kpi-card-order" transform="translate(174, 12)">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2" />
+    <use href="#kpi-icon-order" x="14" y="9" />
+    <text x="36" y="21.5" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.5">TODAY ORDER</text>
+    <rect x="210" y="9" width="44" height="16" rx="4" fill="#10b981" fill-opacity="0.15" />
+    <text id="kpi-order-pct" x="232" y="20.5" fill="#34d399" font-size="9.5" font-weight="800" text-anchor="middle">67%</text>
+
+    <text id="kpi-order-total" x="14" y="54" fill="#f8fafc" font-size="32" font-weight="800" letter-spacing="-1">24</text>
+    <text x="56" y="52" fill="#64748b" font-size="11" font-weight="600">Total</text>
+
+    <circle cx="132" cy="36" r="3.5" fill="#f59e0b" />
+    <text x="142" y="40" fill="#94a3b8" font-size="11" font-weight="600">Proses</text>
+    <text id="kpi-order-proses" x="254" y="40.5" fill="#fbbf24" font-size="13.5" font-weight="800" text-anchor="end">8</text>
+
+    <circle cx="132" cy="53" r="3.5" fill="#10b981" />
+    <text x="142" y="57" fill="#94a3b8" font-size="11" font-weight="600">Finish</text>
+    <text id="kpi-order-finish" x="254" y="57.5" fill="#10b981" font-size="13.5" font-weight="800" text-anchor="end">16</text>
+
+    <rect x="14" y="67" width="240" height="5.5" rx="2.75" fill="#1e293b" />
+    <rect id="kpi-order-bar-finish" x="14" y="67" width="159" height="5.5" rx="2.75" fill="#10b981" />
+    <rect id="kpi-order-bar-proses" x="175" y="67" width="79" height="5.5" rx="2.75" fill="#f59e0b" />
+  </g>
+
+  
+  <g id="kpi-card-trolley" transform="translate(452, 12)">
+    <rect x="0" y="0" width="256" height="82" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2" />
+    <use href="#kpi-icon-trolley" x="14" y="9" />
+    <text x="36" y="21.5" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.5">TROLI</text>
+    <rect x="198" y="9" width="44" height="16" rx="4" fill="#10b981" fill-opacity="0.15" />
+    <text id="kpi-trolley-pct" x="220" y="20.5" fill="#34d399" font-size="9.5" font-weight="800" text-anchor="middle">61%</text>
+
+    <text id="kpi-trolley-total" x="14" y="54" fill="#f8fafc" font-size="32" font-weight="800" letter-spacing="-1">18</text>
+    <text x="54" y="52" fill="#64748b" font-size="11" font-weight="600">Total</text>
+
+    <circle cx="124" cy="36" r="3.5" fill="#10b981" />
+    <text x="134" y="40" fill="#94a3b8" font-size="11" font-weight="600">Used</text>
+    <text id="kpi-trolley-used" x="242" y="40.5" fill="#10b981" font-size="13.5" font-weight="800" text-anchor="end">11</text>
+
+    <circle cx="124" cy="53" r="3.5" fill="#64748b" />
+    <text x="134" y="57" fill="#94a3b8" font-size="11" font-weight="600">Unused</text>
+    <text id="kpi-trolley-unused" x="242" y="57.5" fill="#e2e8f0" font-size="13.5" font-weight="800" text-anchor="end">7</text>
+
+    <rect x="14" y="67" width="228" height="5.5" rx="2.75" fill="#1e293b" />
+    <rect id="kpi-trolley-bar" x="14" y="67" width="139" height="5.5" rx="2.75" fill="#10b981" />
+  </g>
+
+  
+  <g id="kpi-card-machine" transform="translate(718, 12)">
+    <rect x="0" y="0" width="256" height="82" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2" />
+    <use href="#kpi-icon-machine" x="14" y="9" />
+    <text x="36" y="21.5" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.5">MESIN</text>
+    <rect x="198" y="9" width="44" height="16" rx="4" fill="#38bdf8" fill-opacity="0.15" />
+    <text id="kpi-machine-pct" x="220" y="20.5" fill="#38bdf8" font-size="9.5" font-weight="800" text-anchor="middle">89%</text>
+
+    <text id="kpi-machine-total" x="14" y="54" fill="#f8fafc" font-size="32" font-weight="800" letter-spacing="-1">9</text>
+    <text x="38" y="52" fill="#64748b" font-size="11" font-weight="600">Total</text>
+
+    <circle cx="120" cy="36" r="3.5" fill="#38bdf8" />
+    <text x="130" y="40" fill="#94a3b8" font-size="11" font-weight="600">Active</text>
+    <text id="kpi-machine-active" x="242" y="40.5" fill="#38bdf8" font-size="13.5" font-weight="800" text-anchor="end">8</text>
+
+    <circle cx="120" cy="53" r="3.5" fill="#f59e0b" />
+    <text x="130" y="57" fill="#94a3b8" font-size="11" font-weight="600">Inactive</text>
+    <text id="kpi-machine-inactive" x="242" y="57.5" fill="#fbbf24" font-size="13.5" font-weight="800" text-anchor="end">1</text>
+
+    <rect x="14" y="67" width="228" height="5.5" rx="2.75" fill="#1e293b" />
+    <rect id="kpi-machine-bar-active" x="14" y="67" width="201" height="5.5" rx="2.75" fill="#38bdf8" />
+    <rect id="kpi-machine-bar-inactive" x="217" y="67" width="25" height="5.5" rx="2.75" fill="#f59e0b" />
+  </g>
+
+  
+  <g id="kpi-card-sensor" transform="translate(984, 12)">
+    <rect x="0" y="0" width="256" height="82" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2" />
+    <use href="#kpi-icon-sensor" x="14" y="9" />
+    <text x="36" y="21.5" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.5">SENSOR</text>
+    <rect x="198" y="9" width="44" height="16" rx="4" fill="#10b981" fill-opacity="0.15" />
+    <text id="kpi-sensor-pct" x="220" y="20.5" fill="#34d399" font-size="9.5" font-weight="800" text-anchor="middle">93%</text>
+
+    <text id="kpi-sensor-total" x="14" y="54" fill="#f8fafc" font-size="32" font-weight="800" letter-spacing="-1">27</text>
+    <text x="55" y="52" fill="#64748b" font-size="11" font-weight="600">Total</text>
+
+    <circle cx="124" cy="36" r="3.5" fill="#10b981" />
+    <text x="134" y="40" fill="#94a3b8" font-size="11" font-weight="600">Online</text>
+    <text id="kpi-sensor-online" x="242" y="40.5" fill="#10b981" font-size="13.5" font-weight="800" text-anchor="end">25</text>
+
+    <circle cx="124" cy="53" r="3.5" fill="#ef4444" />
+    <text x="134" y="57" fill="#94a3b8" font-size="11" font-weight="600">Offline</text>
+    <text id="kpi-sensor-offline" x="242" y="57.5" fill="#f87171" font-size="13.5" font-weight="800" text-anchor="end">2</text>
+
+    <rect x="14" y="67" width="228" height="5.5" rx="2.75" fill="#1e293b" />
+    <rect id="kpi-sensor-bar-online" x="14" y="67" width="210" height="5.5" rx="2.75" fill="#10b981" />
+    <rect id="kpi-sensor-bar-offline" x="226" y="67" width="16" height="5.5" rx="2.75" fill="#ef4444" />
+  </g>
+
+  
+  <g id="kpi-card-battery" transform="translate(1250, 12)">
+    <rect x="0" y="0" width="134" height="82" rx="10" fill="#1c131d" stroke="#7f1d1d" stroke-width="1.3" />
+    <use href="#kpi-icon-battery" x="12" y="9" />
+    <text x="34" y="21.5" fill="#fca5a5" font-size="10.5" font-weight="700" letter-spacing="0.4">LOW BATT</text>
+    <text id="kpi-low-battery" x="14" y="54" fill="#ef4444" font-size="32" font-weight="800" letter-spacing="-1">3</text>
+    <text x="40" y="52" fill="#cbd5e1" font-size="12" font-weight="600">Nodes</text>
+    <rect x="14" y="67" width="106" height="5.5" rx="2.75" fill="#7f1d1d" fill-opacity="0.5" />
+    <rect x="14" y="67" width="22" height="5.5" rx="2.75" fill="#ef4444" />
+  </g>
+
+  
+  <g id="floor-toolbar" transform="translate(24, 118)">
+    <rect x="0" y="0" width="1360" height="40" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.2" />
+
+    
+    <g id="floor-tabs" transform="translate(6, 5)">
+      <rect x="0" y="0" width="386" height="30" rx="6" fill="#0b1120" stroke="#1e293b" stroke-width="1" />
+
+      
+      <g id="tab-produksi" style="cursor: pointer;">
+        <rect x="3" y="3" width="104" height="24" rx="4.5" fill="transparent" />
+        <text x="55" y="19" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle">Produksi</text>
+      </g>
+
+      
+      <g id="tab-troli-storage" style="cursor: pointer;">
+        <rect x="111" y="3" width="126" height="24" rx="4.5" fill="transparent" />
+        <text x="174" y="19" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle">Troli Storage</text>
+      </g>
+
+      
+      <g id="tab-missing-troli" style="cursor: pointer;">
+        <rect x="241" y="3" width="142" height="24" rx="4.5" fill="#450a0a" stroke="#ef4444" stroke-width="1" />
+        <circle cx="254" cy="15" r="3" fill="#ef4444" filter="url(#glow-red)" />
+        <text x="303" y="19" fill="#fef2f2" font-size="11.5" font-weight="700" text-anchor="middle">Missing Troli</text>
+        <rect x="353" y="6.5" width="22" height="17" rx="8.5" fill="#ef4444" />
+        <text id="tab-missing-count" x="364" y="18.2" fill="#0b1120" font-size="9.5" font-weight="800" text-anchor="middle">3</text>
+      </g>
+    </g>
+
+    
+    <g id="trolley-search-box" transform="translate(934, 5)">
+      <rect x="0" y="0" width="420" height="30" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+      <use href="#icon-search" x="10" y="7" />
+      <text id="search-trolley-placeholder" x="32" y="19" fill="#94a3b8" font-size="11.5" font-weight="500">Cari ID Troli, MAC Beacon, atau Gateway terakhir...</text>
+      <rect x="384" y="5" width="28" height="20" rx="4" fill="#0b1120" stroke="#334155" stroke-width="0.8" />
+      <text x="398" y="18.5" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">⌘K</text>
+    </g>
+  </g>
+
+  
+  <g id="missing-filter-tabs" transform="translate(36, 174)">
+    
+    <g id="filter-missing-all" style="cursor: pointer;">
+      <rect x="0" y="0" width="102" height="26" rx="6" fill="#131c31" stroke="#ef4444" stroke-width="1.1" />
+      <text x="51" y="17" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Semua (3)</text>
+    </g>
+
+    
+    <g id="filter-missing-overdue" transform="translate(110, 0)" style="cursor: pointer;">
+      <rect x="0" y="0" width="136" height="26" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+      <circle cx="14" cy="13" r="4" fill="#a855f7" />
+      <text x="25" y="17" fill="#cbd5e1" font-size="11" font-weight="600">&gt; 24 Jam (1)</text>
+    </g>
+
+    
+    <g id="filter-missing-loaded" transform="translate(254, 0)" style="cursor: pointer;">
+      <rect x="0" y="0" width="136" height="26" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+      <circle cx="14" cy="13" r="4" fill="#ef4444" />
+      <text x="25" y="17" fill="#cbd5e1" font-size="11" font-weight="600">Bermuatan (2)</text>
+    </g>
+
+    
+    <g id="filter-missing-empty" transform="translate(398, 0)" style="cursor: pointer;">
+      <rect x="0" y="0" width="146" height="26" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+      <rect x="10" y="7" width="12" height="12" rx="2.5" fill="url(#empty-hatch)" stroke="#f59e0b" stroke-width="1.2" />
+      <text x="28" y="17" fill="#cbd5e1" font-size="11" font-weight="600">Muatan Kosong (1)</text>
+    </g>
+
+    
+    <g id="filter-missing-storage" transform="translate(552, 0)" style="cursor: pointer;">
+      <rect x="0" y="0" width="136" height="26" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+      <circle cx="14" cy="13" r="4" fill="#38bdf8" />
+      <text x="25" y="17" fill="#cbd5e1" font-size="11" font-weight="600">Dari Storage (2)</text>
+    </g>
+
+    
+    <text x="1312" y="17" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="end">Overdue Escalation: &gt; 24 Jam (Dikeluarkan dari Pool Aktif)</text>
+  </g>
+
+  
+  <g id="right-scrollbar" transform="translate(1366, 166)">
+    <rect x="0" y="0" width="18" height="670" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1" />
+    <g id="scroll-up-btn" transform="translate(0, 0)">
+      <rect x="1" y="1" width="16" height="20" rx="8" fill="#0b1120" />
+      <path d="M 5 13 L 9 8 L 13 13 Z" fill="#94a3b8" />
+    </g>
+    <g id="scroll-thumb" transform="translate(2, 26)">
+      <rect x="0" y="0" width="14" height="410" rx="7" fill="#38bdf8" fill-opacity="0.6" stroke="#7dd3fc" stroke-width="0.8" />
+      <line x1="4" y1="199" x2="10" y2="199" stroke="#0b1120" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="4" y1="205" x2="10" y2="205" stroke="#0b1120" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="4" y1="211" x2="10" y2="211" stroke="#0b1120" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+    <g id="scroll-down-btn" transform="translate(0, 648)">
+      <rect x="1" y="1" width="16" height="20" rx="8" fill="#0b1120" />
+      <path d="M 5 8 L 9 13 L 13 8 Z" fill="#94a3b8" />
+    </g>
+  </g>
+
+  
+  <g id="floor-scroll-viewport" clip-path="url(#floor-viewport-clip)">
+    <g id="floor-scroll-content" transform="translate(0, 0)">
+
+      
+      
+      
+      <g id="missing-card-1" transform="translate(36, 210)">
+        <rect x="0" y="0" width="1312" height="190" rx="12" fill="#131c31" fill-opacity="0.85" stroke="#9333ea" stroke-width="1.6" />
+        <path d="M 12 0 L 188 0 L 188 190 L 12 190 A 12 12 0 0 1 0 178 L 0 12 A 12 12 0 0 1 12 0 Z" fill="#1a1226" />
+        <line x1="188" y1="0" x2="188" y2="190" stroke="#9333ea" stroke-width="1.6" />
+
+        <g transform="translate(72, 22)">
+          <use href="#trolley-red" />
+        </g>
+
+        <rect x="40" y="82" width="108" height="28" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.3" />
+        <text x="94" y="101.5" fill="#fef2f2" font-size="15.5" font-weight="800" letter-spacing="0.5" text-anchor="middle">TR-108</text>
+
+        <text x="94" y="128" fill="#94a3b8" font-size="10" font-weight="600" font-family="Consolas, monospace" text-anchor="middle">MAC: D4:A9:1C:82:08</text>
+
+        
+        <rect x="20" y="144" width="148" height="24" rx="12" fill="#581c87" stroke="#c084fc" stroke-width="1" />
+        <circle cx="34" cy="156" r="3.5" fill="#e879f9" filter="url(#glow-red)" />
+        <text x="100" y="159.5" fill="#f3e8ff" font-size="9.5" font-weight="800" text-anchor="middle">OVERDUE • 3H 4J</text>
+
+        
+        <g transform="translate(206, 16)">
+          <rect x="0" y="0" width="290" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#icon-pin" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">POSISI TERAKHIR</text>
+
+          <text x="14" y="58" fill="#f8fafc" font-size="16" font-weight="800">LINE 01 • MESIN 2 OUT</text>
+          <text x="14" y="78" fill="#38bdf8" font-size="11.5" font-weight="600">Area Pewarnaan (DYE-01 Out)</text>
+
+          <line x1="14" y1="94" x2="276" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Gateway: <tspan fill="#e2e8f0" font-weight="700">SG10-GW-02 (Dyeing)</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">RSSI Terakhir: <tspan fill="#fbbf24" font-weight="700">-89 dBm (Sinyal Lemah)</tspan></text>
+        </g>
+
+        
+        <g transform="translate(510, 16)">
+          <rect x="0" y="0" width="268" height="158" rx="10" fill="#0b1120" stroke="#581c87" stroke-width="1.2" />
+          <use href="#icon-clock" x="14" y="14" />
+          <text x="36" y="26" fill="#d8b4fe" font-size="10.5" font-weight="700" letter-spacing="0.5">TERDETEKSI TERAKHIR</text>
+
+          <text x="14" y="58" fill="#f8fafc" font-size="18" font-weight="800">08 Des 2026 • 06:42</text>
+          <text x="14" y="78" fill="#e879f9" font-size="11.5" font-weight="700">Hilang 3 hari 4 jam 16 menit</text>
+
+          <line x1="14" y1="94" x2="254" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Pool Status: <tspan fill="#f87171" font-weight="700">Suspended (Non-Aktif)</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">Arah Gerak: <tspan fill="#e2e8f0" font-weight="700">Menuju Pintu Ekspedisi</tspan></text>
+        </g>
+
+        
+        <g transform="translate(792, 16)">
+          <rect x="0" y="0" width="234" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#kpi-icon-battery" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">BATERAI TERAKHIR</text>
+
+          <text x="14" y="60" fill="#10b981" font-size="24" font-weight="800">84%</text>
+          <text x="74" y="58" fill="#94a3b8" font-size="11.5" font-weight="600">(Saat 08 Des)</text>
+
+          <rect x="14" y="72" width="206" height="7" rx="3.5" fill="#1e293b" />
+          <rect x="14" y="72" width="173" height="7" rx="3.5" fill="#10b981" />
+
+          <line x1="14" y1="94" x2="220" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Dugaan: <tspan fill="#e879f9" font-weight="700">Keluar Gedung / Sub-Con</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">Beacon: <tspan fill="#e2e8f0" font-weight="600">MOKO H4 Pro</tspan></text>
+        </g>
+
+        
+        <g transform="translate(1040, 16)">
+          <rect x="0" y="0" width="256" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#icon-radar" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">MUATAN &amp; AKSI</text>
+
+          <text x="14" y="54" fill="#f8fafc" font-size="13" font-weight="800">Batch: #ORD-2026-089</text>
+          <text x="14" y="72" fill="#cbd5e1" font-size="11" font-weight="500">Katun 30s Navy • Op: Sari</text>
+
+          <g id="btn-locate-TR108" transform="translate(14, 92)" style="cursor: pointer;">
+            <rect x="0" y="0" width="228" height="26" rx="6" fill="#581c87" stroke="#a855f7" stroke-width="1" />
+            <text x="114" y="17" fill="#f3e8ff" font-size="11" font-weight="700" text-anchor="middle">Buka Log Riwayat &amp; Audit Fisik</text>
+          </g>
+
+          <g id="btn-resolve-TR108" transform="translate(14, 124)" style="cursor: pointer;">
+            <rect x="0" y="0" width="228" height="24" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+            <text x="114" y="16" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle">Tandai Ditemukan / Aktifkan Kembali</text>
+          </g>
+        </g>
+      </g>
+
+      
+      
+      
+      <g id="missing-card-2" transform="translate(36, 414)">
+        <rect x="0" y="0" width="1312" height="190" rx="12" fill="#131c31" fill-opacity="0.8" stroke="#78350f" stroke-width="1.5" />
+        <path d="M 12 0 L 188 0 L 188 190 L 12 190 A 12 12 0 0 1 0 178 L 0 12 A 12 12 0 0 1 12 0 Z" fill="#1c1614" />
+        <line x1="188" y1="0" x2="188" y2="190" stroke="#78350f" stroke-width="1.5" />
+
+        <g transform="translate(72, 22)">
+          <use href="#trolley-empty-missing" />
+        </g>
+
+        <rect x="40" y="82" width="108" height="28" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1.3" />
+        <text x="94" y="101.5" fill="#fef3c7" font-size="15.5" font-weight="800" letter-spacing="0.5" text-anchor="middle">TR-404</text>
+
+        <text x="94" y="128" fill="#94a3b8" font-size="10" font-weight="600" font-family="Consolas, monospace" text-anchor="middle">MAC: D4:A9:1C:82:44</text>
+
+        <rect x="26" y="144" width="136" height="24" rx="12" fill="#451a03" stroke="#f59e0b" stroke-width="1" />
+        <circle cx="40" cy="156" r="3.5" fill="#f59e0b" filter="url(#glow-amber)" />
+        <text x="99" y="159.5" fill="#fde68a" font-size="10" font-weight="800" text-anchor="middle">LOST • 24 MNT</text>
+
+        
+        <g transform="translate(206, 16)">
+          <rect x="0" y="0" width="290" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#icon-pin" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">POSISI TERAKHIR</text>
+
+          <text x="14" y="58" fill="#f8fafc" font-size="16" font-weight="800">STORAGE A • BAY A-04</text>
+          <text x="14" y="78" fill="#38bdf8" font-size="11.5" font-weight="600">Slot Parkir Troli Siap Pakai</text>
+
+          <line x1="14" y1="94" x2="276" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Gateway: <tspan fill="#e2e8f0" font-weight="700">SG10-GW-03 (Storage A)</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">RSSI Terakhir: <tspan fill="#34d399" font-weight="700">-62 dBm (Kuat di Bay)</tspan></text>
+        </g>
+
+        
+        <g transform="translate(510, 16)">
+          <rect x="0" y="0" width="268" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#icon-clock" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">TERDETEKSI TERAKHIR</text>
+
+          <text x="14" y="60" fill="#f8fafc" font-size="22" font-weight="800" font-family="Consolas, monospace">10:34:04 <tspan fill="#64748b" font-size="12">WIB</tspan></text>
+          <text x="14" y="80" fill="#94a3b8" font-size="11" font-weight="500">11 Des 2026 • 24 menit yang lalu</text>
+
+          <line x1="14" y1="94" x2="254" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Durasi Parkir: <tspan fill="#e2e8f0" font-weight="700">01:42 di Bay A-04</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">Status Saat Itu: <tspan fill="#38bdf8" font-weight="700">Standby di Bay Storage</tspan></text>
+        </g>
+
+        
+        <g transform="translate(792, 16)">
+          <rect x="0" y="0" width="234" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#kpi-icon-battery" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">BATERAI BEACON</text>
+
+          <text x="14" y="60" fill="#10b981" font-size="24" font-weight="800">88%</text>
+          <text x="74" y="58" fill="#94a3b8" font-size="11.5" font-weight="600">(3.01 V • Normal)</text>
+
+          <rect x="14" y="72" width="206" height="7" rx="3.5" fill="#1e293b" />
+          <rect x="14" y="72" width="181" height="7" rx="3.5" fill="#10b981" />
+
+          <line x1="14" y1="94" x2="220" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Dugaan: <tspan fill="#fbbf24" font-weight="700">Terhalang / Keluar Zona</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">Aksi: <tspan fill="#e2e8f0" font-weight="600">Cek Fisik Bay A-04</tspan></text>
+        </g>
+
+        
+        <g transform="translate(1040, 16)">
+          <rect x="0" y="0" width="256" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#icon-radar" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">MUATAN &amp; AKSI</text>
+
+          <text x="14" y="54" fill="#fde68a" font-size="13.5" font-weight="800">Muatan: Kosong (No Batch)</text>
+          <text x="14" y="72" fill="#94a3b8" font-size="11" font-weight="500">Tidak terikat order produksi</text>
+
+          <g id="btn-locate-TR404" transform="translate(14, 92)" style="cursor: pointer;">
+            <rect x="0" y="0" width="228" height="26" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1" />
+            <text x="114" y="17" fill="#e0f2fe" font-size="11" font-weight="700" text-anchor="middle">Lihat Bay A-04 di Storage</text>
+          </g>
+
+          <g id="btn-resolve-TR404" transform="translate(14, 124)" style="cursor: pointer;">
+            <rect x="0" y="0" width="228" height="24" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+            <text x="114" y="16" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle">Tandai Ditemukan / Kosongkan Bay</text>
+          </g>
+        </g>
+      </g>
+
+      
+      
+      
+      <g id="missing-card-3" transform="translate(36, 618)">
+        <rect x="0" y="0" width="1312" height="190" rx="12" fill="#131c31" fill-opacity="0.8" stroke="#7f1d1d" stroke-width="1.5" />
+        <path d="M 12 0 L 188 0 L 188 190 L 12 190 A 12 12 0 0 1 0 178 L 0 12 A 12 12 0 0 1 12 0 Z" fill="#1a111a" />
+        <line x1="188" y1="0" x2="188" y2="190" stroke="#7f1d1d" stroke-width="1.5" />
+
+        <g transform="translate(72, 22)">
+          <use href="#trolley-red" />
+        </g>
+
+        <rect x="40" y="82" width="108" height="28" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.3" />
+        <text x="94" y="101.5" fill="#fef2f2" font-size="15.5" font-weight="800" letter-spacing="0.5" text-anchor="middle">TR-205</text>
+
+        <text x="94" y="128" fill="#94a3b8" font-size="10" font-weight="600" font-family="Consolas, monospace" text-anchor="middle">MAC: D4:A9:1C:82:19</text>
+
+        <rect x="26" y="144" width="136" height="24" rx="12" fill="#450a0a" stroke="#ef4444" stroke-width="1" />
+        <circle cx="40" cy="156" r="3.5" fill="#ef4444" filter="url(#glow-red)" />
+        <text x="99" y="159.5" fill="#fca5a5" font-size="10" font-weight="800" text-anchor="middle">LOST • 13 MNT</text>
+
+        
+        <g transform="translate(206, 16)">
+          <rect x="0" y="0" width="290" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#icon-pin" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">POSISI TERAKHIR</text>
+
+          <text x="14" y="58" fill="#f8fafc" font-size="16" font-weight="800">STORAGE B • BAY B-02</text>
+          <text x="14" y="78" fill="#38bdf8" font-size="11.5" font-weight="600">Zona Transit Tengah</text>
+
+          <line x1="14" y1="94" x2="276" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Gateway: <tspan fill="#e2e8f0" font-weight="700">SG10-GW-04 (Storage B)</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">RSSI Terakhir: <tspan fill="#34d399" font-weight="700">-64 dBm (Stabil)</tspan></text>
+        </g>
+
+        
+        <g transform="translate(510, 16)">
+          <rect x="0" y="0" width="268" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#icon-clock" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">TERDETEKSI TERAKHIR</text>
+
+          <text x="14" y="60" fill="#f8fafc" font-size="22" font-weight="800" font-family="Consolas, monospace">10:45:11 <tspan fill="#64748b" font-size="12">WIB</tspan></text>
+          <text x="14" y="80" fill="#94a3b8" font-size="11" font-weight="500">11 Des 2026 • 13 menit yang lalu</text>
+
+          <line x1="14" y1="94" x2="254" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Durasi Parkir: <tspan fill="#e2e8f0" font-weight="700">00:50 di Bay B-02</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">Status Saat Itu: <tspan fill="#fbbf24" font-weight="700">Buffer Transit</tspan></text>
+        </g>
+
+        
+        <g transform="translate(792, 16)">
+          <rect x="0" y="0" width="234" height="158" rx="10" fill="#0b1120" stroke="#7f1d1d" stroke-width="1.2" />
+          <use href="#kpi-icon-battery" x="14" y="14" />
+          <text x="36" y="26" fill="#fca5a5" font-size="10.5" font-weight="700" letter-spacing="0.5">BATERAI BEACON</text>
+
+          <text x="14" y="60" fill="#ef4444" font-size="24" font-weight="800">4%</text>
+          <text x="60" y="58" fill="#fca5a5" font-size="11.5" font-weight="600">(2.12 V • Habis)</text>
+
+          <rect x="14" y="72" width="206" height="7" rx="3.5" fill="#7f1d1d" fill-opacity="0.45" />
+          <rect x="14" y="72" width="12" height="7" rx="3.5" fill="#ef4444" />
+
+          <line x1="14" y1="94" x2="220" y2="94" stroke="#1e293b" stroke-width="1" />
+          <text x="14" y="114" fill="#94a3b8" font-size="10.5">Dugaan: <tspan fill="#fbbf24" font-weight="700">Baterai Beacon Habis</tspan></text>
+          <text x="14" y="136" fill="#94a3b8" font-size="10.5">Aksi: <tspan fill="#e2e8f0" font-weight="600">Ganti Baterai di Bay B-02</tspan></text>
+        </g>
+
+        
+        <g transform="translate(1040, 16)">
+          <rect x="0" y="0" width="256" height="158" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2" />
+          <use href="#icon-radar" x="14" y="14" />
+          <text x="36" y="26" fill="#94a3b8" font-size="10.5" font-weight="700" letter-spacing="0.5">MUATAN &amp; AKSI</text>
+
+          <text x="14" y="54" fill="#f8fafc" font-size="13" font-weight="800">Batch: #ORD-2026-092</text>
+          <text x="14" y="72" fill="#cbd5e1" font-size="11" font-weight="500">Poly Mesh • Op: Nia</text>
+
+          <g id="btn-locate-TR205" transform="translate(14, 92)" style="cursor: pointer;">
+            <rect x="0" y="0" width="228" height="26" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1" />
+            <text x="114" y="17" fill="#e0f2fe" font-size="11" font-weight="700" text-anchor="middle">Lihat Bay B-02 di Storage</text>
+          </g>
+
+          <g id="btn-resolve-TR205" transform="translate(14, 124)" style="cursor: pointer;">
+            <rect x="0" y="0" width="228" height="24" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+            <text x="114" y="16" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle">Tandai Ditemukan / Reset</text>
+          </g>
+        </g>
+      </g>
+
+    </g>
+  </g>
+</svg>

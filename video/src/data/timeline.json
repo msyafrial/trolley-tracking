@@ -1,0 +1,2447 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "introDurationFrames": 78,
+  "introTransitionFrames": 15,
+  "introSequenceDurationFrames": 93,
+  "totalDurationFrames": 15049,
+  "totalDurationSec": 501.63,
+  "bgmSrc": null,
+  "sfxAvailable": [
+    "sfx/alert-ping.mp3",
+    "sfx/click-ui.mp3",
+    "sfx/curious-riser.mp3",
+    "sfx/hover-tick.mp3",
+    "sfx/intro-stinger.mp3",
+    "sfx/modal-open.mp3",
+    "sfx/success-chime.mp3",
+    "sfx/whoosh-soft.mp3"
+  ],
+  "voCount": 23,
+  "recordingsReadyCount": 12,
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "id": "scene-01",
+      "title": "Opening Hook & Arsitektur Lantai Produksi (`LIVE FLOOR`)",
+      "visualHook": "*Fast 3-Shot Montage* (1 detik per cut): mesin `FIN-01` berkedip merah overtime → slot `TR-104` merah salah penempatan → badge merah tab `Missing Trolley` → *Zoom Out Smooth* membuka pandangan penuh lantai produksi (**`LIVE FLOOR`**).",
+      "highlights": [
+        "Pill identitas zona kiri atas: `LIVE FLOOR / Production` (menampilkan total lini dan total mesin secara dinamis).",
+        "Tiga pill kolom stage: `STAGE 1 : KNITTING MACHINES` (biru), `STAGE 2 : DYEING MACHINES` (ungu), `STAGE 3 : FINISHING MACHINES` (amber).",
+        "Garis pemisah horizontal putus-putus pada `.stage-column--multi` yang menumpuk banyak mesin paralel dalam satu stage secara otomatis sesuai kebutuhan tiap lini pabrik."
+      ],
+      "recordingSrc": "recordings/scene-01.mp4",
+      "hasRecording": true,
+      "startFrame": 78,
+      "durationFrames": 1277,
+      "sequenceDurationFrames": 1292,
+      "transitionAfterFrames": 15,
+      "endFrame": 1355,
+      "segments": [
+        {
+          "file": "scene-01-hook.mp3",
+          "src": "vo/scene-01-hook.mp3",
+          "kind": "hook",
+          "durationSec": 16.849,
+          "startFrame": 88,
+          "durationFrames": 506,
+          "endFrame": 594,
+          "subtitleText": "Di sebuah pabrik dengan banyak lini, mesin paralel, dan ribuan pergerakan troli setiap hari — satu troli yang salah masuk slot, atau satu mesin yang diam-diam overtime... bisa menghambat satu batch produksi. Bagaimana tim Anda mendeteksinya secara real-time, sebelum terlambat?",
+          "cues": [
+            {
+              "startFrame": 88,
+              "endFrame": 182,
+              "text": "Di sebuah pabrik dengan banyak lini, mesin paralel,"
+            },
+            {
+              "startFrame": 182,
+              "endFrame": 258,
+              "text": "dan ribuan pergerakan troli setiap hari —"
+            },
+            {
+              "startFrame": 258,
+              "endFrame": 318,
+              "text": "satu troli yang salah masuk slot,"
+            },
+            {
+              "startFrame": 318,
+              "endFrame": 392,
+              "text": "atau satu mesin yang diam-diam overtime..."
+            },
+            {
+              "startFrame": 392,
+              "endFrame": 461,
+              "text": "bisa menghambat satu batch produksi."
+            },
+            {
+              "startFrame": 461,
+              "endFrame": 557,
+              "text": "Bagaimana tim Anda mendeteksinya secara real-time,"
+            },
+            {
+              "startFrame": 557,
+              "endFrame": 594,
+              "text": "sebelum terlambat?"
+            }
+          ]
+        },
+        {
+          "file": "scene-01-main.mp3",
+          "src": "vo/scene-01-main.mp3",
+          "kind": "main",
+          "durationSec": 24.346,
+          "startFrame": 606,
+          "durationFrames": 731,
+          "endFrame": 1337,
+          "subtitleText": "Ini adalah Trolley Tracking Dashboard — sistem monitoring berbasis BLE beacon yang memvisualisasikan seluruh aliran produksi secara horizontal, dari Stage 1 Knitting, Stage 2 Dyeing, hingga Stage 3 Finishing. Arsitekturnya fleksibel mengikuti skala pabrik Anda... mau satu mesin per stage, atau banyak mesin paralel yang berjalan bersamaan dalam satu lini — semuanya tersusun rapi otomatis.",
+          "cues": [
+            {
+              "startFrame": 606,
+              "endFrame": 679,
+              "text": "Ini adalah Trolley Tracking Dashboard —"
+            },
+            {
+              "startFrame": 679,
+              "endFrame": 799,
+              "text": "sistem monitoring berbasis BLE beacon yang memvisualisasikan"
+            },
+            {
+              "startFrame": 799,
+              "endFrame": 881,
+              "text": "seluruh aliran produksi secara horizontal,"
+            },
+            {
+              "startFrame": 881,
+              "endFrame": 994,
+              "text": "dari Stage 1 Knitting, Stage 2 Dyeing, hingga Stage 3 Finishing."
+            },
+            {
+              "startFrame": 994,
+              "endFrame": 1096,
+              "text": "Arsitekturnya fleksibel mengikuti skala pabrik Anda..."
+            },
+            {
+              "startFrame": 1096,
+              "endFrame": 1140,
+              "text": "mau satu mesin per stage,"
+            },
+            {
+              "startFrame": 1140,
+              "endFrame": 1256,
+              "text": "atau banyak mesin paralel yang berjalan bersamaan dalam satu"
+            },
+            {
+              "startFrame": 1256,
+              "endFrame": 1274,
+              "text": "lini —"
+            },
+            {
+              "startFrame": 1274,
+              "endFrame": 1337,
+              "text": "semuanya tersusun rapi otomatis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 2,
+      "id": "scene-02",
+      "title": "Unified Top KPI Bar (`Single Source of Truth`)",
+      "visualHook": "Transisi *split flash* cepat perpindahan 3 tab (`Production` | `Trolley Storage` | `Missing Trolley`) sambil mengunci highlight kotak hijau di strip KPI atas agar penonton melihat angkanya tidak goyah satu digit pun.",
+      "highlights": [
+        "`TODAY ORDER`: persentase & perbandingan `In Progress` vs `Done`.",
+        "`TROLLEY`: perhitungan otomatis global `Used` (memiliki `Order ID`) vs `Unused` (tanpa `Order ID`).",
+        "`MACHINE`: perbandingan `Active` vs `Inactive` di seluruh lini.",
+        "`SENSOR`: total reader IN/OUT seluruh mesin (`Online` vs `Offline`)."
+      ],
+      "recordingSrc": "recordings/scene-02.mp4",
+      "hasRecording": true,
+      "startFrame": 1355,
+      "durationFrames": 750,
+      "sequenceDurationFrames": 765,
+      "transitionAfterFrames": 15,
+      "endFrame": 2105,
+      "segments": [
+        {
+          "file": "scene-02-hook.mp3",
+          "src": "vo/scene-02-hook.mp3",
+          "kind": "hook",
+          "durationSec": 5.407,
+          "startFrame": 1363,
+          "durationFrames": 163,
+          "endFrame": 1526,
+          "subtitleText": "Pernah mengalami angka laporan di layar lantai produksi... tidak cocok dengan data di gudang?",
+          "cues": [
+            {
+              "startFrame": 1363,
+              "endFrame": 1466,
+              "text": "Pernah mengalami angka laporan di layar lantai produksi..."
+            },
+            {
+              "startFrame": 1466,
+              "endFrame": 1526,
+              "text": "tidak cocok dengan data di gudang?"
+            }
+          ]
+        },
+        {
+          "file": "scene-02-main.mp3",
+          "src": "vo/scene-02-main.mp3",
+          "kind": "main",
+          "durationSec": 18.286,
+          "startFrame": 1538,
+          "durationFrames": 549,
+          "endFrame": 2087,
+          "subtitleText": "Di dashboard ini, kelima kartu KPI utama dihitung otomatis dari satu sumber data global yang sinkron di semua tab. Saat Anda berpindah dari Production ke Trolley Storage maupun Missing Trolley... seluruh angka selalu konsisten — dan setiap kartu dapat diklik langsung untuk membuka tabel audit detailnya.",
+          "cues": [
+            {
+              "startFrame": 1538,
+              "endFrame": 1569,
+              "text": "Di dashboard ini,"
+            },
+            {
+              "startFrame": 1569,
+              "endFrame": 1684,
+              "text": "kelima kartu KPI utama dihitung otomatis dari satu sumber data"
+            },
+            {
+              "startFrame": 1684,
+              "endFrame": 1743,
+              "text": "global yang sinkron di semua tab."
+            },
+            {
+              "startFrame": 1743,
+              "endFrame": 1858,
+              "text": "Saat Anda berpindah dari Production ke Trolley Storage maupun"
+            },
+            {
+              "startFrame": 1858,
+              "endFrame": 1889,
+              "text": "Missing Trolley..."
+            },
+            {
+              "startFrame": 1889,
+              "endFrame": 1948,
+              "text": "seluruh angka selalu konsisten —"
+            },
+            {
+              "startFrame": 1948,
+              "endFrame": 2068,
+              "text": "dan setiap kartu dapat diklik langsung untuk membuka tabel audit"
+            },
+            {
+              "startFrame": 2068,
+              "endFrame": 2087,
+              "text": "detailnya."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 3,
+      "id": "scene-03",
+      "title": "⭐ FEATURE SPOTLIGHT: Smart Search Dashboard Utama",
+      "visualHook": "Tampilan layar multi-lini yang sibuk → flash grafis **`Trolley • Machine • Order → Lacak dalam 1 Detik`** → *Zoom In 190%* ke `.search-box` di sisi kanan toolbar dengan overlay tombol **`Ctrl + K`**.",
+      "highlights": [
+        "Konsistensi UI penuh di semua tab: posisi dan ukuran search bar tetap seragam.",
+        "5 Rekomendasi Terdekat + Fuzzy Match (Fokus: Trolley, Machine, Order): mendukung exact match, prefix (`TR-1`, `DYE`, `ORD-08`), substring, singkatan rapat (`tr14` → `TR-104`, `d01` → `DYE-01A/B`), typo 1-huruf, keyword kategori (`trolley`, `machine`, `order`), dan fallback `Not found`.",
+        "Eksekusi Terkendali: layar tidak bergeser acak setiap ketikan — pencarian baru mengunci saat klik rekomendasi, tombol `Search`, atau tombol `Enter`.",
+        "Isolasi Visual & Cross-Tab: `.is-search-dimmed` meredupkan noise sekitar, auto-switch tab (`Production` ↔ `Trolley Storage` ↔ `Missing Trolley`), auto-scroll ke target, dan auto-buka Queue Modal saat mencari troli antrian (`TR-113`)."
+      ],
+      "recordingSrc": "recordings/scene-03.mp4",
+      "hasRecording": true,
+      "startFrame": 2105,
+      "durationFrames": 2281,
+      "sequenceDurationFrames": 2296,
+      "transitionAfterFrames": 15,
+      "endFrame": 4386,
+      "segments": [
+        {
+          "file": "scene-03-hook.mp3",
+          "src": "vo/scene-03-hook.mp3",
+          "kind": "hook",
+          "durationSec": 13.871,
+          "startFrame": 2113,
+          "durationFrames": 417,
+          "endFrame": 2530,
+          "subtitleText": "Bayangkan harus melacak satu troli yang terselip di antrian mesin... atau sudah berpindah ke gudang di antara puluhan hingga ribuan aset di lantai pabrik. Jangan scroll manual satu per satu — cukup tekan Control K!",
+          "cues": [
+            {
+              "startFrame": 2113,
+              "endFrame": 2233,
+              "text": "Bayangkan harus melacak satu troli yang terselip di antrian"
+            },
+            {
+              "startFrame": 2233,
+              "endFrame": 2252,
+              "text": "mesin..."
+            },
+            {
+              "startFrame": 2252,
+              "endFrame": 2377,
+              "text": "atau sudah berpindah ke gudang di antara puluhan hingga ribuan"
+            },
+            {
+              "startFrame": 2377,
+              "endFrame": 2419,
+              "text": "aset di lantai pabrik."
+            },
+            {
+              "startFrame": 2419,
+              "endFrame": 2487,
+              "text": "Jangan scroll manual satu per satu —"
+            },
+            {
+              "startFrame": 2487,
+              "endFrame": 2530,
+              "text": "cukup tekan Control K!"
+            }
+          ]
+        },
+        {
+          "file": "scene-03-main.mp3",
+          "src": "vo/scene-03-main.mp3",
+          "kind": "main",
+          "durationSec": 60.839,
+          "startFrame": 2542,
+          "durationFrames": 1826,
+          "endFrame": 4368,
+          "subtitleText": "Smart Search utama ini selalu siap di posisi yang sama di semua tab. Begitu Anda mengetik kode troli seperti TR-1, mesin seperti DYE, atau order seperti ORD-08... dropdown langsung menyajikan maksimal lima rekomendasi terdekat dengan highlight karakter cocok — bahkan tetap akurat saat ada typo satu huruf atau singkatan kode seperti TR14. Jika tidak ada data cocok, tampil label Not found. Pencarian juga tidak akan melompat acak saat mengetik; pencarian baru berjalan saat Anda klik saran, tekan tombol Search, atau Enter — lalu otomatis menyorot target dan meredupkan kartu lainnya. Menariknya lagi... jika troli sedang mengantri seperti TR-113, sistem langsung menuju mesin terkait dan membuka popup antriannya! Dan jika troli berada di gudang atau daftar missing, dashboard otomatis berpindah tab ke lokasi target. Cukup tekan Escape pertama untuk tutup popup, dan Escape kedua untuk reset pencarian.",
+          "cues": [
+            {
+              "startFrame": 2542,
+              "endFrame": 2669,
+              "text": "Smart Search utama ini selalu siap di posisi yang sama di semua"
+            },
+            {
+              "startFrame": 2669,
+              "endFrame": 2689,
+              "text": "tab."
+            },
+            {
+              "startFrame": 2689,
+              "endFrame": 2816,
+              "text": "Begitu Anda mengetik kode troli seperti TR-1, mesin seperti DYE,"
+            },
+            {
+              "startFrame": 2816,
+              "endFrame": 2867,
+              "text": "atau order seperti ORD-08..."
+            },
+            {
+              "startFrame": 2867,
+              "endFrame": 3006,
+              "text": "dropdown langsung menyajikan maksimal lima rekomendasi terdekat"
+            },
+            {
+              "startFrame": 3006,
+              "endFrame": 3074,
+              "text": "dengan highlight karakter cocok —"
+            },
+            {
+              "startFrame": 3074,
+              "endFrame": 3206,
+              "text": "bahkan tetap akurat saat ada typo satu huruf atau singkatan kode"
+            },
+            {
+              "startFrame": 3206,
+              "endFrame": 3233,
+              "text": "seperti TR14."
+            },
+            {
+              "startFrame": 3233,
+              "endFrame": 3331,
+              "text": "Jika tidak ada data cocok, tampil label Not found."
+            },
+            {
+              "startFrame": 3331,
+              "endFrame": 3443,
+              "text": "Pencarian juga tidak akan melompat acak saat mengetik;"
+            },
+            {
+              "startFrame": 3443,
+              "endFrame": 3536,
+              "text": "pencarian baru berjalan saat Anda klik saran,"
+            },
+            {
+              "startFrame": 3536,
+              "endFrame": 3599,
+              "text": "tekan tombol Search, atau Enter —"
+            },
+            {
+              "startFrame": 3599,
+              "endFrame": 3723,
+              "text": "lalu otomatis menyorot target dan meredupkan kartu lainnya."
+            },
+            {
+              "startFrame": 3723,
+              "endFrame": 3757,
+              "text": "Menariknya lagi..."
+            },
+            {
+              "startFrame": 3757,
+              "endFrame": 3845,
+              "text": "jika troli sedang mengantri seperti TR-113,"
+            },
+            {
+              "startFrame": 3845,
+              "endFrame": 3960,
+              "text": "sistem langsung menuju mesin terkait dan membuka popup"
+            },
+            {
+              "startFrame": 3960,
+              "endFrame": 3984,
+              "text": "antriannya!"
+            },
+            {
+              "startFrame": 3984,
+              "endFrame": 4089,
+              "text": "Dan jika troli berada di gudang atau daftar missing,"
+            },
+            {
+              "startFrame": 4089,
+              "endFrame": 4194,
+              "text": "dashboard otomatis berpindah tab ke lokasi target."
+            },
+            {
+              "startFrame": 4194,
+              "endFrame": 4287,
+              "text": "Cukup tekan Escape pertama untuk tutup popup,"
+            },
+            {
+              "startFrame": 4287,
+              "endFrame": 4368,
+              "text": "dan Escape kedua untuk reset pencarian."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 4,
+      "id": "scene-04",
+      "title": "4 Status Visual Kartu Mesin & Metrik Order",
+      "visualHook": "*4-Grid Split Zoom* memperlihatkan 4 kartu mesin berdampingan (`KNT-01` hijau, `DYE-02` kedip kuning, `DYE-03` abu-abu, `FIN-01` kedip merah) dengan badge label kecil di sudut masing-masing.",
+      "highlights": [
+        "`Running Normal`: Outline hijau solid tanpa kedip + LED hijau; metrik `ORDER ID`, `TARGET`, dan `TIMER`.",
+        "`Standby / Loading`: Outline berkedip kuning + LED amber tanpa mengubah warna tema stage (`IDLE 00:14`).",
+        "`Inactive`: Seluruh kartu berwarna abu-abu nonaktif (`Off / Idle`, `ORDER ID: -`, LED abu-abu).",
+        "`Overtime / Error`: Outline berkedip merah, timer melewati target, progress bar merah penuh (`100%`), dan troli `TROLLEY OUT` otomatis berwarna kuning."
+      ],
+      "recordingSrc": "recordings/scene-04.mp4",
+      "hasRecording": true,
+      "startFrame": 4386,
+      "durationFrames": 1026,
+      "sequenceDurationFrames": 1041,
+      "transitionAfterFrames": 15,
+      "endFrame": 5412,
+      "segments": [
+        {
+          "file": "scene-04-hook.mp3",
+          "src": "vo/scene-04-hook.mp3",
+          "kind": "hook",
+          "durationSec": 9.169,
+          "startFrame": 4394,
+          "durationFrames": 276,
+          "endFrame": 4670,
+          "subtitleText": "Tanpa perlu membuka halaman detail satu per satu, bagaimana cara langsung membedakan mesin yang sedang standby, nonaktif, dan yang diam-diam sudah overtime?",
+          "cues": [
+            {
+              "startFrame": 4394,
+              "endFrame": 4481,
+              "text": "Tanpa perlu membuka halaman detail satu per satu,"
+            },
+            {
+              "startFrame": 4481,
+              "endFrame": 4594,
+              "text": "bagaimana cara langsung membedakan mesin yang sedang standby,"
+            },
+            {
+              "startFrame": 4594,
+              "endFrame": 4670,
+              "text": "nonaktif, dan yang diam-diam sudah overtime?"
+            }
+          ]
+        },
+        {
+          "file": "scene-04-main.mp3",
+          "src": "vo/scene-04-main.mp3",
+          "kind": "main",
+          "durationSec": 23.719,
+          "startFrame": 4682,
+          "durationFrames": 712,
+          "endFrame": 5394,
+          "subtitleText": "Setiap kartu mesin memakai empat kode visual yang langsung terbaca dari jauh. Running memakai outline hijau solid; Standby berkedip kuning tanpa menghilangkan warna stage-nya; Inactive tampil abu-abu seluruhnya; dan begitu timer melampaui target, outline mesin langsung berkedip merah, progress bar berubah merah, serta troli di slot OUT otomatis berwarna kuning agar segera diambil.",
+          "cues": [
+            {
+              "startFrame": 4682,
+              "endFrame": 4793,
+              "text": "Setiap kartu mesin memakai empat kode visual yang langsung"
+            },
+            {
+              "startFrame": 4793,
+              "endFrame": 4826,
+              "text": "terbaca dari jauh."
+            },
+            {
+              "startFrame": 4826,
+              "endFrame": 4895,
+              "text": "Running memakai outline hijau solid;"
+            },
+            {
+              "startFrame": 4895,
+              "endFrame": 5010,
+              "text": "Standby berkedip kuning tanpa menghilangkan warna stage-nya;"
+            },
+            {
+              "startFrame": 5010,
+              "endFrame": 5076,
+              "text": "Inactive tampil abu-abu seluruhnya;"
+            },
+            {
+              "startFrame": 5076,
+              "endFrame": 5140,
+              "text": "dan begitu timer melampaui target,"
+            },
+            {
+              "startFrame": 5140,
+              "endFrame": 5213,
+              "text": "outline mesin langsung berkedip merah,"
+            },
+            {
+              "startFrame": 5213,
+              "endFrame": 5264,
+              "text": "progress bar berubah merah,"
+            },
+            {
+              "startFrame": 5264,
+              "endFrame": 5377,
+              "text": "serta troli di slot OUT otomatis berwarna kuning agar segera"
+            },
+            {
+              "startFrame": 5377,
+              "endFrame": 5394,
+              "text": "diambil."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 5,
+      "id": "scene-05",
+      "title": "Status Sensor Slot, Ikon `EMPTY` vs Terisi & Aturan Warna Troli",
+      "visualHook": "*Side-by-Side Macro Zoom 220%* menyorot teks `READY` hijau, `OFFLINE` merah, dan ikon arsiran `EMPTY` pada `TR-105` dalam satu bingkai.",
+      "highlights": [
+        "Slot Sensor Online Kosong (`READY`): outline hijau + ikon garis putus-putus.",
+        "Slot Sensor Offline (`OFFLINE`): outline merah + tint merah gelap.",
+        "Troli Kosong vs Bermuatan: troli tanpa muatan (`TR-105`) tetap memakai outline slot online hijau, namun simbolnya berganti ke ikon arsiran bertanda `EMPTY`.",
+        "Aturan Warna: Hijau = normal, Kuning = hanya saat transit menuju mesin (`En route`) atau `TROLLEY OUT` mesin overtime, Merah = salah slot/antrian atau kondisi kritis."
+      ],
+      "recordingSrc": "recordings/scene-05.mp4",
+      "hasRecording": true,
+      "startFrame": 5412,
+      "durationFrames": 1231,
+      "sequenceDurationFrames": 1246,
+      "transitionAfterFrames": 15,
+      "endFrame": 6643,
+      "segments": [
+        {
+          "file": "scene-05-hook.mp3",
+          "src": "vo/scene-05-hook.mp3",
+          "kind": "hook",
+          "durationSec": 8.594,
+          "startFrame": 5420,
+          "durationFrames": 258,
+          "endFrame": 5678,
+          "subtitleText": "Kadang operator bingung — slot terlihat kosong karena tidak ada troli, sensor reader-nya mati, atau trolinya memang kosong tanpa muatan?",
+          "cues": [
+            {
+              "startFrame": 5420,
+              "endFrame": 5468,
+              "text": "Kadang operator bingung —"
+            },
+            {
+              "startFrame": 5468,
+              "endFrame": 5553,
+              "text": "slot terlihat kosong karena tidak ada troli,"
+            },
+            {
+              "startFrame": 5553,
+              "endFrame": 5597,
+              "text": "sensor reader-nya mati,"
+            },
+            {
+              "startFrame": 5597,
+              "endFrame": 5678,
+              "text": "atau trolinya memang kosong tanpa muatan?"
+            }
+          ]
+        },
+        {
+          "file": "scene-05-main.mp3",
+          "src": "vo/scene-05-main.mp3",
+          "kind": "main",
+          "durationSec": 31.164,
+          "startFrame": 5690,
+          "durationFrames": 935,
+          "endFrame": 6625,
+          "subtitleText": "Dashboard ini memisahkannya secara tegas. Sensor online tanpa troli bertuliskan READY berbingkai hijau, sedangkan reader terputus menyala merah bertuliskan OFFLINE. Saat troli kosong masuk slot, simbolnya memakai ikon arsiran EMPTY — jadi status sensornya tetap terbaca. Pewarnaan troli pun konsisten: hijau berarti normal, kuning khusus di penyimpanan untuk transit menuju mesin atau berada di slot OUT mesin overtime, sedangkan merah menandakan error atau kondisi kritis.",
+          "cues": [
+            {
+              "startFrame": 5690,
+              "endFrame": 5774,
+              "text": "Dashboard ini memisahkannya secara tegas."
+            },
+            {
+              "startFrame": 5774,
+              "endFrame": 5898,
+              "text": "Sensor online tanpa troli bertuliskan READY berbingkai hijau,"
+            },
+            {
+              "startFrame": 5898,
+              "endFrame": 6022,
+              "text": "sedangkan reader terputus menyala merah bertuliskan OFFLINE."
+            },
+            {
+              "startFrame": 6022,
+              "endFrame": 6078,
+              "text": "Saat troli kosong masuk slot,"
+            },
+            {
+              "startFrame": 6078,
+              "endFrame": 6153,
+              "text": "simbolnya memakai ikon arsiran EMPTY —"
+            },
+            {
+              "startFrame": 6153,
+              "endFrame": 6226,
+              "text": "jadi status sensornya tetap terbaca."
+            },
+            {
+              "startFrame": 6226,
+              "endFrame": 6329,
+              "text": "Pewarnaan troli pun konsisten: hijau berarti normal,"
+            },
+            {
+              "startFrame": 6329,
+              "endFrame": 6451,
+              "text": "kuning khusus di penyimpanan untuk transit menuju mesin atau"
+            },
+            {
+              "startFrame": 6451,
+              "endFrame": 6517,
+              "text": "berada di slot OUT mesin overtime,"
+            },
+            {
+              "startFrame": 6517,
+              "endFrame": 6625,
+              "text": "sedangkan merah menandakan error atau kondisi kritis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 6,
+      "id": "scene-06",
+      "title": "Antrian Mesin (`QUE: N`) & Dual Hover Telemetry Tooltips",
+      "visualHook": "*Close-Up Cursor Snap* pada `TR-104` yang berkedip ring merah, memunculkan pop-over tooltip lengkap hanya dalam 1 gerakan hover tanpa satu klik pun.",
+      "highlights": [
+        "Sensor Reader Tooltip: `Sensor ID` 8-digit hex, `Model` (`AR27`), `Connection` (`ETHERNET` / `WIFI`), `IP`, `Firmware`, dan `Last Connected`.",
+        "Trolley Telemetry Tooltip: `Major / Minor`, `Remaining Battery`, `Status` error utuh tanpa terpotong, `Order ID`, `Load`, dan `Last Detect`.",
+        "Queue Modal (`openQueueModal`): ringkasan `TOTAL QUEUED`, `SENSOR IN`, `OPERATOR`, daftar troli berurutan lengkap `Order ID` + waktu tunggu, hover tooltip per item, serta pengecualian otomatis troli yang sudah berada di dalam slot."
+      ],
+      "recordingSrc": "recordings/scene-06.mp4",
+      "hasRecording": true,
+      "startFrame": 6643,
+      "durationFrames": 1226,
+      "sequenceDurationFrames": 1241,
+      "transitionAfterFrames": 15,
+      "endFrame": 7869,
+      "segments": [
+        {
+          "file": "scene-06-hook.mp3",
+          "src": "vo/scene-06-hook.mp3",
+          "kind": "hook",
+          "durationSec": 7.628,
+          "startFrame": 6651,
+          "durationFrames": 229,
+          "endFrame": 6880,
+          "subtitleText": "Butuh mengecek IP address sensor reader atau alasan kenapa sebuah troli berstatus merah, tanpa berpindah dari tampilan dashboard utama?",
+          "cues": [
+            {
+              "startFrame": 6651,
+              "endFrame": 6751,
+              "text": "Butuh mengecek IP address sensor reader atau alasan kenapa"
+            },
+            {
+              "startFrame": 6751,
+              "endFrame": 6801,
+              "text": "sebuah troli berstatus merah,"
+            },
+            {
+              "startFrame": 6801,
+              "endFrame": 6880,
+              "text": "tanpa berpindah dari tampilan dashboard utama?"
+            }
+          ]
+        },
+        {
+          "file": "scene-06-main.mp3",
+          "src": "vo/scene-06-main.mp3",
+          "kind": "main",
+          "durationSec": 31.948,
+          "startFrame": 6892,
+          "durationFrames": 959,
+          "endFrame": 7851,
+          "subtitleText": "Cukup arahkan kursor. Hover di bingkai luar slot langsung memunculkan spesifikasi hardware sensor AR27 — dari Sensor ID delapan digit hex, koneksi Ethernet atau Wi-Fi, IP address, sampai versi firmware. Geser sedikit ke ikon troli untuk membaca data BLE beacon seperti Major Minor, baterai, alasan error lengkap tanpa terpotong, Order ID, muatan, hingga Last Detect. Klik badge antrian QUE untuk membuka daftar seluruh troli yang menunggu beserta tooltip di tiap barisnya.",
+          "cues": [
+            {
+              "startFrame": 6892,
+              "endFrame": 6936,
+              "text": "Cukup arahkan kursor."
+            },
+            {
+              "startFrame": 6936,
+              "endFrame": 7065,
+              "text": "Hover di bingkai luar slot langsung memunculkan spesifikasi"
+            },
+            {
+              "startFrame": 7065,
+              "endFrame": 7109,
+              "text": "hardware sensor AR27 —"
+            },
+            {
+              "startFrame": 7109,
+              "endFrame": 7233,
+              "text": "dari Sensor ID delapan digit hex, koneksi Ethernet atau Wi-Fi,"
+            },
+            {
+              "startFrame": 7233,
+              "endFrame": 7302,
+              "text": "IP address, sampai versi firmware."
+            },
+            {
+              "startFrame": 7302,
+              "endFrame": 7421,
+              "text": "Geser sedikit ke ikon troli untuk membaca data BLE beacon"
+            },
+            {
+              "startFrame": 7421,
+              "endFrame": 7480,
+              "text": "seperti Major Minor, baterai,"
+            },
+            {
+              "startFrame": 7480,
+              "endFrame": 7591,
+              "text": "alasan error lengkap tanpa terpotong, Order ID, muatan,"
+            },
+            {
+              "startFrame": 7591,
+              "endFrame": 7631,
+              "text": "hingga Last Detect."
+            },
+            {
+              "startFrame": 7631,
+              "endFrame": 7762,
+              "text": "Klik badge antrian QUE untuk membuka daftar seluruh troli yang"
+            },
+            {
+              "startFrame": 7762,
+              "endFrame": 7851,
+              "text": "menunggu beserta tooltip di tiap barisnya."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 7,
+      "id": "scene-07",
+      "title": "Alert Ticker Banner, Hover Top-5 Popover & Active System Alerts",
+      "visualHook": "*Zoom Snap* ke pita merah Alert Ticker Banner yang terus bergerak mulus di tengah layar sementara kursor melintas memunculkan daftar popover prioritas.",
+      "highlights": [
+        "*Running text* konstan tanpa jeda saat di-hover.",
+        "Popover `ACTIVE ALERTS` (Top 5) + tombol footer `View All Alerts (N) →`.",
+        "Modal `Active System Alerts`: 6 filter (`All`, `Over Target`, `Wrong Slot`, `Sensor Offline`, `Missing`, `Low Batt`), search internal, dan paginasi `10 / 20 / 50`.",
+        "State normal hijau `All systems normal`."
+      ],
+      "recordingSrc": "recordings/scene-07.mp4",
+      "hasRecording": true,
+      "startFrame": 7869,
+      "durationFrames": 1158,
+      "sequenceDurationFrames": 1173,
+      "transitionAfterFrames": 15,
+      "endFrame": 9027,
+      "segments": [
+        {
+          "file": "scene-07-hook.mp3",
+          "src": "vo/scene-07-hook.mp3",
+          "kind": "hook",
+          "durationSec": 9.874,
+          "startFrame": 7877,
+          "durationFrames": 297,
+          "endFrame": 8174,
+          "subtitleText": "Saat banyak lini berjalan bersamaan, risiko terbesar bukan kekurangan data... melainkan telat sadar ketika ada satu titik mengalami gangguan.",
+          "cues": [
+            {
+              "startFrame": 7877,
+              "endFrame": 7955,
+              "text": "Saat banyak lini berjalan bersamaan,"
+            },
+            {
+              "startFrame": 7955,
+              "endFrame": 8038,
+              "text": "risiko terbesar bukan kekurangan data..."
+            },
+            {
+              "startFrame": 8038,
+              "endFrame": 8174,
+              "text": "melainkan telat sadar ketika ada satu titik mengalami gangguan."
+            }
+          ]
+        },
+        {
+          "file": "scene-07-main.mp3",
+          "src": "vo/scene-07-main.mp3",
+          "kind": "main",
+          "durationSec": 27.402,
+          "startFrame": 8186,
+          "durationFrames": 823,
+          "endFrame": 9009,
+          "subtitleText": "Alert Ticker Banner di tengah toolbar berperan sebagai radar alarm real-time. Ketika ada gangguan, ticker merah memutar seluruh alert secara kontinu — dan tetap berjalan mulus saat di-hover sambil menampilkan lima alert prioritas teratas. Klik satu alert di popover untuk melompat langsung ke sumber masalah, atau klik View All Alerts untuk audit semua gangguan yang terjadi. Sebaliknya saat seluruh lini sehat, banner otomatis berubah hijau bertuliskan All systems normal.",
+          "cues": [
+            {
+              "startFrame": 8186,
+              "endFrame": 8294,
+              "text": "Alert Ticker Banner di tengah toolbar berperan sebagai radar"
+            },
+            {
+              "startFrame": 8294,
+              "endFrame": 8321,
+              "text": "alarm real-time."
+            },
+            {
+              "startFrame": 8321,
+              "endFrame": 8356,
+              "text": "Ketika ada gangguan,"
+            },
+            {
+              "startFrame": 8356,
+              "endFrame": 8445,
+              "text": "ticker merah memutar seluruh alert secara kontinu —"
+            },
+            {
+              "startFrame": 8445,
+              "endFrame": 8555,
+              "text": "dan tetap berjalan mulus saat di-hover sambil menampilkan lima"
+            },
+            {
+              "startFrame": 8555,
+              "endFrame": 8599,
+              "text": "alert prioritas teratas."
+            },
+            {
+              "startFrame": 8599,
+              "endFrame": 8705,
+              "text": "Klik satu alert di popover untuk melompat langsung ke sumber"
+            },
+            {
+              "startFrame": 8705,
+              "endFrame": 8722,
+              "text": "masalah,"
+            },
+            {
+              "startFrame": 8722,
+              "endFrame": 8822,
+              "text": "atau klik View All Alerts untuk audit semua gangguan yang"
+            },
+            {
+              "startFrame": 8822,
+              "endFrame": 8839,
+              "text": "terjadi."
+            },
+            {
+              "startFrame": 8839,
+              "endFrame": 8901,
+              "text": "Sebaliknya saat seluruh lini sehat,"
+            },
+            {
+              "startFrame": 8901,
+              "endFrame": 9009,
+              "text": "banner otomatis berubah hijau bertuliskan All systems normal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 8,
+      "id": "scene-08",
+      "title": "Seluruh Popup KPI (`TROLLEY`, `MACHINE`, `SENSOR`, `LOW BATT`) & Stacked History Modals",
+      "visualHook": "Animasi *layer depth* memperlihatkan `#secondary-modal` meluncur mulus di depan `#detail-modal` yang tetap tampak utuh di belakang lapisan blur.",
+      "highlights": [
+        "Modal terpusat dengan animasi masuk/keluar halus (`.is-open` / `.is-closing`).",
+        "Arsitektur Stacked Modal (`#detail-modal` + `#secondary-modal`): menutup popup riwayat (`Close` / `Esc`) langsung kembali ke tabel daftar KPI tanpa kehilangan filter.",
+        "Paginasi DOM ketat (`10 / 20 / 50 / page`) menjaga performa tetap ringan meskipun riwayat aset sangat panjang, plus tombol `Locate on Floor`.",
+        "Perilaku khusus popup `LOW BATT`: klik baris langsung mengarahkan teknisi ke lokasi fisik troli untuk penggantian baterai cepat."
+      ],
+      "recordingSrc": "recordings/scene-08.mp4",
+      "hasRecording": true,
+      "startFrame": 9027,
+      "durationFrames": 1590,
+      "sequenceDurationFrames": 1605,
+      "transitionAfterFrames": 15,
+      "endFrame": 10617,
+      "segments": [
+        {
+          "file": "scene-08-hook.mp3",
+          "src": "vo/scene-08-hook.mp3",
+          "kind": "hook",
+          "durationSec": 11.886,
+          "startFrame": 9035,
+          "durationFrames": 357,
+          "endFrame": 9392,
+          "subtitleText": "Saat menganalisis banyak aset, menutup-buka popup utama berulang kali hanya membuang waktu. Di sini tidak — setiap popup riwayat terbuka bertumpuk tanpa memutus konteks tabel induknya.",
+          "cues": [
+            {
+              "startFrame": 9035,
+              "endFrame": 9095,
+              "text": "Saat menganalisis banyak aset,"
+            },
+            {
+              "startFrame": 9095,
+              "endFrame": 9213,
+              "text": "menutup-buka popup utama berulang kali hanya membuang waktu."
+            },
+            {
+              "startFrame": 9213,
+              "endFrame": 9239,
+              "text": "Di sini tidak —"
+            },
+            {
+              "startFrame": 9239,
+              "endFrame": 9362,
+              "text": "setiap popup riwayat terbuka bertumpuk tanpa memutus konteks"
+            },
+            {
+              "startFrame": 9362,
+              "endFrame": 9392,
+              "text": "tabel induknya."
+            }
+          ]
+        },
+        {
+          "file": "scene-08-main.mp3",
+          "src": "vo/scene-08-main.mp3",
+          "kind": "main",
+          "durationSec": 39.811,
+          "startFrame": 9404,
+          "durationFrames": 1195,
+          "endFrame": 10599,
+          "subtitleText": "Dari header KPI, Anda bisa membuka empat tabel audit terpusat. TROLLEY mengklasifikasikan armada Used dan Unused; MACHINE memantau status mesin beserta slot dan antriannya; dan SENSOR mengecek status seluruh reader AR27. Klik baris mana pun — mulai dari jejak troli, siklus mesin, hingga riwayat ONLINE OFFLINE sensor — maka popup riwayat muncul bertumpuk di atas tabel induk tanpa menutupnya, lengkap dengan paginasi sepuluh hingga lima puluh baris agar tetap ringan di pabrik skala besar. Sedangkan di daftar LOW BATT, klik satu baris langsung melompat ke lokasi fisik troli agar teknisi segera mengganti baterainya.",
+          "cues": [
+            {
+              "startFrame": 9404,
+              "endFrame": 9523,
+              "text": "Dari header KPI, Anda bisa membuka empat tabel audit terpusat."
+            },
+            {
+              "startFrame": 9523,
+              "endFrame": 9625,
+              "text": "TROLLEY mengklasifikasikan armada Used dan Unused;"
+            },
+            {
+              "startFrame": 9625,
+              "endFrame": 9741,
+              "text": "MACHINE memantau status mesin beserta slot dan antriannya;"
+            },
+            {
+              "startFrame": 9741,
+              "endFrame": 9834,
+              "text": "dan SENSOR mengecek status seluruh reader AR27."
+            },
+            {
+              "startFrame": 9834,
+              "endFrame": 9871,
+              "text": "Klik baris mana pun —"
+            },
+            {
+              "startFrame": 9871,
+              "endFrame": 9941,
+              "text": "mulai dari jejak troli, siklus mesin,"
+            },
+            {
+              "startFrame": 9941,
+              "endFrame": 10016,
+              "text": "hingga riwayat ONLINE OFFLINE sensor —"
+            },
+            {
+              "startFrame": 10016,
+              "endFrame": 10137,
+              "text": "maka popup riwayat muncul bertumpuk di atas tabel induk tanpa"
+            },
+            {
+              "startFrame": 10137,
+              "endFrame": 10160,
+              "text": "menutupnya,"
+            },
+            {
+              "startFrame": 10160,
+              "endFrame": 10281,
+              "text": "lengkap dengan paginasi sepuluh hingga lima puluh baris agar"
+            },
+            {
+              "startFrame": 10281,
+              "endFrame": 10349,
+              "text": "tetap ringan di pabrik skala besar."
+            },
+            {
+              "startFrame": 10349,
+              "endFrame": 10405,
+              "text": "Sedangkan di daftar LOW BATT,"
+            },
+            {
+              "startFrame": 10405,
+              "endFrame": 10524,
+              "text": "klik satu baris langsung melompat ke lokasi fisik troli agar"
+            },
+            {
+              "startFrame": 10524,
+              "endFrame": 10599,
+              "text": "teknisi segera mengganti baterainya."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 9,
+      "id": "scene-09",
+      "title": "Popup `TODAY ORDER`, Stacked `ORDER PROCESS FLOW` & `PROCESS HISTORY`",
+      "visualHook": "Satu klik pada baris `ORD-083` langsung membentangkan 5 kartu proses horizontal (`ORDER IN` → `KNITTING` → `DYEING` → `FINISHING` → `OUTPUT`) dengan highlight merah menyala di tahap over-target.",
+      "highlights": [
+        "Summary strip: `ORDER ID`, `STATUS`, `LINE`, `MATERIAL`, `COLOR`, `STARTED`, `TOTAL PROGRESS`.",
+        "Grid timing presisi (`IN`, `OUT`, `DURATION` hijau/merah), progress bar tersinkron langsung dengan mesin, chip troli 2 baris rapi (`SLOT IN` di baris atas, `SLOT OUT` di baris bawah), dan node `STORAGE TRANSIT` saat order sedang antri di buffer gudang.",
+        "Panel `PROCESS HISTORY` dengan event terbaru di paling atas yang disorot warna sesuai tingkat keparahan, tombol `Locate on Floor`, dan `Close`."
+      ],
+      "recordingSrc": "recordings/scene-09.mp4",
+      "hasRecording": true,
+      "startFrame": 10617,
+      "durationFrames": 1333,
+      "sequenceDurationFrames": 1348,
+      "transitionAfterFrames": 15,
+      "endFrame": 11950,
+      "segments": [
+        {
+          "file": "scene-09-hook.mp3",
+          "src": "vo/scene-09-hook.mp3",
+          "kind": "hook",
+          "durationSec": 10.449,
+          "startFrame": 10625,
+          "durationFrames": 314,
+          "endFrame": 10939,
+          "subtitleText": "Jika suatu saat muncul komplain kualitas pada satu batch produksi, berapa lama tim Anda menelusuri mesin mana saja yang dilaluinya dan troli mana yang membawanya dari hulu ke hilir?",
+          "cues": [
+            {
+              "startFrame": 10625,
+              "endFrame": 10725,
+              "text": "Jika suatu saat muncul komplain kualitas pada satu batch"
+            },
+            {
+              "startFrame": 10725,
+              "endFrame": 10742,
+              "text": "produksi,"
+            },
+            {
+              "startFrame": 10742,
+              "endFrame": 10854,
+              "text": "berapa lama tim Anda menelusuri mesin mana saja yang dilaluinya"
+            },
+            {
+              "startFrame": 10854,
+              "endFrame": 10939,
+              "text": "dan troli mana yang membawanya dari hulu ke hilir?"
+            }
+          ]
+        },
+        {
+          "file": "scene-09-main.mp3",
+          "src": "vo/scene-09-main.mp3",
+          "kind": "main",
+          "durationSec": 32.679,
+          "startFrame": 10951,
+          "durationFrames": 981,
+          "endFrame": 11932,
+          "subtitleText": "Cukup satu klik lewat Today Order. Setiap order punya swatch warna kain, dan saat diklik langsung membuka diagram Order Process Flow dari Order IN sampai Output. Tiap stage mencatat tanggal dan jam masuk keluar, durasi hijau jika sesuai target atau merah jika overtime, serta daftar troli di slot IN dan OUT yang tetap tersimpan meski tahapannya sudah lewat — termasuk saat antri di Storage Transit gudang. Di bagian bawah, Process History mengurutkan seluruh riwayat aktivitas dengan kejadian terbaru disorot di baris teratas.",
+          "cues": [
+            {
+              "startFrame": 10951,
+              "endFrame": 11014,
+              "text": "Cukup satu klik lewat Today Order."
+            },
+            {
+              "startFrame": 11014,
+              "endFrame": 11084,
+              "text": "Setiap order punya swatch warna kain,"
+            },
+            {
+              "startFrame": 11084,
+              "endFrame": 11207,
+              "text": "dan saat diklik langsung membuka diagram Order Process Flow dari"
+            },
+            {
+              "startFrame": 11207,
+              "endFrame": 11250,
+              "text": "Order IN sampai Output."
+            },
+            {
+              "startFrame": 11250,
+              "endFrame": 11342,
+              "text": "Tiap stage mencatat tanggal dan jam masuk keluar,"
+            },
+            {
+              "startFrame": 11342,
+              "endFrame": 11450,
+              "text": "durasi hijau jika sesuai target atau merah jika overtime,"
+            },
+            {
+              "startFrame": 11450,
+              "endFrame": 11569,
+              "text": "serta daftar troli di slot IN dan OUT yang tetap tersimpan meski"
+            },
+            {
+              "startFrame": 11569,
+              "endFrame": 11614,
+              "text": "tahapannya sudah lewat —"
+            },
+            {
+              "startFrame": 11614,
+              "endFrame": 11702,
+              "text": "termasuk saat antri di Storage Transit gudang."
+            },
+            {
+              "startFrame": 11702,
+              "endFrame": 11731,
+              "text": "Di bagian bawah,"
+            },
+            {
+              "startFrame": 11731,
+              "endFrame": 11852,
+              "text": "Process History mengurutkan seluruh riwayat aktivitas dengan"
+            },
+            {
+              "startFrame": 11852,
+              "endFrame": 11932,
+              "text": "kejadian terbaru disorot di baris teratas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 10,
+      "id": "scene-10",
+      "title": "Trolley Storage View (`Zones, Capacity Sidebar, Filters & Bay Carousel`)",
+      "visualHook": "Sorotan bergantian pada badge oranye `HIGH LOAD` di `STORAGE B` dan badge merah `LOW BATT` di `STORAGE C` (`TR-602`).",
+      "highlights": [
+        "Subbar filter status: `All`, `Ready`, `Transit`, `Empty Bay`, `Low Batt`.",
+        "Sidebar kapasitas zona: status `NORMAL`, `HIGH LOAD`, hingga peringatan `LOW BATT` per area.",
+        "Empat status bay card: hijau kosong `EMPTY` (`Ready`), kuning transit bermuatan, bay kosong (`AVAILABLE`), dan merah baterai kritis (`Replace Battery`)."
+      ],
+      "recordingSrc": "recordings/scene-10.mp4",
+      "hasRecording": true,
+      "startFrame": 11950,
+      "durationFrames": 938,
+      "sequenceDurationFrames": 953,
+      "transitionAfterFrames": 15,
+      "endFrame": 12888,
+      "segments": [
+        {
+          "file": "scene-10-hook.mp3",
+          "src": "vo/scene-10-hook.mp3",
+          "kind": "hook",
+          "durationSec": 7.157,
+          "startFrame": 11958,
+          "durationFrames": 215,
+          "endFrame": 12173,
+          "subtitleText": "Bagaimana memastikan area penyangga gudang tidak penuh sesak... dan troli dengan baterai kritis tidak lolos ke jalur produksi?",
+          "cues": [
+            {
+              "startFrame": 11958,
+              "endFrame": 12067,
+              "text": "Bagaimana memastikan area penyangga gudang tidak penuh sesak..."
+            },
+            {
+              "startFrame": 12067,
+              "endFrame": 12173,
+              "text": "dan troli dengan baterai kritis tidak lolos ke jalur produksi?"
+            }
+          ]
+        },
+        {
+          "file": "scene-10-main.mp3",
+          "src": "vo/scene-10-main.mp3",
+          "kind": "main",
+          "durationSec": 22.831,
+          "startFrame": 12185,
+          "durationFrames": 685,
+          "endFrame": 12870,
+          "subtitleText": "Tab Trolley Storage memantau tingkat keterisian tiap zona gudang secara real-time, lengkap dengan peringatan kepadatan tinggi dan jumlah troli low battery. Dengan filter cepat serta carousel horizontal untuk puluhan bay per area, operator langsung bisa membedakan troli kosong siap pakai, troli bermuatan yang bersiap transit, bay kosong tersedia, maupun unit yang wajib ganti baterai.",
+          "cues": [
+            {
+              "startFrame": 12185,
+              "endFrame": 12303,
+              "text": "Tab Trolley Storage memantau tingkat keterisian tiap zona gudang"
+            },
+            {
+              "startFrame": 12303,
+              "endFrame": 12332,
+              "text": "secara real-time,"
+            },
+            {
+              "startFrame": 12332,
+              "endFrame": 12448,
+              "text": "lengkap dengan peringatan kepadatan tinggi dan jumlah troli low"
+            },
+            {
+              "startFrame": 12448,
+              "endFrame": 12465,
+              "text": "battery."
+            },
+            {
+              "startFrame": 12465,
+              "endFrame": 12581,
+              "text": "Dengan filter cepat serta carousel horizontal untuk puluhan bay"
+            },
+            {
+              "startFrame": 12581,
+              "endFrame": 12598,
+              "text": "per area,"
+            },
+            {
+              "startFrame": 12598,
+              "endFrame": 12703,
+              "text": "operator langsung bisa membedakan troli kosong siap pakai,"
+            },
+            {
+              "startFrame": 12703,
+              "endFrame": 12806,
+              "text": "troli bermuatan yang bersiap transit, bay kosong tersedia,"
+            },
+            {
+              "startFrame": 12806,
+              "endFrame": 12870,
+              "text": "maupun unit yang wajib ganti baterai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 11,
+      "id": "scene-11",
+      "title": "Missing Trolley & Forensic Audit Popup",
+      "visualHook": "Fokus pada pill ungu berkilau `OVERDUE • 3D 4H` (`TR-108`) dan indikator baterai merah `4% (2.12 V • Depleted)` (`TR-205`).",
+      "highlights": [
+        "Filter eskalasi: `All`, `> 24 Hours`, `Loaded`, `Empty Load`, `From Storage`.",
+        "Kartu 4-panel forensik (`LAST POSITION` + RSSI, `LAST DETECTED`, `LAST BATTERY / BEACON BATTERY`, dan `LOAD & ACTIONS`).",
+        "Popup `AUDIT LOG & INSPECTION` + Toast Notification saat pemulihan ke active pool."
+      ],
+      "recordingSrc": "recordings/scene-11.mp4",
+      "hasRecording": true,
+      "startFrame": 12888,
+      "durationFrames": 1143,
+      "sequenceDurationFrames": 1158,
+      "transitionAfterFrames": 15,
+      "endFrame": 14031,
+      "segments": [
+        {
+          "file": "scene-11-hook.mp3",
+          "src": "vo/scene-11-hook.mp3",
+          "kind": "hook",
+          "durationSec": 9.247,
+          "startFrame": 12896,
+          "durationFrames": 278,
+          "endFrame": 13174,
+          "subtitleText": "Satu troli tiba-tiba hilang sinyal di tengah shift. Sejak kapan hilangnya, di gateway mana terakhir terbaca, dan apakah hanya habis baterai atau keluar dari area pabrik?",
+          "cues": [
+            {
+              "startFrame": 12896,
+              "endFrame": 12980,
+              "text": "Satu troli tiba-tiba hilang sinyal di tengah shift."
+            },
+            {
+              "startFrame": 12980,
+              "endFrame": 13074,
+              "text": "Sejak kapan hilangnya, di gateway mana terakhir terbaca,"
+            },
+            {
+              "startFrame": 13074,
+              "endFrame": 13174,
+              "text": "dan apakah hanya habis baterai atau keluar dari area pabrik?"
+            }
+          ]
+        },
+        {
+          "file": "scene-11-main.mp3",
+          "src": "vo/scene-11-main.mp3",
+          "kind": "main",
+          "durationSec": 27.559,
+          "startFrame": 13186,
+          "durationFrames": 827,
+          "endFrame": 14013,
+          "subtitleText": "Begitu sinyal terputus, troli otomatis dipisahkan ke tab Missing Trolley dengan badge penghitung merah. Tiap kasus menyajikan empat panel forensik: gateway dan RSSI terakhir, stempel waktu hilang beserta eskalasi ungu otomatis bila melewati dua puluh empat jam, kondisi baterai terakhir, hingga popup Audit Log untuk investigasi fisik. Teknisi bisa melacak bay terakhir di Storage atau menekan Mark Found agar unit dipulihkan kembali ke pool aktif.",
+          "cues": [
+            {
+              "startFrame": 13186,
+              "endFrame": 13230,
+              "text": "Begitu sinyal terputus,"
+            },
+            {
+              "startFrame": 13230,
+              "endFrame": 13347,
+              "text": "troli otomatis dipisahkan ke tab Missing Trolley dengan badge"
+            },
+            {
+              "startFrame": 13347,
+              "endFrame": 13380,
+              "text": "penghitung merah."
+            },
+            {
+              "startFrame": 13380,
+              "endFrame": 13461,
+              "text": "Tiap kasus menyajikan empat panel forensik:"
+            },
+            {
+              "startFrame": 13461,
+              "endFrame": 13509,
+              "text": "gateway dan RSSI terakhir,"
+            },
+            {
+              "startFrame": 13509,
+              "endFrame": 13617,
+              "text": "stempel waktu hilang beserta eskalasi ungu otomatis bila"
+            },
+            {
+              "startFrame": 13617,
+              "endFrame": 13718,
+              "text": "melewati dua puluh empat jam, kondisi baterai terakhir,"
+            },
+            {
+              "startFrame": 13718,
+              "endFrame": 13806,
+              "text": "hingga popup Audit Log untuk investigasi fisik."
+            },
+            {
+              "startFrame": 13806,
+              "endFrame": 13923,
+              "text": "Teknisi bisa melacak bay terakhir di Storage atau menekan Mark"
+            },
+            {
+              "startFrame": 13923,
+              "endFrame": 14013,
+              "text": "Found agar unit dipulihkan kembali ke pool aktif."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneNumber": 12,
+      "id": "scene-12",
+      "title": "Closing, Recap Nilai Produk & End Screen",
+      "visualHook": "",
+      "highlights": [
+        "`LIVE FLOOR` Multi-Lini & 4 Status Mesin (`Running`, `Standby`, `Inactive`, `Overtime`)",
+        "Smart Search (`Ctrl+K`) melompat lintas tab & membuka antrian otomatis",
+        "Alert Ticker & `ORDER PROCESS FLOW` (`ORDER IN → OUTPUT` + `PROCESS HISTORY`)",
+        "`Trolley Storage` & `Missing Trolley` (kapasitas bay & audit forensik)"
+      ],
+      "recordingSrc": "recordings/scene-12.mp4",
+      "hasRecording": true,
+      "startFrame": 14031,
+      "durationFrames": 1018,
+      "sequenceDurationFrames": 1018,
+      "transitionAfterFrames": 0,
+      "endFrame": 15049,
+      "segments": [
+        {
+          "file": "scene-12-closing.mp3",
+          "src": "vo/scene-12-closing.mp3",
+          "kind": "closing",
+          "durationSec": 29.649,
+          "startFrame": 14039,
+          "durationFrames": 890,
+          "endFrame": 14929,
+          "subtitleText": "Mulai dari visibilitas produksi secara real-time, pelacakan instan lewat Smart Search, radar alarm terpusat, hingga riwayat bertumpuk per order, mesin, sensor, dan troli — semuanya terintegrasi di satu dashboard yang fleksibel mengikuti skala pabrik Anda. Dengan Trolley Tracking Dashboard, setiap pergerakan aset tercatat presisi dan tim operasional bisa mengambil keputusan jauh lebih cepat. Tertarik menerapkannya di lini produksi Anda? Hubungi tim kami untuk sesi demo langsung.",
+          "cues": [
+            {
+              "startFrame": 14039,
+              "endFrame": 14132,
+              "text": "Mulai dari visibilitas produksi secara real-time,"
+            },
+            {
+              "startFrame": 14132,
+              "endFrame": 14240,
+              "text": "pelacakan instan lewat Smart Search, radar alarm terpusat,"
+            },
+            {
+              "startFrame": 14240,
+              "endFrame": 14348,
+              "text": "hingga riwayat bertumpuk per order, mesin, sensor, dan troli —"
+            },
+            {
+              "startFrame": 14348,
+              "endFrame": 14474,
+              "text": "semuanya terintegrasi di satu dashboard yang fleksibel mengikuti"
+            },
+            {
+              "startFrame": 14474,
+              "endFrame": 14507,
+              "text": "skala pabrik Anda."
+            },
+            {
+              "startFrame": 14507,
+              "endFrame": 14573,
+              "text": "Dengan Trolley Tracking Dashboard,"
+            },
+            {
+              "startFrame": 14573,
+              "endFrame": 14696,
+              "text": "setiap pergerakan aset tercatat presisi dan tim operasional bisa"
+            },
+            {
+              "startFrame": 14696,
+              "endFrame": 14766,
+              "text": "mengambil keputusan jauh lebih cepat."
+            },
+            {
+              "startFrame": 14766,
+              "endFrame": 14852,
+              "text": "Tertarik menerapkannya di lini produksi Anda?"
+            },
+            {
+              "startFrame": 14852,
+              "endFrame": 14929,
+              "text": "Hubungi tim kami untuk sesi demo langsung."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "voIntervals": [
+    {
+      "startFrame": 88,
+      "endFrame": 594,
+      "file": "scene-01-hook.mp3"
+    },
+    {
+      "startFrame": 606,
+      "endFrame": 1337,
+      "file": "scene-01-main.mp3"
+    },
+    {
+      "startFrame": 1363,
+      "endFrame": 1526,
+      "file": "scene-02-hook.mp3"
+    },
+    {
+      "startFrame": 1538,
+      "endFrame": 2087,
+      "file": "scene-02-main.mp3"
+    },
+    {
+      "startFrame": 2113,
+      "endFrame": 2530,
+      "file": "scene-03-hook.mp3"
+    },
+    {
+      "startFrame": 2542,
+      "endFrame": 4368,
+      "file": "scene-03-main.mp3"
+    },
+    {
+      "startFrame": 4394,
+      "endFrame": 4670,
+      "file": "scene-04-hook.mp3"
+    },
+    {
+      "startFrame": 4682,
+      "endFrame": 5394,
+      "file": "scene-04-main.mp3"
+    },
+    {
+      "startFrame": 5420,
+      "endFrame": 5678,
+      "file": "scene-05-hook.mp3"
+    },
+    {
+      "startFrame": 5690,
+      "endFrame": 6625,
+      "file": "scene-05-main.mp3"
+    },
+    {
+      "startFrame": 6651,
+      "endFrame": 6880,
+      "file": "scene-06-hook.mp3"
+    },
+    {
+      "startFrame": 6892,
+      "endFrame": 7851,
+      "file": "scene-06-main.mp3"
+    },
+    {
+      "startFrame": 7877,
+      "endFrame": 8174,
+      "file": "scene-07-hook.mp3"
+    },
+    {
+      "startFrame": 8186,
+      "endFrame": 9009,
+      "file": "scene-07-main.mp3"
+    },
+    {
+      "startFrame": 9035,
+      "endFrame": 9392,
+      "file": "scene-08-hook.mp3"
+    },
+    {
+      "startFrame": 9404,
+      "endFrame": 10599,
+      "file": "scene-08-main.mp3"
+    },
+    {
+      "startFrame": 10625,
+      "endFrame": 10939,
+      "file": "scene-09-hook.mp3"
+    },
+    {
+      "startFrame": 10951,
+      "endFrame": 11932,
+      "file": "scene-09-main.mp3"
+    },
+    {
+      "startFrame": 11958,
+      "endFrame": 12173,
+      "file": "scene-10-hook.mp3"
+    },
+    {
+      "startFrame": 12185,
+      "endFrame": 12870,
+      "file": "scene-10-main.mp3"
+    },
+    {
+      "startFrame": 12896,
+      "endFrame": 13174,
+      "file": "scene-11-hook.mp3"
+    },
+    {
+      "startFrame": 13186,
+      "endFrame": 14013,
+      "file": "scene-11-main.mp3"
+    },
+    {
+      "startFrame": 14039,
+      "endFrame": 14929,
+      "file": "scene-12-closing.mp3"
+    }
+  ],
+  "subtitles": [
+    {
+      "startFrame": 88,
+      "endFrame": 182,
+      "text": "Di sebuah pabrik dengan banyak lini, mesin paralel,"
+    },
+    {
+      "startFrame": 182,
+      "endFrame": 258,
+      "text": "dan ribuan pergerakan troli setiap hari —"
+    },
+    {
+      "startFrame": 258,
+      "endFrame": 318,
+      "text": "satu troli yang salah masuk slot,"
+    },
+    {
+      "startFrame": 318,
+      "endFrame": 392,
+      "text": "atau satu mesin yang diam-diam overtime..."
+    },
+    {
+      "startFrame": 392,
+      "endFrame": 461,
+      "text": "bisa menghambat satu batch produksi."
+    },
+    {
+      "startFrame": 461,
+      "endFrame": 557,
+      "text": "Bagaimana tim Anda mendeteksinya secara real-time,"
+    },
+    {
+      "startFrame": 557,
+      "endFrame": 594,
+      "text": "sebelum terlambat?"
+    },
+    {
+      "startFrame": 606,
+      "endFrame": 679,
+      "text": "Ini adalah Trolley Tracking Dashboard —"
+    },
+    {
+      "startFrame": 679,
+      "endFrame": 799,
+      "text": "sistem monitoring berbasis BLE beacon yang memvisualisasikan"
+    },
+    {
+      "startFrame": 799,
+      "endFrame": 881,
+      "text": "seluruh aliran produksi secara horizontal,"
+    },
+    {
+      "startFrame": 881,
+      "endFrame": 994,
+      "text": "dari Stage 1 Knitting, Stage 2 Dyeing, hingga Stage 3 Finishing."
+    },
+    {
+      "startFrame": 994,
+      "endFrame": 1096,
+      "text": "Arsitekturnya fleksibel mengikuti skala pabrik Anda..."
+    },
+    {
+      "startFrame": 1096,
+      "endFrame": 1140,
+      "text": "mau satu mesin per stage,"
+    },
+    {
+      "startFrame": 1140,
+      "endFrame": 1256,
+      "text": "atau banyak mesin paralel yang berjalan bersamaan dalam satu"
+    },
+    {
+      "startFrame": 1256,
+      "endFrame": 1274,
+      "text": "lini —"
+    },
+    {
+      "startFrame": 1274,
+      "endFrame": 1337,
+      "text": "semuanya tersusun rapi otomatis."
+    },
+    {
+      "startFrame": 1363,
+      "endFrame": 1466,
+      "text": "Pernah mengalami angka laporan di layar lantai produksi..."
+    },
+    {
+      "startFrame": 1466,
+      "endFrame": 1526,
+      "text": "tidak cocok dengan data di gudang?"
+    },
+    {
+      "startFrame": 1538,
+      "endFrame": 1569,
+      "text": "Di dashboard ini,"
+    },
+    {
+      "startFrame": 1569,
+      "endFrame": 1684,
+      "text": "kelima kartu KPI utama dihitung otomatis dari satu sumber data"
+    },
+    {
+      "startFrame": 1684,
+      "endFrame": 1743,
+      "text": "global yang sinkron di semua tab."
+    },
+    {
+      "startFrame": 1743,
+      "endFrame": 1858,
+      "text": "Saat Anda berpindah dari Production ke Trolley Storage maupun"
+    },
+    {
+      "startFrame": 1858,
+      "endFrame": 1889,
+      "text": "Missing Trolley..."
+    },
+    {
+      "startFrame": 1889,
+      "endFrame": 1948,
+      "text": "seluruh angka selalu konsisten —"
+    },
+    {
+      "startFrame": 1948,
+      "endFrame": 2068,
+      "text": "dan setiap kartu dapat diklik langsung untuk membuka tabel audit"
+    },
+    {
+      "startFrame": 2068,
+      "endFrame": 2087,
+      "text": "detailnya."
+    },
+    {
+      "startFrame": 2113,
+      "endFrame": 2233,
+      "text": "Bayangkan harus melacak satu troli yang terselip di antrian"
+    },
+    {
+      "startFrame": 2233,
+      "endFrame": 2252,
+      "text": "mesin..."
+    },
+    {
+      "startFrame": 2252,
+      "endFrame": 2377,
+      "text": "atau sudah berpindah ke gudang di antara puluhan hingga ribuan"
+    },
+    {
+      "startFrame": 2377,
+      "endFrame": 2419,
+      "text": "aset di lantai pabrik."
+    },
+    {
+      "startFrame": 2419,
+      "endFrame": 2487,
+      "text": "Jangan scroll manual satu per satu —"
+    },
+    {
+      "startFrame": 2487,
+      "endFrame": 2530,
+      "text": "cukup tekan Control K!"
+    },
+    {
+      "startFrame": 2542,
+      "endFrame": 2669,
+      "text": "Smart Search utama ini selalu siap di posisi yang sama di semua"
+    },
+    {
+      "startFrame": 2669,
+      "endFrame": 2689,
+      "text": "tab."
+    },
+    {
+      "startFrame": 2689,
+      "endFrame": 2816,
+      "text": "Begitu Anda mengetik kode troli seperti TR-1, mesin seperti DYE,"
+    },
+    {
+      "startFrame": 2816,
+      "endFrame": 2867,
+      "text": "atau order seperti ORD-08..."
+    },
+    {
+      "startFrame": 2867,
+      "endFrame": 3006,
+      "text": "dropdown langsung menyajikan maksimal lima rekomendasi terdekat"
+    },
+    {
+      "startFrame": 3006,
+      "endFrame": 3074,
+      "text": "dengan highlight karakter cocok —"
+    },
+    {
+      "startFrame": 3074,
+      "endFrame": 3206,
+      "text": "bahkan tetap akurat saat ada typo satu huruf atau singkatan kode"
+    },
+    {
+      "startFrame": 3206,
+      "endFrame": 3233,
+      "text": "seperti TR14."
+    },
+    {
+      "startFrame": 3233,
+      "endFrame": 3331,
+      "text": "Jika tidak ada data cocok, tampil label Not found."
+    },
+    {
+      "startFrame": 3331,
+      "endFrame": 3443,
+      "text": "Pencarian juga tidak akan melompat acak saat mengetik;"
+    },
+    {
+      "startFrame": 3443,
+      "endFrame": 3536,
+      "text": "pencarian baru berjalan saat Anda klik saran,"
+    },
+    {
+      "startFrame": 3536,
+      "endFrame": 3599,
+      "text": "tekan tombol Search, atau Enter —"
+    },
+    {
+      "startFrame": 3599,
+      "endFrame": 3723,
+      "text": "lalu otomatis menyorot target dan meredupkan kartu lainnya."
+    },
+    {
+      "startFrame": 3723,
+      "endFrame": 3757,
+      "text": "Menariknya lagi..."
+    },
+    {
+      "startFrame": 3757,
+      "endFrame": 3845,
+      "text": "jika troli sedang mengantri seperti TR-113,"
+    },
+    {
+      "startFrame": 3845,
+      "endFrame": 3960,
+      "text": "sistem langsung menuju mesin terkait dan membuka popup"
+    },
+    {
+      "startFrame": 3960,
+      "endFrame": 3984,
+      "text": "antriannya!"
+    },
+    {
+      "startFrame": 3984,
+      "endFrame": 4089,
+      "text": "Dan jika troli berada di gudang atau daftar missing,"
+    },
+    {
+      "startFrame": 4089,
+      "endFrame": 4194,
+      "text": "dashboard otomatis berpindah tab ke lokasi target."
+    },
+    {
+      "startFrame": 4194,
+      "endFrame": 4287,
+      "text": "Cukup tekan Escape pertama untuk tutup popup,"
+    },
+    {
+      "startFrame": 4287,
+      "endFrame": 4368,
+      "text": "dan Escape kedua untuk reset pencarian."
+    },
+    {
+      "startFrame": 4394,
+      "endFrame": 4481,
+      "text": "Tanpa perlu membuka halaman detail satu per satu,"
+    },
+    {
+      "startFrame": 4481,
+      "endFrame": 4594,
+      "text": "bagaimana cara langsung membedakan mesin yang sedang standby,"
+    },
+    {
+      "startFrame": 4594,
+      "endFrame": 4670,
+      "text": "nonaktif, dan yang diam-diam sudah overtime?"
+    },
+    {
+      "startFrame": 4682,
+      "endFrame": 4793,
+      "text": "Setiap kartu mesin memakai empat kode visual yang langsung"
+    },
+    {
+      "startFrame": 4793,
+      "endFrame": 4826,
+      "text": "terbaca dari jauh."
+    },
+    {
+      "startFrame": 4826,
+      "endFrame": 4895,
+      "text": "Running memakai outline hijau solid;"
+    },
+    {
+      "startFrame": 4895,
+      "endFrame": 5010,
+      "text": "Standby berkedip kuning tanpa menghilangkan warna stage-nya;"
+    },
+    {
+      "startFrame": 5010,
+      "endFrame": 5076,
+      "text": "Inactive tampil abu-abu seluruhnya;"
+    },
+    {
+      "startFrame": 5076,
+      "endFrame": 5140,
+      "text": "dan begitu timer melampaui target,"
+    },
+    {
+      "startFrame": 5140,
+      "endFrame": 5213,
+      "text": "outline mesin langsung berkedip merah,"
+    },
+    {
+      "startFrame": 5213,
+      "endFrame": 5264,
+      "text": "progress bar berubah merah,"
+    },
+    {
+      "startFrame": 5264,
+      "endFrame": 5377,
+      "text": "serta troli di slot OUT otomatis berwarna kuning agar segera"
+    },
+    {
+      "startFrame": 5377,
+      "endFrame": 5394,
+      "text": "diambil."
+    },
+    {
+      "startFrame": 5420,
+      "endFrame": 5468,
+      "text": "Kadang operator bingung —"
+    },
+    {
+      "startFrame": 5468,
+      "endFrame": 5553,
+      "text": "slot terlihat kosong karena tidak ada troli,"
+    },
+    {
+      "startFrame": 5553,
+      "endFrame": 5597,
+      "text": "sensor reader-nya mati,"
+    },
+    {
+      "startFrame": 5597,
+      "endFrame": 5678,
+      "text": "atau trolinya memang kosong tanpa muatan?"
+    },
+    {
+      "startFrame": 5690,
+      "endFrame": 5774,
+      "text": "Dashboard ini memisahkannya secara tegas."
+    },
+    {
+      "startFrame": 5774,
+      "endFrame": 5898,
+      "text": "Sensor online tanpa troli bertuliskan READY berbingkai hijau,"
+    },
+    {
+      "startFrame": 5898,
+      "endFrame": 6022,
+      "text": "sedangkan reader terputus menyala merah bertuliskan OFFLINE."
+    },
+    {
+      "startFrame": 6022,
+      "endFrame": 6078,
+      "text": "Saat troli kosong masuk slot,"
+    },
+    {
+      "startFrame": 6078,
+      "endFrame": 6153,
+      "text": "simbolnya memakai ikon arsiran EMPTY —"
+    },
+    {
+      "startFrame": 6153,
+      "endFrame": 6226,
+      "text": "jadi status sensornya tetap terbaca."
+    },
+    {
+      "startFrame": 6226,
+      "endFrame": 6329,
+      "text": "Pewarnaan troli pun konsisten: hijau berarti normal,"
+    },
+    {
+      "startFrame": 6329,
+      "endFrame": 6451,
+      "text": "kuning khusus di penyimpanan untuk transit menuju mesin atau"
+    },
+    {
+      "startFrame": 6451,
+      "endFrame": 6517,
+      "text": "berada di slot OUT mesin overtime,"
+    },
+    {
+      "startFrame": 6517,
+      "endFrame": 6625,
+      "text": "sedangkan merah menandakan error atau kondisi kritis."
+    },
+    {
+      "startFrame": 6651,
+      "endFrame": 6751,
+      "text": "Butuh mengecek IP address sensor reader atau alasan kenapa"
+    },
+    {
+      "startFrame": 6751,
+      "endFrame": 6801,
+      "text": "sebuah troli berstatus merah,"
+    },
+    {
+      "startFrame": 6801,
+      "endFrame": 6880,
+      "text": "tanpa berpindah dari tampilan dashboard utama?"
+    },
+    {
+      "startFrame": 6892,
+      "endFrame": 6936,
+      "text": "Cukup arahkan kursor."
+    },
+    {
+      "startFrame": 6936,
+      "endFrame": 7065,
+      "text": "Hover di bingkai luar slot langsung memunculkan spesifikasi"
+    },
+    {
+      "startFrame": 7065,
+      "endFrame": 7109,
+      "text": "hardware sensor AR27 —"
+    },
+    {
+      "startFrame": 7109,
+      "endFrame": 7233,
+      "text": "dari Sensor ID delapan digit hex, koneksi Ethernet atau Wi-Fi,"
+    },
+    {
+      "startFrame": 7233,
+      "endFrame": 7302,
+      "text": "IP address, sampai versi firmware."
+    },
+    {
+      "startFrame": 7302,
+      "endFrame": 7421,
+      "text": "Geser sedikit ke ikon troli untuk membaca data BLE beacon"
+    },
+    {
+      "startFrame": 7421,
+      "endFrame": 7480,
+      "text": "seperti Major Minor, baterai,"
+    },
+    {
+      "startFrame": 7480,
+      "endFrame": 7591,
+      "text": "alasan error lengkap tanpa terpotong, Order ID, muatan,"
+    },
+    {
+      "startFrame": 7591,
+      "endFrame": 7631,
+      "text": "hingga Last Detect."
+    },
+    {
+      "startFrame": 7631,
+      "endFrame": 7762,
+      "text": "Klik badge antrian QUE untuk membuka daftar seluruh troli yang"
+    },
+    {
+      "startFrame": 7762,
+      "endFrame": 7851,
+      "text": "menunggu beserta tooltip di tiap barisnya."
+    },
+    {
+      "startFrame": 7877,
+      "endFrame": 7955,
+      "text": "Saat banyak lini berjalan bersamaan,"
+    },
+    {
+      "startFrame": 7955,
+      "endFrame": 8038,
+      "text": "risiko terbesar bukan kekurangan data..."
+    },
+    {
+      "startFrame": 8038,
+      "endFrame": 8174,
+      "text": "melainkan telat sadar ketika ada satu titik mengalami gangguan."
+    },
+    {
+      "startFrame": 8186,
+      "endFrame": 8294,
+      "text": "Alert Ticker Banner di tengah toolbar berperan sebagai radar"
+    },
+    {
+      "startFrame": 8294,
+      "endFrame": 8321,
+      "text": "alarm real-time."
+    },
+    {
+      "startFrame": 8321,
+      "endFrame": 8356,
+      "text": "Ketika ada gangguan,"
+    },
+    {
+      "startFrame": 8356,
+      "endFrame": 8445,
+      "text": "ticker merah memutar seluruh alert secara kontinu —"
+    },
+    {
+      "startFrame": 8445,
+      "endFrame": 8555,
+      "text": "dan tetap berjalan mulus saat di-hover sambil menampilkan lima"
+    },
+    {
+      "startFrame": 8555,
+      "endFrame": 8599,
+      "text": "alert prioritas teratas."
+    },
+    {
+      "startFrame": 8599,
+      "endFrame": 8705,
+      "text": "Klik satu alert di popover untuk melompat langsung ke sumber"
+    },
+    {
+      "startFrame": 8705,
+      "endFrame": 8722,
+      "text": "masalah,"
+    },
+    {
+      "startFrame": 8722,
+      "endFrame": 8822,
+      "text": "atau klik View All Alerts untuk audit semua gangguan yang"
+    },
+    {
+      "startFrame": 8822,
+      "endFrame": 8839,
+      "text": "terjadi."
+    },
+    {
+      "startFrame": 8839,
+      "endFrame": 8901,
+      "text": "Sebaliknya saat seluruh lini sehat,"
+    },
+    {
+      "startFrame": 8901,
+      "endFrame": 9009,
+      "text": "banner otomatis berubah hijau bertuliskan All systems normal."
+    },
+    {
+      "startFrame": 9035,
+      "endFrame": 9095,
+      "text": "Saat menganalisis banyak aset,"
+    },
+    {
+      "startFrame": 9095,
+      "endFrame": 9213,
+      "text": "menutup-buka popup utama berulang kali hanya membuang waktu."
+    },
+    {
+      "startFrame": 9213,
+      "endFrame": 9239,
+      "text": "Di sini tidak —"
+    },
+    {
+      "startFrame": 9239,
+      "endFrame": 9362,
+      "text": "setiap popup riwayat terbuka bertumpuk tanpa memutus konteks"
+    },
+    {
+      "startFrame": 9362,
+      "endFrame": 9392,
+      "text": "tabel induknya."
+    },
+    {
+      "startFrame": 9404,
+      "endFrame": 9523,
+      "text": "Dari header KPI, Anda bisa membuka empat tabel audit terpusat."
+    },
+    {
+      "startFrame": 9523,
+      "endFrame": 9625,
+      "text": "TROLLEY mengklasifikasikan armada Used dan Unused;"
+    },
+    {
+      "startFrame": 9625,
+      "endFrame": 9741,
+      "text": "MACHINE memantau status mesin beserta slot dan antriannya;"
+    },
+    {
+      "startFrame": 9741,
+      "endFrame": 9834,
+      "text": "dan SENSOR mengecek status seluruh reader AR27."
+    },
+    {
+      "startFrame": 9834,
+      "endFrame": 9871,
+      "text": "Klik baris mana pun —"
+    },
+    {
+      "startFrame": 9871,
+      "endFrame": 9941,
+      "text": "mulai dari jejak troli, siklus mesin,"
+    },
+    {
+      "startFrame": 9941,
+      "endFrame": 10016,
+      "text": "hingga riwayat ONLINE OFFLINE sensor —"
+    },
+    {
+      "startFrame": 10016,
+      "endFrame": 10137,
+      "text": "maka popup riwayat muncul bertumpuk di atas tabel induk tanpa"
+    },
+    {
+      "startFrame": 10137,
+      "endFrame": 10160,
+      "text": "menutupnya,"
+    },
+    {
+      "startFrame": 10160,
+      "endFrame": 10281,
+      "text": "lengkap dengan paginasi sepuluh hingga lima puluh baris agar"
+    },
+    {
+      "startFrame": 10281,
+      "endFrame": 10349,
+      "text": "tetap ringan di pabrik skala besar."
+    },
+    {
+      "startFrame": 10349,
+      "endFrame": 10405,
+      "text": "Sedangkan di daftar LOW BATT,"
+    },
+    {
+      "startFrame": 10405,
+      "endFrame": 10524,
+      "text": "klik satu baris langsung melompat ke lokasi fisik troli agar"
+    },
+    {
+      "startFrame": 10524,
+      "endFrame": 10599,
+      "text": "teknisi segera mengganti baterainya."
+    },
+    {
+      "startFrame": 10625,
+      "endFrame": 10725,
+      "text": "Jika suatu saat muncul komplain kualitas pada satu batch"
+    },
+    {
+      "startFrame": 10725,
+      "endFrame": 10742,
+      "text": "produksi,"
+    },
+    {
+      "startFrame": 10742,
+      "endFrame": 10854,
+      "text": "berapa lama tim Anda menelusuri mesin mana saja yang dilaluinya"
+    },
+    {
+      "startFrame": 10854,
+      "endFrame": 10939,
+      "text": "dan troli mana yang membawanya dari hulu ke hilir?"
+    },
+    {
+      "startFrame": 10951,
+      "endFrame": 11014,
+      "text": "Cukup satu klik lewat Today Order."
+    },
+    {
+      "startFrame": 11014,
+      "endFrame": 11084,
+      "text": "Setiap order punya swatch warna kain,"
+    },
+    {
+      "startFrame": 11084,
+      "endFrame": 11207,
+      "text": "dan saat diklik langsung membuka diagram Order Process Flow dari"
+    },
+    {
+      "startFrame": 11207,
+      "endFrame": 11250,
+      "text": "Order IN sampai Output."
+    },
+    {
+      "startFrame": 11250,
+      "endFrame": 11342,
+      "text": "Tiap stage mencatat tanggal dan jam masuk keluar,"
+    },
+    {
+      "startFrame": 11342,
+      "endFrame": 11450,
+      "text": "durasi hijau jika sesuai target atau merah jika overtime,"
+    },
+    {
+      "startFrame": 11450,
+      "endFrame": 11569,
+      "text": "serta daftar troli di slot IN dan OUT yang tetap tersimpan meski"
+    },
+    {
+      "startFrame": 11569,
+      "endFrame": 11614,
+      "text": "tahapannya sudah lewat —"
+    },
+    {
+      "startFrame": 11614,
+      "endFrame": 11702,
+      "text": "termasuk saat antri di Storage Transit gudang."
+    },
+    {
+      "startFrame": 11702,
+      "endFrame": 11731,
+      "text": "Di bagian bawah,"
+    },
+    {
+      "startFrame": 11731,
+      "endFrame": 11852,
+      "text": "Process History mengurutkan seluruh riwayat aktivitas dengan"
+    },
+    {
+      "startFrame": 11852,
+      "endFrame": 11932,
+      "text": "kejadian terbaru disorot di baris teratas."
+    },
+    {
+      "startFrame": 11958,
+      "endFrame": 12067,
+      "text": "Bagaimana memastikan area penyangga gudang tidak penuh sesak..."
+    },
+    {
+      "startFrame": 12067,
+      "endFrame": 12173,
+      "text": "dan troli dengan baterai kritis tidak lolos ke jalur produksi?"
+    },
+    {
+      "startFrame": 12185,
+      "endFrame": 12303,
+      "text": "Tab Trolley Storage memantau tingkat keterisian tiap zona gudang"
+    },
+    {
+      "startFrame": 12303,
+      "endFrame": 12332,
+      "text": "secara real-time,"
+    },
+    {
+      "startFrame": 12332,
+      "endFrame": 12448,
+      "text": "lengkap dengan peringatan kepadatan tinggi dan jumlah troli low"
+    },
+    {
+      "startFrame": 12448,
+      "endFrame": 12465,
+      "text": "battery."
+    },
+    {
+      "startFrame": 12465,
+      "endFrame": 12581,
+      "text": "Dengan filter cepat serta carousel horizontal untuk puluhan bay"
+    },
+    {
+      "startFrame": 12581,
+      "endFrame": 12598,
+      "text": "per area,"
+    },
+    {
+      "startFrame": 12598,
+      "endFrame": 12703,
+      "text": "operator langsung bisa membedakan troli kosong siap pakai,"
+    },
+    {
+      "startFrame": 12703,
+      "endFrame": 12806,
+      "text": "troli bermuatan yang bersiap transit, bay kosong tersedia,"
+    },
+    {
+      "startFrame": 12806,
+      "endFrame": 12870,
+      "text": "maupun unit yang wajib ganti baterai."
+    },
+    {
+      "startFrame": 12896,
+      "endFrame": 12980,
+      "text": "Satu troli tiba-tiba hilang sinyal di tengah shift."
+    },
+    {
+      "startFrame": 12980,
+      "endFrame": 13074,
+      "text": "Sejak kapan hilangnya, di gateway mana terakhir terbaca,"
+    },
+    {
+      "startFrame": 13074,
+      "endFrame": 13174,
+      "text": "dan apakah hanya habis baterai atau keluar dari area pabrik?"
+    },
+    {
+      "startFrame": 13186,
+      "endFrame": 13230,
+      "text": "Begitu sinyal terputus,"
+    },
+    {
+      "startFrame": 13230,
+      "endFrame": 13347,
+      "text": "troli otomatis dipisahkan ke tab Missing Trolley dengan badge"
+    },
+    {
+      "startFrame": 13347,
+      "endFrame": 13380,
+      "text": "penghitung merah."
+    },
+    {
+      "startFrame": 13380,
+      "endFrame": 13461,
+      "text": "Tiap kasus menyajikan empat panel forensik:"
+    },
+    {
+      "startFrame": 13461,
+      "endFrame": 13509,
+      "text": "gateway dan RSSI terakhir,"
+    },
+    {
+      "startFrame": 13509,
+      "endFrame": 13617,
+      "text": "stempel waktu hilang beserta eskalasi ungu otomatis bila"
+    },
+    {
+      "startFrame": 13617,
+      "endFrame": 13718,
+      "text": "melewati dua puluh empat jam, kondisi baterai terakhir,"
+    },
+    {
+      "startFrame": 13718,
+      "endFrame": 13806,
+      "text": "hingga popup Audit Log untuk investigasi fisik."
+    },
+    {
+      "startFrame": 13806,
+      "endFrame": 13923,
+      "text": "Teknisi bisa melacak bay terakhir di Storage atau menekan Mark"
+    },
+    {
+      "startFrame": 13923,
+      "endFrame": 14013,
+      "text": "Found agar unit dipulihkan kembali ke pool aktif."
+    },
+    {
+      "startFrame": 14039,
+      "endFrame": 14132,
+      "text": "Mulai dari visibilitas produksi secara real-time,"
+    },
+    {
+      "startFrame": 14132,
+      "endFrame": 14240,
+      "text": "pelacakan instan lewat Smart Search, radar alarm terpusat,"
+    },
+    {
+      "startFrame": 14240,
+      "endFrame": 14348,
+      "text": "hingga riwayat bertumpuk per order, mesin, sensor, dan troli —"
+    },
+    {
+      "startFrame": 14348,
+      "endFrame": 14474,
+      "text": "semuanya terintegrasi di satu dashboard yang fleksibel mengikuti"
+    },
+    {
+      "startFrame": 14474,
+      "endFrame": 14507,
+      "text": "skala pabrik Anda."
+    },
+    {
+      "startFrame": 14507,
+      "endFrame": 14573,
+      "text": "Dengan Trolley Tracking Dashboard,"
+    },
+    {
+      "startFrame": 14573,
+      "endFrame": 14696,
+      "text": "setiap pergerakan aset tercatat presisi dan tim operasional bisa"
+    },
+    {
+      "startFrame": 14696,
+      "endFrame": 14766,
+      "text": "mengambil keputusan jauh lebih cepat."
+    },
+    {
+      "startFrame": 14766,
+      "endFrame": 14852,
+      "text": "Tertarik menerapkannya di lini produksi Anda?"
+    },
+    {
+      "startFrame": 14852,
+      "endFrame": 14929,
+      "text": "Hubungi tim kami untuk sesi demo langsung."
+    }
+  ]
+}

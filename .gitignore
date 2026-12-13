@@ -1,0 +1,17 @@
+# Dependencies & build caches
+node_modules/
+video/node_modules/
+video/.remotion/
+video/build/
+video/.tmp-webm/
+video/.cache/
+
+# Generated runtime public mirror & final output videos (rebuilt cleanly in CI)
+video/public/
+video/out/
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

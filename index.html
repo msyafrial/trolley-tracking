@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trolley Tracking Dashboard</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='10' rx='2' fill='%230c4a6e' stroke='%2338bdf8' stroke-width='1.5'/%3E%3Ccircle cx='5.5' cy='14' r='1.5' fill='%2338bdf8'/%3E%3Ccircle cx='10.5' cy='14' r='1.5' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Inline SVG Sprite (exact vector definitions from reference SVGs) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="empty-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.5" stroke-opacity="0.4" />
+      </pattern>
+
+      <!-- Trolley Icons (viewBox expanded to -5 -1 54 50 so caster wheels at x=-4 and x=44..48 are never clipped) -->
+      <symbol id="trolley-green" viewBox="-5 -1 54 50">
+        <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+        <rect x="6" y="7" width="32" height="14" rx="4" fill="#34d399" fill-opacity="0.85" />
+        <rect x="6" y="27" width="32" height="14" rx="4" fill="#10b981" fill-opacity="0.85" />
+        <line x1="8" y1="3" x2="36" y2="3" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="trolley-yellow" viewBox="-5 -1 54 50">
+        <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="2" />
+        <rect x="6" y="7" width="32" height="14" rx="4" fill="#fbbf24" fill-opacity="0.9" />
+        <rect x="6" y="27" width="32" height="14" rx="4" fill="#f59e0b" fill-opacity="0.9" />
+        <line x1="8" y1="3" x2="36" y2="3" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="trolley-red" viewBox="-5 -1 54 50">
+        <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2" />
+        <rect x="6" y="7" width="32" height="14" rx="4" fill="#f87171" fill-opacity="0.9" />
+        <rect x="6" y="27" width="32" height="14" rx="4" fill="#ef4444" fill-opacity="0.9" />
+        <line x1="8" y1="3" x2="36" y2="3" stroke="#fecaca" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+
+      <!-- Empty Trolley Icons (docked/parked trolley with muatan Kosong) -->
+      <symbol id="trolley-green-empty" viewBox="-5 -1 54 50">
+        <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="#064e3b" fill-opacity="0.35" stroke="#10b981"
+          stroke-width="2" />
+        <rect x="5" y="8" width="34" height="34" rx="4" fill="url(#empty-hatch)" stroke="#10b981" stroke-width="1.2"
+          stroke-dasharray="4 2.5" stroke-opacity="0.75" />
+        <line x1="8" y1="3" x2="36" y2="3" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" />
+        <text x="22" y="27.5" fill="#6ee7b7" font-size="7.2" font-weight="800" text-anchor="middle"
+          letter-spacing="0.3">EMPTY</text>
+      </symbol>
+
+      <symbol id="trolley-yellow-empty" viewBox="-5 -1 54 50">
+        <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="#78350f" fill-opacity="0.38" stroke="#f59e0b"
+          stroke-width="2" />
+        <rect x="5" y="8" width="34" height="34" rx="4" fill="url(#empty-hatch)" stroke="#f59e0b" stroke-width="1.2"
+          stroke-dasharray="4 2.5" stroke-opacity="0.8" />
+        <line x1="8" y1="3" x2="36" y2="3" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+        <text x="22" y="27.5" fill="#fde68a" font-size="7.2" font-weight="800" text-anchor="middle"
+          letter-spacing="0.3">EMPTY</text>
+      </symbol>
+
+      <symbol id="trolley-red-empty" viewBox="-5 -1 54 50">
+        <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="#7f1d1d" fill-opacity="0.4" stroke="#ef4444"
+          stroke-width="2" />
+        <rect x="5" y="8" width="34" height="34" rx="4" fill="url(#empty-hatch)" stroke="#ef4444" stroke-width="1.2"
+          stroke-dasharray="4 2.5" stroke-opacity="0.8" />
+        <line x1="8" y1="3" x2="36" y2="3" stroke="#fecaca" stroke-width="2" stroke-linecap="round" />
+        <text x="22" y="27.5" fill="#fca5a5" font-size="7.2" font-weight="800" text-anchor="middle"
+          letter-spacing="0.3">EMPTY</text>
+      </symbol>
+
+      <symbol id="trolley-empty" viewBox="-5 -1 54 50">
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="url(#empty-hatch)" stroke="#475569" stroke-width="1.5"
+          stroke-dasharray="5 3" />
+        <text x="22" y="28" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle"
+          letter-spacing="0.4">EMPTY</text>
+      </symbol>
+
+      <symbol id="trolley-ready" viewBox="-5 -1 54 50">
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="url(#empty-hatch)" stroke="#10b981" stroke-width="1.5"
+          stroke-dasharray="5 3" />
+        <text x="22" y="28" fill="#34d399" font-size="9" font-weight="800" text-anchor="middle"
+          letter-spacing="0.4">READY</text>
+      </symbol>
+
+      <symbol id="trolley-offline" viewBox="-5 -1 54 50">
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="#450a0a" fill-opacity="0.45" />
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="url(#empty-hatch)" stroke="#ef4444" stroke-width="1.5"
+          stroke-dasharray="5 3" />
+        <text x="22" y="28" fill="#f87171" font-size="8.2" font-weight="800" text-anchor="middle"
+          letter-spacing="0.3">OFFLINE</text>
+      </symbol>
+
+      <symbol id="trolley-empty-missing" viewBox="-5 -1 54 50">
+        <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+        <rect x="0" y="0" width="44" height="48" rx="6" fill="url(#empty-hatch)" stroke="#f59e0b" stroke-width="1.8"
+          stroke-dasharray="5 3" />
+        <text x="22" y="28" fill="#fde68a" font-size="9" font-weight="800" text-anchor="middle"
+          letter-spacing="0.4">EMPTY</text>
+      </symbol>
+
+      <!-- Machine Stage Icons -->
+      <symbol id="icon-knitting" viewBox="0 0 28 28">
+        <circle cx="14" cy="14" r="10" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+        <circle cx="14" cy="14" r="4" fill="#38bdf8" />
+        <line x1="14" y1="2" x2="14" y2="6" stroke="#38bdf8" stroke-width="1.8" />
+        <line x1="14" y1="22" x2="14" y2="26" stroke="#38bdf8" stroke-width="1.8" />
+        <line x1="2" y1="14" x2="6" y2="14" stroke="#38bdf8" stroke-width="1.8" />
+        <line x1="22" y1="14" x2="26" y2="14" stroke="#38bdf8" stroke-width="1.8" />
+      </symbol>
+
+      <symbol id="icon-dyeing" viewBox="0 0 28 28">
+        <path d="M14 3 C14 3 22 12 22 17.5 A8 8 0 0 1 6 17.5 C6 12 14 3 14 3 Z" fill="none" stroke="#a855f7"
+          stroke-width="1.8" />
+        <path d="M9.5 18 A4.5 4.5 0 0 0 14 22.5" fill="none" stroke="#a855f7" stroke-width="1.8"
+          stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="icon-finishing" viewBox="0 0 28 28">
+        <rect x="4" y="6" width="20" height="5" rx="2.5" fill="none" stroke="#f59e0b" stroke-width="1.8" />
+        <rect x="4" y="17" width="20" height="5" rx="2.5" fill="none" stroke="#f59e0b" stroke-width="1.8" />
+        <path d="M2 14 L26 14" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 2" />
+      </symbol>
+
+      <symbol id="icon-timer" viewBox="0 0 12 12">
+        <circle cx="6" cy="6.5" r="4.5" fill="none" stroke="#94a3b8" stroke-width="1.2" />
+        <line x1="6" y1="1" x2="6" y2="2" stroke="#94a3b8" stroke-width="1.2" />
+        <polyline points="6,4 6,6.5 8,6.5" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" />
+      </symbol>
+
+      <!-- KPI Icons -->
+      <symbol id="kpi-icon-order" viewBox="0 0 17 17">
+        <rect x="2.5" y="2" width="11" height="13" rx="2" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+        <line x1="5.5" y1="6" x2="10.5" y2="6" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+        <line x1="5.5" y1="9" x2="10.5" y2="9" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+        <line x1="5.5" y1="12" x2="8.5" y2="12" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="kpi-icon-trolley" viewBox="0 0 17 17">
+        <rect x="2" y="2" width="13" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.6" />
+        <circle cx="5.5" cy="14.5" r="1.4" fill="#38bdf8" />
+        <circle cx="11.5" cy="14.5" r="1.4" fill="#38bdf8" />
+      </symbol>
+
+      <symbol id="kpi-icon-machine" viewBox="0 0 17 17">
+        <rect x="2" y="3" width="13" height="10" rx="2" fill="none" stroke="#a855f7" stroke-width="1.6" />
+        <circle cx="8.5" cy="8" r="2.2" fill="#a855f7" />
+      </symbol>
+
+      <symbol id="kpi-icon-sensor" viewBox="0 0 17 17">
+        <circle cx="8.5" cy="8" r="2.2" fill="#10b981" />
+        <path d="M4.5 4.2 A5.5 5.5 0 0 0 4.5 11.8" fill="none" stroke="#10b981" stroke-width="1.5"
+          stroke-linecap="round" />
+        <path d="M12.5 4.2 A5.5 5.5 0 0 1 12.5 11.8" fill="none" stroke="#10b981" stroke-width="1.5"
+          stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="kpi-icon-battery" viewBox="0 0 18 17">
+        <rect x="1.5" y="4" width="13" height="8.5" rx="2" fill="none" stroke="#ef4444" stroke-width="1.6" />
+        <rect x="15" y="6.3" width="2" height="3.8" rx="0.6" fill="#ef4444" />
+        <rect x="3.5" y="5.8" width="4" height="4.8" rx="0.6" fill="#ef4444" />
+      </symbol>
+
+      <symbol id="icon-search" viewBox="0 0 17 17">
+        <circle cx="7.5" cy="7.5" r="5.2" fill="none" stroke="#38bdf8" stroke-width="1.7" />
+        <line x1="11.4" y1="11.4" x2="15.5" y2="15.5" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" />
+      </symbol>
+
+      <!-- Missing View Panel Icons -->
+      <symbol id="icon-pin" viewBox="0 0 16 16">
+        <path
+          d="M8 1.5 A4.8 4.8 0 0 1 12.8 6.3 C12.8 10.2 8 14.5 8 14.5 C8 14.5 3.2 10.2 3.2 6.3 A4.8 4.8 0 0 1 8 1.5 Z"
+          fill="none" stroke="#38bdf8" stroke-width="1.5" />
+        <circle cx="8" cy="6.3" r="1.7" fill="#38bdf8" />
+      </symbol>
+
+      <symbol id="icon-clock" viewBox="0 0 16 16">
+        <circle cx="8" cy="8" r="6" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+        <polyline points="8,4.5 8,8 10.5,9.5" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="icon-radar" viewBox="0 0 16 16">
+        <circle cx="8" cy="8" r="2" fill="#a855f7" />
+        <circle cx="8" cy="8" r="5" fill="none" stroke="#a855f7" stroke-width="1.3" stroke-dasharray="3 2" />
+        <circle cx="8" cy="8" r="7.2" fill="none" stroke="#a855f7" stroke-width="1" stroke-opacity="0.45" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- TOP HEADER: Dynamic Zone Identity + 5 KPI Cards -->
+    <header class="dashboard-header">
+      <div class="zone-identity" id="zone-identity">
+        <div class="zone-status-row">
+          <span class="zone-dot zone-dot--green" id="zone-dot"></span>
+          <span class="zone-badge" id="zone-badge">LIVE FLOOR</span>
+        </div>
+        <h1 class="zone-title" id="zone-title">Production</h1>
+        <p class="zone-subtitle" id="zone-subtitle">3 Lines • 9 Machines</p>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid">
+        <!-- KPI 1: TODAY ORDER -->
+        <article class="kpi-card kpi-card--interactive" id="kpi-card-order" role="button" tabindex="0"
+          aria-label="View all today orders">
+          <div class="kpi-head">
+            <div class="kpi-label-wrap">
+              <svg class="kpi-icon" width="16" height="16" aria-hidden="true">
+                <use href="#kpi-icon-order" />
+              </svg>
+              <span class="kpi-label">TODAY ORDER</span>
+            </div>
+            <span class="kpi-pct kpi-pct--emerald" id="kpi-order-pct">67%</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-main">
+              <span class="kpi-value" id="kpi-order-total">24</span>
+              <span class="kpi-unit">Total</span>
+            </div>
+            <div class="kpi-breakdown">
+              <div class="kpi-row">
+                <span class="kpi-row-label"><span class="dot dot--amber"></span>In Progress</span>
+                <span class="kpi-row-val text-amber" id="kpi-order-proses">8</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-label"><span class="dot dot--emerald"></span>Done</span>
+                <span class="kpi-row-val text-emerald" id="kpi-order-finish">16</span>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-bar-track">
+            <span class="kpi-bar-seg kpi-bar-seg--emerald" id="kpi-order-bar-finish" style="width: 66.67%;"></span>
+            <span class="kpi-bar-seg kpi-bar-seg--amber" id="kpi-order-bar-proses" style="width: 33.33%;"></span>
+          </div>
+        </article>
+
+        <!-- KPI 2: TROLLEY / TROLLEY STORAGE -->
+        <article class="kpi-card kpi-card--interactive" id="kpi-card-trolley" role="button" tabindex="0"
+          aria-label="View all trolleys">
+          <div class="kpi-head">
+            <div class="kpi-label-wrap">
+              <svg class="kpi-icon" width="16" height="16" aria-hidden="true">
+                <use href="#kpi-icon-trolley" />
+              </svg>
+              <span class="kpi-label" id="kpi-trolley-label">TROLLEY</span>
+            </div>
+            <span class="kpi-pct kpi-pct--emerald" id="kpi-trolley-pct">61%</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-main">
+              <span class="kpi-value" id="kpi-trolley-total">18</span>
+              <span class="kpi-unit">Total</span>
+            </div>
+            <div class="kpi-breakdown">
+              <div class="kpi-row">
+                <span class="kpi-row-label"><span class="dot dot--emerald"></span><span
+                    id="kpi-trolley-used-label">Used</span></span>
+                <span class="kpi-row-val text-emerald" id="kpi-trolley-used">11</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-label"><span class="dot dot--dim"></span><span
+                    id="kpi-trolley-unused-label">Unused</span></span>
+                <span class="kpi-row-val text-slate-light" id="kpi-trolley-unused">7</span>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-bar-track">
+            <span class="kpi-bar-seg kpi-bar-seg--emerald" id="kpi-trolley-bar" style="width: 61.11%;"></span>
+          </div>
+        </article>
+
+        <!-- KPI 3: MACHINE -->
+        <article class="kpi-card kpi-card--interactive" id="kpi-card-machine" role="button" tabindex="0"
+          aria-label="View all machines">
+          <div class="kpi-head">
+            <div class="kpi-label-wrap">
+              <svg class="kpi-icon" width="16" height="16" aria-hidden="true">
+                <use href="#kpi-icon-machine" />
+              </svg>
+              <span class="kpi-label">MACHINE</span>
+            </div>
+            <span class="kpi-pct kpi-pct--sky" id="kpi-machine-pct">89%</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-main">
+              <span class="kpi-value" id="kpi-machine-total">9</span>
+              <span class="kpi-unit">Total</span>
+            </div>
+            <div class="kpi-breakdown">
+              <div class="kpi-row">
+                <span class="kpi-row-label"><span class="dot dot--sky"></span>Active</span>
+                <span class="kpi-row-val text-sky" id="kpi-machine-active">8</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-label"><span class="dot dot--amber"></span>Inactive</span>
+                <span class="kpi-row-val text-amber" id="kpi-machine-inactive">1</span>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-bar-track">
+            <span class="kpi-bar-seg kpi-bar-seg--sky" id="kpi-machine-bar-active" style="width: 88.89%;"></span>
+            <span class="kpi-bar-seg kpi-bar-seg--amber" id="kpi-machine-bar-inactive" style="width: 11.11%;"></span>
+          </div>
+        </article>
+
+        <!-- KPI 4: SENSOR -->
+        <article class="kpi-card kpi-card--interactive" id="kpi-card-sensor" role="button" tabindex="0"
+          aria-label="View all sensors">
+          <div class="kpi-head">
+            <div class="kpi-label-wrap">
+              <svg class="kpi-icon" width="16" height="16" aria-hidden="true">
+                <use href="#kpi-icon-sensor" />
+              </svg>
+              <span class="kpi-label">SENSOR</span>
+            </div>
+            <span class="kpi-pct kpi-pct--emerald" id="kpi-sensor-pct">93%</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-main">
+              <span class="kpi-value" id="kpi-sensor-total">27</span>
+              <span class="kpi-unit">Total</span>
+            </div>
+            <div class="kpi-breakdown">
+              <div class="kpi-row">
+                <span class="kpi-row-label"><span class="dot dot--emerald"></span>Online</span>
+                <span class="kpi-row-val text-emerald" id="kpi-sensor-online">25</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-label"><span class="dot dot--red"></span>Offline</span>
+                <span class="kpi-row-val text-red" id="kpi-sensor-offline">2</span>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-bar-track">
+            <span class="kpi-bar-seg kpi-bar-seg--emerald" id="kpi-sensor-bar-online" style="width: 92.59%;"></span>
+            <span class="kpi-bar-seg kpi-bar-seg--red" id="kpi-sensor-bar-offline" style="width: 7.41%;"></span>
+          </div>
+        </article>
+
+        <!-- KPI 5: LOW BATT -->
+        <article class="kpi-card kpi-card--battery kpi-card--interactive" id="kpi-card-battery" role="button"
+          tabindex="0" aria-label="View low battery trolleys">
+          <div class="kpi-head">
+            <div class="kpi-label-wrap">
+              <svg class="kpi-icon" width="17" height="16" aria-hidden="true">
+                <use href="#kpi-icon-battery" />
+              </svg>
+              <span class="kpi-label kpi-label--red">LOW BATT</span>
+            </div>
+          </div>
+          <div class="kpi-body kpi-body--battery">
+            <div class="kpi-main">
+              <span class="kpi-value kpi-value--red" id="kpi-low-battery">3</span>
+              <span class="kpi-unit kpi-unit--nodes">Nodes</span>
+            </div>
+          </div>
+          <div class="kpi-bar-track kpi-bar-track--red">
+            <span class="kpi-bar-seg kpi-bar-seg--red" id="kpi-low-battery-bar" style="width: 21%;"></span>
+          </div>
+        </article>
+      </div>
+    </header>
+
+    <!-- TOOLBAR: 3-Tab Switcher + Search -->
+    <section class="floor-toolbar" id="floor-toolbar" aria-label="Floor Navigation and Search">
+      <nav class="floor-tabs" id="floor-tabs" role="tablist" aria-label="Dashboard Views">
+        <button type="button" role="tab" class="floor-tab is-active" id="tab-produksi" data-tab="produksi"
+          aria-selected="true">
+          <span>Production</span>
+        </button>
+        <button type="button" role="tab" class="floor-tab" id="tab-troli-storage" data-tab="storage"
+          aria-selected="false">
+          <span>Trolley Storage</span>
+        </button>
+        <button type="button" role="tab" class="floor-tab" id="tab-missing-troli" data-tab="missing"
+          aria-selected="false">
+          <span>Missing Trolley</span>
+          <span class="tab-count-badge" id="tab-missing-count">3</span>
+        </button>
+      </nav>
+
+      <div class="toolbar-alert-wrap" id="toolbar-alert-wrap">
+        <div class="alert-ticker-card alert-ticker-card--ok" id="alert-ticker-card" role="button" tabindex="0"
+          aria-haspopup="true" aria-expanded="false" aria-label="Operational alert status">
+          <span class="alert-ticker-dot" id="alert-ticker-dot" aria-hidden="true"></span>
+          <span class="alert-ticker-count" id="alert-ticker-count" hidden>0</span>
+          <div class="alert-ticker-viewport" id="alert-ticker-viewport">
+            <div class="alert-ticker-track" id="alert-ticker-track">All systems normal</div>
+          </div>
+        </div>
+        <div class="alert-popover" id="alert-ticker-popover" role="region" aria-label="Active alerts list"></div>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="search-box" id="trolley-search-box">
+          <svg class="search-icon" width="16" height="16" aria-hidden="true">
+            <use href="#icon-search" />
+          </svg>
+          <input type="search" id="trolley-search-input" class="search-input"
+            placeholder="Search Trolley, Order, Bay, or Machine..." autocomplete="off" role="combobox"
+            aria-autocomplete="list" aria-expanded="false" aria-controls="search-suggest-dropdown"
+            aria-label="Search Trolley, Order, Bay, or Machine" />
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search"
+            hidden>&times;</button>
+          <button type="button" id="search-submit-btn" class="search-submit-btn" aria-label="Run search">Search</button>
+          <div class="search-suggest-dropdown" id="search-suggest-dropdown" role="listbox"
+            aria-label="Search recommendations" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN FLOOR VIEWPORT -->
+    <main class="floor-shell" id="floor-shell">
+      <div class="floor-subbar" id="floor-subbar"></div>
+      <div class="floor-viewport" id="floor-scroll-viewport">
+        <div class="floor-content" id="floor-scroll-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- DETAIL / AUDIT MODAL (Hidden until user triggers audit action or JS calls openDetailModal) -->
+  <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="modal-eyebrow">AUDIT LOG &amp; INSPECTION</span>
+          <h2 class="modal-title" id="modal-title">TR-108</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- SECONDARY STACKED MODAL (Order Journey / Trolley & Machine Paginated History) -->
+  <div class="modal-backdrop modal-backdrop--nested" id="secondary-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="secondary-modal-title">
+    <div class="modal-card modal-card--kpi">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="secondary-modal-eyebrow">HISTORY DETAIL</span>
+          <h2 class="modal-title" id="secondary-modal-title">-</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="secondary-modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="secondary-modal-body"></div>
+      <div class="modal-footer" id="secondary-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TROLLEY HOVER TOOLTIP -->
+  <div class="trolley-tooltip" id="trolley-tooltip" role="tooltip" hidden></div>
+
+  <!-- TOAST REGION -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>

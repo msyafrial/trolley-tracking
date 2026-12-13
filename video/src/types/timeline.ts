@@ -1,0 +1,57 @@
+export interface SubtitleCue {
+  startFrame: number;
+  endFrame: number;
+  text: string;
+}
+
+export interface VoiceSegment {
+  file: string;
+  src: string;
+  kind: 'hook' | 'main' | 'closing';
+  durationSec: number;
+  startFrame: number;
+  durationFrames: number;
+  endFrame: number;
+  subtitleText: string;
+  cues: SubtitleCue[];
+}
+
+export interface SceneItem {
+  sceneNumber: number;
+  id: string;
+  title: string;
+  visualHook: string;
+  highlights: string[];
+  recordingSrc: string;
+  hasRecording: boolean;
+  startFrame: number;
+  durationFrames: number;
+  sequenceDurationFrames: number;
+  transitionAfterFrames: number;
+  endFrame: number;
+  segments: VoiceSegment[];
+}
+
+export interface VoInterval {
+  startFrame: number;
+  endFrame: number;
+  file: string;
+}
+
+export interface TimelineManifest {
+  fps: number;
+  width: number;
+  height: number;
+  introDurationFrames: number;
+  introTransitionFrames: number;
+  introSequenceDurationFrames: number;
+  totalDurationFrames: number;
+  totalDurationSec: number;
+  bgmSrc: string | null;
+  sfxAvailable: string[];
+  voCount: number;
+  recordingsReadyCount: number;
+  scenes: SceneItem[];
+  voIntervals: VoInterval[];
+  subtitles: SubtitleCue[];
+}

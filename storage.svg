@@ -1,0 +1,750 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" height="100%" style="background-color:#0b1120; font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif;">
+  <defs>
+    
+    <pattern id="floor-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1e293b" stroke-width="0.8" />
+    </pattern>
+
+    
+    <pattern id="empty-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="1.5" stroke-opacity="0.4" />
+    </pattern>
+
+    
+    <linearGradient id="right-scroll-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1120" stop-opacity="0" />
+      <stop offset="65%" stop-color="#0b1120" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0.96" />
+    </linearGradient>
+
+    
+    <linearGradient id="left-scroll-fade" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0b1120" stop-opacity="0" />
+      <stop offset="65%" stop-color="#0b1120" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0.96" />
+    </linearGradient>
+
+    
+    <clipPath id="floor-viewport-clip">
+      <rect x="24" y="206" width="1334" height="624" rx="10" />
+    </clipPath>
+
+    
+    <clipPath id="storage-row-clip">
+      <rect x="142" y="0" width="1170" height="190" rx="10" />
+    </clipPath>
+
+    
+    <filter id="glow-green" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-amber" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-red" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="btn-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#020617" flood-opacity="0.85" />
+    </filter>
+
+    
+    <g id="trolley-green">
+      <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="0" y="0" width="44" height="48" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+      <rect x="6" y="7" width="32" height="14" rx="4" fill="#34d399" fill-opacity="0.85" />
+      <rect x="6" y="27" width="32" height="14" rx="4" fill="#10b981" fill-opacity="0.85" />
+      <line x1="8" y1="3" x2="36" y2="3" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <g id="trolley-yellow">
+      <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="0" y="0" width="44" height="48" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="2" />
+      <rect x="6" y="7" width="32" height="14" rx="4" fill="#fbbf24" fill-opacity="0.9" />
+      <rect x="6" y="27" width="32" height="14" rx="4" fill="#f59e0b" fill-opacity="0.9" />
+      <line x1="8" y1="3" x2="36" y2="3" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <g id="trolley-red">
+      <rect x="-4" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="-4" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="6" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="44" y="34" width="4" height="8" rx="1.5" fill="#64748b" />
+      <rect x="0" y="0" width="44" height="48" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2" />
+      <rect x="6" y="7" width="32" height="14" rx="4" fill="#f87171" fill-opacity="0.9" />
+      <rect x="6" y="27" width="32" height="14" rx="4" fill="#ef4444" fill-opacity="0.9" />
+      <line x1="8" y1="3" x2="36" y2="3" stroke="#fecaca" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <g id="trolley-empty">
+      <rect x="0" y="0" width="44" height="48" rx="6" fill="url(#empty-hatch)" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 3" />
+      <text x="22" y="28" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.4">KOSONG</text>
+    </g>
+
+    
+    <g id="nav-arrow-right-btn" style="cursor: pointer;">
+      <rect x="0" y="0" width="34" height="54" rx="17" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" filter="url(#btn-shadow)" />
+      <rect x="3" y="3" width="28" height="48" rx="14" fill="#0c4a6e" fill-opacity="0.55" />
+      <polyline points="14,19 22,27 14,35" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="nav-arrow-left-btn" style="cursor: pointer;">
+      <rect x="0" y="0" width="34" height="54" rx="17" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" filter="url(#btn-shadow)" />
+      <rect x="3" y="3" width="28" height="48" rx="14" fill="#0c4a6e" fill-opacity="0.55" />
+      <polyline points="20,19 12,27 20,35" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="kpi-icon-order">
+      <rect x="2.5" y="2" width="11" height="13" rx="2" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+      <line x1="5.5" y1="6" x2="10.5" y2="6" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="5.5" y1="9" x2="10.5" y2="9" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="5.5" y1="12" x2="8.5" y2="12" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+
+    <g id="kpi-icon-trolley">
+      <rect x="2" y="2" width="13" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.6" />
+      <circle cx="5.5" cy="14.5" r="1.4" fill="#38bdf8" />
+      <circle cx="11.5" cy="14.5" r="1.4" fill="#38bdf8" />
+    </g>
+
+    <g id="kpi-icon-machine">
+      <rect x="2" y="3" width="13" height="10" rx="2" fill="none" stroke="#a855f7" stroke-width="1.6" />
+      <circle cx="8.5" cy="8" r="2.2" fill="#a855f7" />
+    </g>
+
+    <g id="kpi-icon-sensor">
+      <circle cx="8.5" cy="8" r="2.2" fill="#10b981" />
+      <path d="M4.5 4.2 A5.5 5.5 0 0 0 4.5 11.8" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M12.5 4.2 A5.5 5.5 0 0 1 12.5 11.8" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <g id="kpi-icon-battery">
+      <rect x="1.5" y="4" width="13" height="8.5" rx="2" fill="none" stroke="#ef4444" stroke-width="1.6" />
+      <rect x="15" y="6.3" width="2" height="3.8" rx="0.6" fill="#ef4444" />
+      <rect x="3.5" y="5.8" width="4" height="4.8" rx="0.6" fill="#ef4444" />
+    </g>
+
+    <g id="icon-search">
+      <circle cx="7.5" cy="7.5" r="5.2" fill="none" stroke="#38bdf8" stroke-width="1.7" />
+      <line x1="11.4" y1="11.4" x2="15.5" y2="15.5" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" />
+    </g>
+  </defs>
+
+  
+  <rect width="1400" height="860" fill="#0b1120" />
+  <rect x="24" y="166" width="1334" height="670" rx="12" fill="url(#floor-grid)" stroke="#1e293b" stroke-width="1.5" />
+
+  
+  <rect x="0" y="0" width="1400" height="106" fill="#0f172a" />
+  <line x1="0" y1="106" x2="1400" y2="106" stroke="#1e293b" stroke-width="1.5" />
+
+  <g transform="translate(24, 22)">
+    <g transform="translate(0, 2)">
+      <circle cx="5" cy="5" r="4.5" fill="#38bdf8" filter="url(#glow-green)" />
+      <text x="16" y="9.5" fill="#38bdf8" font-size="10" font-weight="700" letter-spacing="1.1">STORAGE ZONE</text>
+    </g>
+    <text x="0" y="36" fill="#f8fafc" font-size="20" font-weight="800" letter-spacing="-0.4">Troli Storage</text>
+    <text x="0" y="56" fill="#94a3b8" font-size="12" font-weight="500">3 Areas • 18+ Bays</text>
+  </g>
+
+  
+  <g id="kpi-card-order" transform="translate(174, 12)">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2" />
+    <use href="#kpi-icon-order" x="14" y="9" />
+    <text x="36" y="21.5" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.5">TODAY ORDER</text>
+    <rect x="210" y="9" width="44" height="16" rx="4" fill="#10b981" fill-opacity="0.15" />
+    <text id="kpi-order-pct" x="232" y="20.5" fill="#34d399" font-size="9.5" font-weight="800" text-anchor="middle">67%</text>
+
+    <text id="kpi-order-total" x="14" y="54" fill="#f8fafc" font-size="32" font-weight="800" letter-spacing="-1">24</text>
+    <text x="56" y="52" fill="#64748b" font-size="11" font-weight="600">Total</text>
+
+    <circle cx="132" cy="36" r="3.5" fill="#f59e0b" />
+    <text x="142" y="40" fill="#94a3b8" font-size="11" font-weight="600">Proses</text>
+    <text id="kpi-order-proses" x="254" y="40.5" fill="#fbbf24" font-size="13.5" font-weight="800" text-anchor="end">8</text>
+
+    <circle cx="132" cy="53" r="3.5" fill="#10b981" />
+    <text x="142" y="57" fill="#94a3b8" font-size="11" font-weight="600">Finish</text>
+    <text id="kpi-order-finish" x="254" y="57.5" fill="#10b981" font-size="13.5" font-weight="800" text-anchor="end">16</text>
+
+    <rect x="14" y="67" width="240" height="5.5" rx="2.75" fill="#1e293b" />
+    <rect id="kpi-order-bar-finish" x="14" y="67" width="159" height="5.5" rx="2.75" fill="#10b981" />
+    <rect id="kpi-order-bar-proses" x="175" y="67" width="79" height="5.5" rx="2.75" fill="#f59e0b" />
+  </g>
+
+  
+  <g id="kpi-card-trolley" transform="translate(452, 12)">
+    <rect x="0" y="0" width="256" height="82" rx="10" fill="#131c31" stroke="#0284c7" stroke-width="1.3" />
+    <use href="#kpi-icon-trolley" x="14" y="9" />
+    <text x="36" y="21.5" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="0.5">TROLI STORAGE</text>
+    <rect x="198" y="9" width="44" height="16" rx="4" fill="#10b981" fill-opacity="0.15" />
+    <text id="kpi-trolley-pct" x="220" y="20.5" fill="#34d399" font-size="9.5" font-weight="800" text-anchor="middle">61%</text>
+
+    <text id="kpi-trolley-total" x="14" y="54" fill="#f8fafc" font-size="32" font-weight="800" letter-spacing="-1">18</text>
+    <text x="54" y="52" fill="#64748b" font-size="11" font-weight="600">Total</text>
+
+    <circle cx="124" cy="36" r="3.5" fill="#10b981" />
+    <text x="134" y="40" fill="#94a3b8" font-size="11" font-weight="600">Ready</text>
+    <text id="kpi-trolley-used" x="242" y="40.5" fill="#10b981" font-size="13.5" font-weight="800" text-anchor="end">11</text>
+
+    <circle cx="124" cy="53" r="3.5" fill="#64748b" />
+    <text x="134" y="57" fill="#94a3b8" font-size="11" font-weight="600">Empty Bay</text>
+    <text id="kpi-trolley-unused" x="242" y="57.5" fill="#e2e8f0" font-size="13.5" font-weight="800" text-anchor="end">7</text>
+
+    <rect x="14" y="67" width="228" height="5.5" rx="2.75" fill="#1e293b" />
+    <rect id="kpi-trolley-bar" x="14" y="67" width="139" height="5.5" rx="2.75" fill="#10b981" />
+  </g>
+
+  
+  <g id="kpi-card-machine" transform="translate(718, 12)">
+    <rect x="0" y="0" width="256" height="82" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2" />
+    <use href="#kpi-icon-machine" x="14" y="9" />
+    <text x="36" y="21.5" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.5">MESIN</text>
+    <rect x="198" y="9" width="44" height="16" rx="4" fill="#38bdf8" fill-opacity="0.15" />
+    <text id="kpi-machine-pct" x="220" y="20.5" fill="#38bdf8" font-size="9.5" font-weight="800" text-anchor="middle">89%</text>
+
+    <text id="kpi-machine-total" x="14" y="54" fill="#f8fafc" font-size="32" font-weight="800" letter-spacing="-1">9</text>
+    <text x="38" y="52" fill="#64748b" font-size="11" font-weight="600">Total</text>
+
+    <circle cx="120" cy="36" r="3.5" fill="#38bdf8" />
+    <text x="130" y="40" fill="#94a3b8" font-size="11" font-weight="600">Active</text>
+    <text id="kpi-machine-active" x="242" y="40.5" fill="#38bdf8" font-size="13.5" font-weight="800" text-anchor="end">8</text>
+
+    <circle cx="120" cy="53" r="3.5" fill="#f59e0b" />
+    <text x="130" y="57" fill="#94a3b8" font-size="11" font-weight="600">Inactive</text>
+    <text id="kpi-machine-inactive" x="242" y="57.5" fill="#fbbf24" font-size="13.5" font-weight="800" text-anchor="end">1</text>
+
+    <rect x="14" y="67" width="228" height="5.5" rx="2.75" fill="#1e293b" />
+    <rect id="kpi-machine-bar-active" x="14" y="67" width="201" height="5.5" rx="2.75" fill="#38bdf8" />
+    <rect id="kpi-machine-bar-inactive" x="217" y="67" width="25" height="5.5" rx="2.75" fill="#f59e0b" />
+  </g>
+
+  
+  <g id="kpi-card-sensor" transform="translate(984, 12)">
+    <rect x="0" y="0" width="256" height="82" rx="10" fill="#131c31" stroke="#1e293b" stroke-width="1.2" />
+    <use href="#kpi-icon-sensor" x="14" y="9" />
+    <text x="36" y="21.5" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.5">SENSOR</text>
+    <rect x="198" y="9" width="44" height="16" rx="4" fill="#10b981" fill-opacity="0.15" />
+    <text id="kpi-sensor-pct" x="220" y="20.5" fill="#34d399" font-size="9.5" font-weight="800" text-anchor="middle">93%</text>
+
+    <text id="kpi-sensor-total" x="14" y="54" fill="#f8fafc" font-size="32" font-weight="800" letter-spacing="-1">27</text>
+    <text x="55" y="52" fill="#64748b" font-size="11" font-weight="600">Total</text>
+
+    <circle cx="124" cy="36" r="3.5" fill="#10b981" />
+    <text x="134" y="40" fill="#94a3b8" font-size="11" font-weight="600">Online</text>
+    <text id="kpi-sensor-online" x="242" y="40.5" fill="#10b981" font-size="13.5" font-weight="800" text-anchor="end">25</text>
+
+    <circle cx="124" cy="53" r="3.5" fill="#ef4444" />
+    <text x="134" y="57" fill="#94a3b8" font-size="11" font-weight="600">Offline</text>
+    <text id="kpi-sensor-offline" x="242" y="57.5" fill="#f87171" font-size="13.5" font-weight="800" text-anchor="end">2</text>
+
+    <rect x="14" y="67" width="228" height="5.5" rx="2.75" fill="#1e293b" />
+    <rect id="kpi-sensor-bar-online" x="14" y="67" width="210" height="5.5" rx="2.75" fill="#10b981" />
+    <rect id="kpi-sensor-bar-offline" x="226" y="67" width="16" height="5.5" rx="2.75" fill="#ef4444" />
+  </g>
+
+  
+  <g id="kpi-card-battery" transform="translate(1250, 12)">
+    <rect x="0" y="0" width="134" height="82" rx="10" fill="#1c131d" stroke="#7f1d1d" stroke-width="1.3" />
+    <use href="#kpi-icon-battery" x="12" y="9" />
+    <text x="34" y="21.5" fill="#fca5a5" font-size="10.5" font-weight="700" letter-spacing="0.4">LOW BATT</text>
+    <text id="kpi-low-battery" x="14" y="54" fill="#ef4444" font-size="32" font-weight="800" letter-spacing="-1">3</text>
+    <text x="40" y="52" fill="#cbd5e1" font-size="12" font-weight="600">Nodes</text>
+    <rect x="14" y="67" width="106" height="5.5" rx="2.75" fill="#7f1d1d" fill-opacity="0.5" />
+    <rect x="14" y="67" width="22" height="5.5" rx="2.75" fill="#ef4444" />
+  </g>
+
+  
+  <g id="floor-toolbar" transform="translate(24, 118)">
+    <rect x="0" y="0" width="1360" height="40" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.2" />
+
+    
+    <g id="floor-tabs" transform="translate(6, 5)">
+      <rect x="0" y="0" width="386" height="30" rx="6" fill="#0b1120" stroke="#1e293b" stroke-width="1" />
+
+      
+      <g id="tab-produksi" style="cursor: pointer;">
+        <rect x="3" y="3" width="104" height="24" rx="4.5" fill="transparent" />
+        <text x="55" y="19" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle">Produksi</text>
+      </g>
+
+      
+      <g id="tab-troli-storage" style="cursor: pointer;">
+        <rect x="111" y="3" width="126" height="24" rx="4.5" fill="#0c4a6e" stroke="#0284c7" stroke-width="1" />
+        <circle cx="124" cy="15" r="3" fill="#38bdf8" />
+        <text x="178" y="19" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Troli Storage</text>
+      </g>
+
+      
+      <g id="tab-missing-troli" style="cursor: pointer;">
+        <rect x="241" y="3" width="142" height="24" rx="4.5" fill="transparent" />
+        <circle cx="254" cy="15" r="3" fill="#ef4444" />
+        <text x="303" y="19" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle">Missing Troli</text>
+        <rect x="353" y="6.5" width="22" height="17" rx="8.5" fill="#7f1d1d" stroke="#ef4444" stroke-width="0.9" />
+        <text id="tab-missing-count" x="364" y="18.2" fill="#fecaca" font-size="9.5" font-weight="800" text-anchor="middle">2</text>
+      </g>
+    </g>
+
+    
+    <g id="trolley-search-box" transform="translate(934, 5)">
+      <rect x="0" y="0" width="420" height="30" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+      <use href="#icon-search" x="10" y="7" />
+      <text id="search-trolley-placeholder" x="32" y="19" fill="#94a3b8" font-size="11.5" font-weight="500">Cari ID Troli atau Lokasi Bay (mis. TR-401, B-04)...</text>
+      <rect x="384" y="5" width="28" height="20" rx="4" fill="#0b1120" stroke="#334155" stroke-width="0.8" />
+      <text x="398" y="18.5" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">⌘K</text>
+    </g>
+  </g>
+
+  
+  <g id="storage-filter-tabs" transform="translate(36, 174)">
+    
+    <g id="filter-storage-all" style="cursor: pointer;">
+      <rect x="0" y="0" width="102" height="26" rx="6" fill="#131c31" stroke="#38bdf8" stroke-width="1.1" />
+      <text x="51" y="17" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Semua (18)</text>
+    </g>
+
+    
+    <g id="filter-storage-ready" transform="translate(110, 0)" style="cursor: pointer;">
+      <rect x="0" y="0" width="122" height="26" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+      <circle cx="14" cy="13" r="4" fill="#10b981" />
+      <text x="25" y="17" fill="#cbd5e1" font-size="11" font-weight="600">Siap Pakai (7)</text>
+    </g>
+
+    
+    <g id="filter-storage-transit" transform="translate(240, 0)" style="cursor: pointer;">
+      <rect x="0" y="0" width="110" height="26" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+      <circle cx="14" cy="13" r="4" fill="#f59e0b" />
+      <text x="25" y="17" fill="#cbd5e1" font-size="11" font-weight="600">Transit (3)</text>
+    </g>
+
+    
+    <g id="filter-storage-empty" transform="translate(358, 0)" style="cursor: pointer;">
+      <rect x="0" y="0" width="132" height="26" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+      <rect x="10" y="7" width="12" height="12" rx="2.5" fill="url(#empty-hatch)" stroke="#64748b" stroke-width="1.2" />
+      <text x="28" y="17" fill="#cbd5e1" font-size="11" font-weight="600">Bay Kosong (6)</text>
+    </g>
+
+    
+    <g id="filter-storage-alert" transform="translate(498, 0)" style="cursor: pointer;">
+      <rect x="0" y="0" width="122" height="26" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+      <circle cx="14" cy="13" r="4" fill="#ef4444" />
+      <text x="25" y="17" fill="#cbd5e1" font-size="11" font-weight="600">Low Batt (2)</text>
+    </g>
+  </g>
+
+  
+  <g id="right-scrollbar" transform="translate(1366, 166)">
+    <rect x="0" y="0" width="18" height="670" rx="9" fill="#131c31" stroke="#1e293b" stroke-width="1" />
+    <g id="scroll-up-btn" transform="translate(0, 0)">
+      <rect x="1" y="1" width="16" height="20" rx="8" fill="#0b1120" />
+      <path d="M 5 13 L 9 8 L 13 13 Z" fill="#94a3b8" />
+    </g>
+    <g id="scroll-thumb" transform="translate(2, 26)">
+      <rect x="0" y="0" width="14" height="410" rx="7" fill="#38bdf8" fill-opacity="0.6" stroke="#7dd3fc" stroke-width="0.8" />
+      <line x1="4" y1="199" x2="10" y2="199" stroke="#0b1120" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="4" y1="205" x2="10" y2="205" stroke="#0b1120" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="4" y1="211" x2="10" y2="211" stroke="#0b1120" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+    <g id="scroll-down-btn" transform="translate(0, 648)">
+      <rect x="1" y="1" width="16" height="20" rx="8" fill="#0b1120" />
+      <path d="M 5 8 L 9 13 L 13 8 Z" fill="#94a3b8" />
+    </g>
+  </g>
+
+  
+  <g id="floor-scroll-viewport" clip-path="url(#floor-viewport-clip)">
+    <g id="floor-scroll-content" transform="translate(0, 0)">
+
+      
+      
+      
+      <g id="storage-area-1" transform="translate(36, 210)">
+        <rect x="0" y="0" width="1312" height="190" rx="12" fill="#131c31" fill-opacity="0.7" stroke="#1e293b" stroke-width="1.5" />
+        <path d="M 12 0 L 142 0 L 142 190 L 12 190 A 12 12 0 0 1 0 178 L 0 12 A 12 12 0 0 1 12 0 Z" fill="#131c31" />
+        <line x1="142" y1="0" x2="142" y2="190" stroke="#1e293b" stroke-width="1.5" />
+
+        
+        <text x="71" y="48" fill="#f8fafc" font-size="18" font-weight="800" text-anchor="middle">STORAGE A</text>
+
+        <rect x="16" y="74" width="110" height="52" rx="8" fill="#0b1120" stroke="#1e293b" />
+        <text x="71" y="94" fill="#94a3b8" font-size="9.5" font-weight="600" text-anchor="middle">TERISI</text>
+        <text x="71" y="115" fill="#34d399" font-size="16" font-weight="800" text-anchor="middle">4 / 8 <tspan fill="#64748b" font-size="10.5" font-weight="600">Bay</tspan></text>
+
+        <rect x="16" y="142" width="110" height="22" rx="11" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+        <text x="71" y="156.5" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="middle">NORMAL • 50%</text>
+
+        
+        <g clip-path="url(#storage-row-clip)">
+          <g id="SA-BAY-TRACK" transform="translate(0, 0)">
+            
+            <g id="SA-B1" transform="translate(156, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#064e3b" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#a7f3d0" font-size="10.5" font-weight="800">BAY A-01</text>
+              <text x="172" y="18" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="end">BATT 96%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-green" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+              <text x="92" y="118" fill="#ecfdf5" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-401</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#34d399" font-weight="700">Siap Pakai</tspan></text>
+            </g>
+
+            
+            <g id="SA-B2" transform="translate(350, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#064e3b" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#a7f3d0" font-size="10.5" font-weight="800">BAY A-02</text>
+              <text x="172" y="18" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="end">BATT 91%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-green" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+              <text x="92" y="118" fill="#ecfdf5" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-402</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#34d399" font-weight="700">Siap Pakai</tspan></text>
+            </g>
+
+            
+            <g id="SA-B3" transform="translate(544, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.2" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#131c31" />
+              <text x="12" y="18" fill="#94a3b8" font-size="10.5" font-weight="700">BAY A-03</text>
+              <text x="172" y="18" fill="#64748b" font-size="9.5" font-weight="600" text-anchor="end">TERSEDIA</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-empty" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+              <text x="92" y="118" fill="#94a3b8" font-size="14" font-weight="800" text-anchor="middle">--</text>
+              <text x="92" y="146" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="middle">Slot Parkir Kosong</text>
+            </g>
+
+            
+            <g id="SA-B4" transform="translate(738, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#064e3b" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#a7f3d0" font-size="10.5" font-weight="800">BAY A-04</text>
+              <text x="172" y="18" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="end">BATT 88%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-green" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+              <text x="92" y="118" fill="#ecfdf5" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-404</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#34d399" font-weight="700">Siap Pakai</tspan></text>
+            </g>
+
+            
+            <g id="SA-B5" transform="translate(932, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#064e3b" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#a7f3d0" font-size="10.5" font-weight="800">BAY A-05</text>
+              <text x="172" y="18" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="end">BATT 84%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-green" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+              <text x="92" y="118" fill="#ecfdf5" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-405</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#34d399" font-weight="700">Siap Pakai</tspan></text>
+            </g>
+
+            
+            <g id="SA-B6" transform="translate(1126, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.2" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#131c31" />
+              <text x="12" y="18" fill="#94a3b8" font-size="10.5" font-weight="700">BAY A-06</text>
+              <text x="172" y="18" fill="#64748b" font-size="9.5" font-weight="600" text-anchor="end">TERSEDIA</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-empty" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+              <text x="92" y="118" fill="#94a3b8" font-size="14" font-weight="800" text-anchor="middle">--</text>
+              <text x="92" y="146" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="middle">Slot Parkir Kosong</text>
+            </g>
+          </g>
+
+          
+          <rect x="1244" y="2" width="68" height="186" fill="url(#right-scroll-fade)" pointer-events="none" />
+        </g>
+
+        
+        <g id="SA-SCROLL-RIGHT" transform="translate(1268, 68)">
+          <use href="#nav-arrow-right-btn" />
+        </g>
+      </g>
+
+      
+      
+      
+      <g id="storage-area-2" transform="translate(36, 414)">
+        <rect x="0" y="0" width="1312" height="190" rx="12" fill="#131c31" fill-opacity="0.7" stroke="#1e293b" stroke-width="1.5" />
+        <path d="M 12 0 L 142 0 L 142 190 L 12 190 A 12 12 0 0 1 0 178 L 0 12 A 12 12 0 0 1 12 0 Z" fill="#131c31" />
+        <line x1="142" y1="0" x2="142" y2="190" stroke="#1e293b" stroke-width="1.5" />
+
+        
+        <text x="71" y="48" fill="#f8fafc" font-size="18" font-weight="800" text-anchor="middle">STORAGE B</text>
+
+        <rect x="16" y="74" width="110" height="52" rx="8" fill="#0b1120" stroke="#1e293b" />
+        <text x="71" y="94" fill="#94a3b8" font-size="9.5" font-weight="600" text-anchor="middle">TERISI</text>
+        <text x="71" y="115" fill="#fbbf24" font-size="16" font-weight="800" text-anchor="middle">6 / 8 <tspan fill="#64748b" font-size="10.5" font-weight="600">Bay</tspan></text>
+
+        <rect x="16" y="142" width="110" height="22" rx="11" fill="#78350f" stroke="#f59e0b" stroke-width="1" />
+        <text x="71" y="156.5" fill="#fde68a" font-size="9.5" font-weight="700" text-anchor="middle">PADAT • 75%</text>
+
+        
+        <g clip-path="url(#storage-row-clip)">
+          <g id="SB-BAY-TRACK" transform="translate(-388, 0)">
+            
+            <g id="SB-B1" transform="translate(156, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#78350f" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#fde68a" font-size="10.5" font-weight="800">BAY B-01</text>
+              <text x="172" y="18" fill="#fbbf24" font-size="9.5" font-weight="700" text-anchor="end">BATT 78%</text>
+              <g transform="translate(70, 40)"><use href="#trolley-yellow" /></g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1.2" />
+              <text x="92" y="118" fill="#fef3c7" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-501</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Batch: <tspan fill="#fbbf24" font-weight="700">Katun 30s</tspan></text>
+            </g>
+
+            
+            <g id="SB-B2" transform="translate(350, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#78350f" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#fde68a" font-size="10.5" font-weight="800">BAY B-02</text>
+              <text x="172" y="18" fill="#fbbf24" font-size="9.5" font-weight="700" text-anchor="end">BATT 82%</text>
+              <g transform="translate(70, 40)"><use href="#trolley-yellow" /></g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1.2" />
+              <text x="92" y="118" fill="#fef3c7" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-502</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Batch: <tspan fill="#fbbf24" font-weight="700">Poly Mesh</tspan></text>
+            </g>
+
+            
+            <g id="SB-B3" transform="translate(544, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#064e3b" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#a7f3d0" font-size="10.5" font-weight="800">BAY B-03</text>
+              <text x="172" y="18" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="end">BATT 94%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-green" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+              <text x="92" y="118" fill="#ecfdf5" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-503</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#34d399" font-weight="700">Siap Pakai</tspan></text>
+            </g>
+
+            
+            <g id="SB-B4" transform="translate(738, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#78350f" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#fde68a" font-size="10.5" font-weight="800">BAY B-04</text>
+              <text x="172" y="18" fill="#fbbf24" font-size="9.5" font-weight="700" text-anchor="end">BATT 74%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-yellow" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1.2" />
+              <text x="92" y="118" fill="#fef3c7" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-504</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Batch: <tspan fill="#fbbf24" font-weight="700">Spandex</tspan></text>
+            </g>
+
+            
+            <g id="SB-B5" transform="translate(932, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.2" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#131c31" />
+              <text x="12" y="18" fill="#94a3b8" font-size="10.5" font-weight="700">BAY B-05</text>
+              <text x="172" y="18" fill="#64748b" font-size="9.5" font-weight="600" text-anchor="end">TERSEDIA</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-empty" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+              <text x="92" y="118" fill="#94a3b8" font-size="14" font-weight="800" text-anchor="middle">--</text>
+              <text x="92" y="146" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="middle">Slot Parkir Kosong</text>
+            </g>
+
+            
+            <g id="SB-B6" transform="translate(1126, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#064e3b" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#a7f3d0" font-size="10.5" font-weight="800">BAY B-06</text>
+              <text x="172" y="18" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="end">BATT 89%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-green" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+              <text x="92" y="118" fill="#ecfdf5" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-506</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#34d399" font-weight="700">Siap Pakai</tspan></text>
+            </g>
+
+            
+            <g id="SB-B7" transform="translate(1320, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#78350f" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#fde68a" font-size="10.5" font-weight="800">BAY B-07</text>
+              <text x="172" y="18" fill="#fbbf24" font-size="9.5" font-weight="700" text-anchor="end">BATT 81%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-yellow" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1.2" />
+              <text x="92" y="118" fill="#fef3c7" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-507</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Batch: <tspan fill="#fbbf24" font-weight="700">Katun 24s</tspan></text>
+            </g>
+
+            
+            <g id="SB-B8" transform="translate(1514, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#064e3b" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#a7f3d0" font-size="10.5" font-weight="800">BAY B-08</text>
+              <text x="172" y="18" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="end">BATT 92%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-green" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+              <text x="92" y="118" fill="#ecfdf5" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-508</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#34d399" font-weight="700">Siap Pakai</tspan></text>
+            </g>
+          </g>
+
+          
+          <rect x="142" y="2" width="52" height="186" fill="url(#left-scroll-fade)" pointer-events="none" />
+
+          
+          <rect x="1244" y="2" width="68" height="186" fill="url(#right-scroll-fade)" pointer-events="none" />
+        </g>
+
+        
+        <g id="SB-SCROLL-LEFT" transform="translate(150, 68)">
+          <use href="#nav-arrow-left-btn" />
+        </g>
+
+        
+        <g id="SB-SCROLL-RIGHT" transform="translate(1268, 68)">
+          <use href="#nav-arrow-right-btn" />
+        </g>
+      </g>
+
+      
+      
+      
+      <g id="storage-area-3" transform="translate(36, 618)">
+        <rect x="0" y="0" width="1312" height="190" rx="12" fill="#131c31" fill-opacity="0.7" stroke="#1e293b" stroke-width="1.5" />
+        <path d="M 12 0 L 142 0 L 142 190 L 12 190 A 12 12 0 0 1 0 178 L 0 12 A 12 12 0 0 1 12 0 Z" fill="#131c31" />
+        <line x1="142" y1="0" x2="142" y2="190" stroke="#1e293b" stroke-width="1.5" />
+
+        
+        <text x="71" y="48" fill="#f8fafc" font-size="18" font-weight="800" text-anchor="middle">STORAGE C</text>
+
+        <rect x="16" y="74" width="110" height="52" rx="8" fill="#0b1120" stroke="#1e293b" />
+        <text x="71" y="94" fill="#94a3b8" font-size="9.5" font-weight="600" text-anchor="middle">TERISI</text>
+        <text x="71" y="115" fill="#38bdf8" font-size="16" font-weight="800" text-anchor="middle">3 / 8 <tspan fill="#64748b" font-size="10.5" font-weight="600">Bay</tspan></text>
+
+        <rect x="16" y="142" width="110" height="22" rx="11" fill="#7f1d1d" stroke="#ef4444" stroke-width="1" />
+        <text x="71" y="156.5" fill="#fecaca" font-size="9.5" font-weight="700" text-anchor="middle">2 PERLU BATT</text>
+
+        
+        <g clip-path="url(#storage-row-clip)">
+          <g id="SC-BAY-TRACK" transform="translate(0, 0)">
+            
+            <g id="SC-B1" transform="translate(156, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.4" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#064e3b" fill-opacity="0.4" />
+              <text x="12" y="18" fill="#a7f3d0" font-size="10.5" font-weight="800">BAY C-01</text>
+              <text x="172" y="18" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="end">BATT 95%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-green" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+              <text x="92" y="118" fill="#ecfdf5" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-601</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#34d399" font-weight="700">Siap Pakai</tspan></text>
+            </g>
+
+            
+            <g id="SC-B2" transform="translate(350, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#ef4444" stroke-width="1.5" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#7f1d1d" fill-opacity="0.5" />
+              <text x="12" y="18" fill="#fecaca" font-size="10.5" font-weight="800">BAY C-02</text>
+              <text x="172" y="18" fill="#f87171" font-size="9.5" font-weight="800" text-anchor="end">BATT 12%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-red" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.2" />
+              <text x="92" y="118" fill="#fef2f2" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-602</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#f87171" font-weight="700">Ganti Baterai</tspan></text>
+            </g>
+
+            
+            <g id="SC-B3" transform="translate(544, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.2" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#131c31" />
+              <text x="12" y="18" fill="#94a3b8" font-size="10.5" font-weight="700">BAY C-03</text>
+              <text x="172" y="18" fill="#64748b" font-size="9.5" font-weight="600" text-anchor="end">TERSEDIA</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-empty" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+              <text x="92" y="118" fill="#94a3b8" font-size="14" font-weight="800" text-anchor="middle">--</text>
+              <text x="92" y="146" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="middle">Slot Parkir Kosong</text>
+            </g>
+
+            
+            <g id="SC-B4" transform="translate(738, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#ef4444" stroke-width="1.5" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#7f1d1d" fill-opacity="0.5" />
+              <text x="12" y="18" fill="#fecaca" font-size="10.5" font-weight="800">BAY C-04</text>
+              <text x="172" y="18" fill="#f87171" font-size="9.5" font-weight="800" text-anchor="end">BATT 15%</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-red" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.2" />
+              <text x="92" y="118" fill="#fef2f2" font-size="14" font-weight="800" letter-spacing="0.4" text-anchor="middle">TR-604</text>
+              <text x="92" y="146" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Status: <tspan fill="#f87171" font-weight="700">Ganti Baterai</tspan></text>
+            </g>
+
+            
+            <g id="SC-B5" transform="translate(932, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.2" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#131c31" />
+              <text x="12" y="18" fill="#94a3b8" font-size="10.5" font-weight="700">BAY C-05</text>
+              <text x="172" y="18" fill="#64748b" font-size="9.5" font-weight="600" text-anchor="end">TERSEDIA</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-empty" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+              <text x="92" y="118" fill="#94a3b8" font-size="14" font-weight="800" text-anchor="middle">--</text>
+              <text x="92" y="146" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="middle">Slot Parkir Kosong</text>
+            </g>
+
+            
+            <g id="SC-B6" transform="translate(1126, 13)">
+              <rect x="0" y="0" width="184" height="164" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.2" />
+              <rect x="0" y="0" width="184" height="28" rx="10" fill="#131c31" />
+              <text x="12" y="18" fill="#94a3b8" font-size="10.5" font-weight="700">BAY C-06</text>
+              <text x="172" y="18" fill="#64748b" font-size="9.5" font-weight="600" text-anchor="end">TERSEDIA</text>
+              <g transform="translate(70, 40)">
+                <use href="#trolley-empty" />
+              </g>
+              <rect x="44" y="100" width="96" height="26" rx="6" fill="#131c31" stroke="#334155" stroke-width="1" />
+              <text x="92" y="118" fill="#94a3b8" font-size="14" font-weight="800" text-anchor="middle">--</text>
+              <text x="92" y="146" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="middle">Slot Parkir Kosong</text>
+            </g>
+          </g>
+
+          
+          <rect x="1244" y="2" width="68" height="186" fill="url(#right-scroll-fade)" pointer-events="none" />
+        </g>
+
+        
+        <g id="SC-SCROLL-RIGHT" transform="translate(1268, 68)">
+          <use href="#nav-arrow-right-btn" />
+        </g>
+      </g>
+
+    </g>
+  </g>
+</svg>
